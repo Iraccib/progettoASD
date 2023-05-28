@@ -7,17 +7,21 @@ import progettoasd.tree.HuffmanNode;
 
 public class Main {
     
+    private static Map<Character, Integer> mapLetterFrequency;
+    
     public static void main(String[] args) throws IOException {
-        Map<Character, Integer> mapLetterFrequency;
-        MainWindow wnd = new MainWindow();
         
+        MainWindow wnd = new MainWindow();
         wnd.run();
 
-        File fileTextToRead = new File("src/progettoasd/textToRead.txt");
+    }
+    
+    public static String encode(File inputFile) throws IOException{
+        
         //String fileTextToRead = "src/progettoasd/textToRead.txt";
         
         //Credo la tabella che associa carattere-frequenza
-        mapLetterFrequency = LetterFrequencyMap.countLetterFrequency(fileTextToRead);
+        mapLetterFrequency = LetterFrequencyMap.countLetterFrequency(inputFile);
         
         //Stampo la tabella delle frequenze
         LetterFrequencyMap.printFrequencyTable(mapLetterFrequency);
@@ -27,6 +31,13 @@ public class Main {
         
         //Stampo la codifica di Huffman di tutte le lettere
         HuffmanTree.generateVariableLengthCodes(root, "");
+        
+        return "Prova file";
+    }
+    
+    public static String encode(String inputStr){
+        
+        return "Prova testo";
     }
 
 }

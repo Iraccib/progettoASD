@@ -21,14 +21,14 @@ public class MainWindow extends JFrame implements ActionListener {
 
     private JButton btnInputFile = new JButton("Seleziona file input");
     private JFileChooser inputFileChooser = new JFileChooser();
-    
+
     private JButton btnOutputFile = new JButton("Seleziona file output");
     private JFileChooser outputFileChooser = new JFileChooser();
 
     private GridBagConstraints constraints = new GridBagConstraints();
-    
+
     private File inputFile;
-    
+
     private File outputFile;
 
     public void run() {
@@ -36,7 +36,7 @@ public class MainWindow extends JFrame implements ActionListener {
         btnEncode.addActionListener(this);
 
         btnInputFile.addActionListener(this);
-        
+
         btnOutputFile.addActionListener(this);
 
         setSize(500, 600);
@@ -82,7 +82,7 @@ public class MainWindow extends JFrame implements ActionListener {
         constraints.gridwidth = 1;
 
         add(taChiperText, constraints);
-        
+
         // column 1     row 3
         constraints.gridx = 1;
         constraints.gridy = 3;
@@ -92,44 +92,57 @@ public class MainWindow extends JFrame implements ActionListener {
 
     }
 
-
     @Override
     public void actionPerformed(ActionEvent evt) {
 
         //Pulsante encode cliccato
         if (evt.getSource() == btnEncode) {
-            if (inputFileChooser.getSelectedFile() != null){
+
+            String ouputStr = "";
+
+            if (inputFileChooser.getSelectedFile() != null) {
                 //inputFile va codificato
+                ouputStr = Main.encode(inputFile);
             } else {
                 //taPlainText va codificato
+                String inputStr = taPlainText.getText();
+                ouputStr = Main.encode(inputStr);
             }
+
+            if (outputFileChooser.getSelectedFile() != null) {
+                //outputStr va salvata in outputFile
+
+            }
+            //outputStr va stampata in taChiperText
+            taChiperText.setText(ouputStr);
+
         }
 
         //Pulsante file input cliccato
         if (evt.getSource() == btnInputFile) {
-           int returnVal = inputFileChooser.showOpenDialog(null);
-           
-            if (returnVal == JFileChooser.APPROVE_OPTION){
+            int returnVal = inputFileChooser.showOpenDialog(null);
+
+            if (returnVal == JFileChooser.APPROVE_OPTION) {
                 inputFile = inputFileChooser.getSelectedFile();
                 btnInputFile.setText(inputFile.getName());
             }
-           
+
         }
-        
+
         //Pulsante file output cliccato
         if (evt.getSource() == btnOutputFile) {
-           int returnVal = outputFileChooser.showSaveDialog(null);
-           
-            if (returnVal == JFileChooser.APPROVE_OPTION){
+            int returnVal = outputFileChooser.showSaveDialog(null);
+
+            if (returnVal == JFileChooser.APPROVE_OPTION) {
                 outputFile = outputFileChooser.getSelectedFile();
                 btnOutputFile.setText(outputFile.getName());
             }
-           
+
         }
-        
+
         //Input file chooser
         if (evt.getSource() == inputFileChooser) {
-            
+
         }
 
     }
