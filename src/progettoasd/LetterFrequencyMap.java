@@ -56,17 +56,21 @@ public class LetterFrequencyMap {
 
     //Stampa la tabella delle lettere con la corrispettiva frequenza
     public static void printFrequencyTable(Map<Character, Integer> letterFrequency) {
+        
+        //Ordino la tabella delle frequenze in modo decrescente
+        Map<Character, Integer> sortedMap = sortByFrequency(letterFrequency);
+        
         System.out.println("| Letter | Frequency |");
         System.out.println("|--------|-----------|");
 
         //Scorro tutti gli elementi (Entry) dell'oggetto Map
-        for (Map.Entry<Character, Integer> entry : letterFrequency.entrySet()) {
+        for (Map.Entry<Character, Integer> entry : sortedMap.entrySet()) {
             System.out.println("|   " + entry.getKey() + "    |     " + entry.getValue() + "     |");
         }
     }
 
     //Ordina i valori della mappa delle frequenze delle lettere in ordine decrescente.
-    public static Map<Character, Integer> sortByFrequency(Map<Character, Integer> letterFrequency) {
+    private static Map<Character, Integer> sortByFrequency(Map<Character, Integer> letterFrequency) {
         //Creo una lista di estries di Map, dalla mappa delle frequenze delle lettere
         List<Map.Entry<Character, Integer>> entries = new ArrayList<>(letterFrequency.entrySet());
 
