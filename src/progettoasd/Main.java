@@ -1,12 +1,16 @@
 package progettoasd;
 
+import java.io.IOException;
+
 public class Main {
 
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String[] args) {
-        // TODO code application logic here
+    public static void main(String[] args) throws IOException {
+
+        String fileTextToRead = "src/progettoasd/textToRead.txt";
+
+        LetterFrequencyMap letterFrequency = new LetterFrequencyMap();
+
+        letterFrequency.printFrequencyTable(letterFrequency.countLetterFrequency(fileTextToRead));
     }
-    
+
 }
