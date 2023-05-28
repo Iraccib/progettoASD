@@ -8,9 +8,7 @@ public class Main {
 
         String fileTextToRead = "src/progettoasd/textToRead.txt";
 
-        LetterFrequencyMap letterFrequency = new LetterFrequencyMap();
-
-        letterFrequency.printFrequencyTable(letterFrequency.countLetterFrequency(fileTextToRead));
+        LetterFrequencyMap.printFrequencyTable(LetterFrequencyMap.sortByFrequency(LetterFrequencyMap.countLetterFrequency(fileTextToRead)));
     }
 
 }

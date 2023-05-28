@@ -5,8 +5,9 @@ import java.io.FileReader;
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.*;
 
-public class LetterFrequencyMap{
+public class LetterFrequencyMap {
 
     public static Map<Character, Integer> countLetterFrequency(String fileName) throws IOException {
         Map<Character, Integer> letterFrequency = new HashMap<>();
@@ -41,5 +42,31 @@ public class LetterFrequencyMap{
         for (Map.Entry<Character, Integer> entry : letterFrequency.entrySet()) {
             System.out.println("|   " + entry.getKey() + "    |     " + entry.getValue() + "     |");
         }
+    }
+
+    //Ordina i valori della mappa delle frequenze delle lettere in ordine decrescente.
+    public static Map<Character, Integer> sortByFrequency(Map<Character, Integer> letterFrequency) {
+        //Creo una lista di estries di Map, dalla mappa delle frequenze delle lettere
+        List<Map.Entry<Character, Integer>> entries = new ArrayList<>(letterFrequency.entrySet());
+
+        //Ordinamento della lista in base ai valori in ordine decrescente utilizzando un comparatore personalizzato
+        Collections.sort(entries, new Comparator<Map.Entry<Character, Integer>>() {
+            @Override
+            public int compare(Map.Entry<Character, Integer> entry1, Map.Entry<Character, Integer> entry2) {
+                //compareTo restituisce 1 se entry2>entry1, 0 se entry2=entry1, -1 se entry2<entry1
+                //Uso come argomento di confronto entry2, perché voglio ordinare le frequenze in
+                //modo decrescente => entry con valori di frequenza più alti verranno posizionate prima nella lista
+                return entry2.getValue().compareTo(entry1.getValue());
+                //Se voglio ordinare in ordine crescente mi basta invertire entry2 con entry1                
+            }
+        });
+
+        //Creazione di una nuova LinkedHashMap per mantenere l'ordine di inserimento delle voci
+        Map<Character, Integer> sortedMap = new LinkedHashMap<>();
+
+        // Inserimento delle voci nella mappa ordinata utilizzando un ciclo for-each
+        entries.forEach(entry -> sortedMap.put(entry.getKey(), entry.getValue()));
+
+        return sortedMap;
     }
 }
