@@ -32,6 +32,8 @@ public class LetterFrequencyMap{
         }
         return letterFrequency;
     }
+    
+    
 
     public static void printFrequencyTable(Map<Character, Integer> letterFrequency) {
         System.out.println("| Letter | Frequency |");
