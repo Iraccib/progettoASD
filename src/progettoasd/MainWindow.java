@@ -6,6 +6,9 @@ import java.awt.Insets;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.File;
+import java.io.IOException;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JTextArea;
@@ -101,8 +104,12 @@ public class MainWindow extends JFrame implements ActionListener {
             String ouputStr = "";
 
             if (inputFileChooser.getSelectedFile() != null) {
-                //inputFile va codificato
-                ouputStr = Main.encode(inputFile);
+                try {
+                    //inputFile va codificato
+                    ouputStr = Main.encode(inputFile);
+                } catch (IOException ex) {
+                    Logger.getLogger(MainWindow.class.getName()).log(Level.SEVERE, null, ex);
+                }
             } else {
                 //taPlainText va codificato
                 String inputStr = taPlainText.getText();

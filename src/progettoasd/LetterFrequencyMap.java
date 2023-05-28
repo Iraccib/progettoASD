@@ -33,9 +33,9 @@ public class LetterFrequencyMap {
         }
         return letterFrequency;
     }
-    
+
     //Conta le lettere da una stringa come input
-    public static Map<Character, Integer> countLetterFrequency(String text) throws IOException {
+    public static Map<Character, Integer> countLetterFrequency(String text) {
         Map<Character, Integer> letterFrequency = new HashMap<>();
 
         //Converto tutti i caratteri in minuscolo per ignorarne le differenze tra Maiuscolo/minuscolo
@@ -56,10 +56,10 @@ public class LetterFrequencyMap {
 
     //Stampa la tabella delle lettere con la corrispettiva frequenza
     public static void printFrequencyTable(Map<Character, Integer> letterFrequency) {
-        
+
         //Ordino la tabella delle frequenze in modo decrescente
         Map<Character, Integer> sortedMap = sortByFrequency(letterFrequency);
-        
+
         System.out.println("| Letter | Frequency |");
         System.out.println("|--------|-----------|");
 

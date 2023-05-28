@@ -20,8 +20,8 @@ public class HuffmanTree {
 
         //Costruisco l'albero di Huffman (da cui poi capirò la codifica di ogni lettera leggendolo)
         while (priorityQueue.size() > 1) {
-            HuffmanNode rightChild = priorityQueue.poll(); //Estrae dalla coda di priorità il nodo con frequenza/priorità minore
             HuffmanNode leftChild = priorityQueue.poll(); //Estrae dalla coda di priorità il nodo con frequenza/priorità minore
+            HuffmanNode rightChild = priorityQueue.poll(); //Estrae dalla coda di priorità il nodo con frequenza/priorità minore
 
             //Credo il nodo padre di left e right child, come da teoria
             //'-' indicano i nodi interni
