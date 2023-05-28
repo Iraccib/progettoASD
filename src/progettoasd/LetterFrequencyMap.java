@@ -1,18 +1,18 @@
 package progettoasd;
 
 import java.io.BufferedReader;
+import java.io.File;
 import java.io.FileReader;
 import java.io.IOException;
-import java.util.HashMap;
-import java.util.Map;
 import java.util.*;
 
 public class LetterFrequencyMap {
 
-    public static Map<Character, Integer> countLetterFrequency(String fileName) throws IOException {
+    //Conta le lettere da un file di testo come input
+    public static Map<Character, Integer> countLetterFrequency(File file) throws IOException {
         Map<Character, Integer> letterFrequency = new HashMap<>();
 
-        try (BufferedReader br = new BufferedReader(new FileReader(fileName))) {
+        try (BufferedReader br = new BufferedReader(new FileReader(file))) {
             String line;
             //Leggo tutte le righe del file
             while ((line = br.readLine()) != null) {
@@ -33,7 +33,28 @@ public class LetterFrequencyMap {
         }
         return letterFrequency;
     }
+    
+    //Conta le lettere da una stringa come input
+    public static Map<Character, Integer> countLetterFrequency(String text) throws IOException {
+        Map<Character, Integer> letterFrequency = new HashMap<>();
 
+        //Converto tutti i caratteri in minuscolo per ignorarne le differenze tra Maiuscolo/minuscolo
+        text = text.toLowerCase();
+        //Leggo uno ad uno i caratteri della riga letta
+        for (int i = 0; i < text.length(); i++) {
+            char character = text.charAt(i);
+            //Controllo se il carattere è una lettera
+            if (Character.isLetter(character)) {
+                //Ricavo la frequenza del carattere e se non è mai stato trovato imposto la frequenza a 0
+                int frequency = letterFrequency.getOrDefault(character, 0);
+                //Incremento la frequenza del carattere riscontrato
+                letterFrequency.put(character, frequency + 1);
+            }
+        }
+        return letterFrequency;
+    }
+
+    //Stampa la tabella delle lettere con la corrispettiva frequenza
     public static void printFrequencyTable(Map<Character, Integer> letterFrequency) {
         System.out.println("| Letter | Frequency |");
         System.out.println("|--------|-----------|");
