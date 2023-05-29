@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.nio.file.*;
 import java.util.Map;
 import org.json.simple.*;
+
 public class WriteJSON {
 
     //Attributi:
@@ -32,9 +33,13 @@ public class WriteJSON {
 
     //Metodo per creare un file contenente la codifica di Huffman dei caratteri
     //Restituisce true se la scrittura avviene con successo, sennò restituisce false
-    public boolean writeFile(Map<Character, String> mapHuffmanCodes) {
+    public boolean writeFile(Map<Character, String> mapHuffmanCodes, String textEncoded) {
         //Creo il JSON
-        jsonObject = createVariableLengthCodesJSON(mapHuffmanCodes);
+        jsonObject = new JSONObject();
+
+        jsonObject.put("HuffmanCode", createVariableLengthCodesJSON(mapHuffmanCodes));
+        //Genera il JSON del testo codificato (Huffman)
+        jsonObject.put("textEncoded", textEncoded);
 
         //Converto il JSON in String
         String jsonString = JSONtoString(jsonObject);

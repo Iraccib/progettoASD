@@ -11,6 +11,7 @@ public class Main {
     private static Map<Character, Integer> mapLetterFrequency;
     private static Map<Character, String> mapHuffmanCodes;
     private static WriteJSON writeJSON = new WriteJSON();
+    private static String textEncoded;
 
     public static void main(String[] args) throws IOException {
 
@@ -33,8 +34,14 @@ public class Main {
         //Stampo la codifica di Huffman di tutte le lettere
         mapHuffmanCodes = HuffmanTree.getMapHuffmanCodes(root);
         
+        //Codifico il testo
+        textEncoded = HuffmanEncoding.encodingText(inputFile, mapHuffmanCodes);
+        
+        //Stampo il testo codificato
+        System.out.println(textEncoded);
+        
         //Salvo la codifica di Huffman (NON il testo codificato)
-        if(!writeJSON.writeFile(mapHuffmanCodes)){
+        if(!writeJSON.writeFile(mapHuffmanCodes, textEncoded)){
             return "Errore - Codifica NON salvata";
         }
         
@@ -55,8 +62,14 @@ public class Main {
         //Stampo la codifica di Huffman di tutte le lettere
         mapHuffmanCodes = HuffmanTree.getMapHuffmanCodes(root);
         
+        //Codifico il testo
+        textEncoded = HuffmanEncoding.encodingText(inputStr, mapHuffmanCodes);
+        
+        //Stampo il testo codificato
+        System.out.println(textEncoded);
+        
         //Salvo la codifica di Huffman (NON il testo codificato)
-        if(!writeJSON.writeFile(mapHuffmanCodes)){
+        if(!writeJSON.writeFile(mapHuffmanCodes, textEncoded)){
             return "Errore - Codifica NON salvata";
         }
         
