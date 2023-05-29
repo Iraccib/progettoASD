@@ -8,6 +8,7 @@ import progettoasd.tree.HuffmanNode;
 public class Main {
 
     private static Map<Character, Integer> mapLetterFrequency;
+    private static Map<Character, String> mapHuffmanCodes;
 
     public static void main(String[] args) throws IOException {
 
@@ -28,7 +29,7 @@ public class Main {
         HuffmanNode root = HuffmanTree.makeHuffmanTree(mapLetterFrequency);
 
         //Stampo la codifica di Huffman di tutte le lettere
-        HuffmanTree.generateVariableLengthCodes(root, "");
+        mapHuffmanCodes = HuffmanTree.getMapHuffmanCodes(root);
 
         return "Prova file";
     }
@@ -45,7 +46,7 @@ public class Main {
         HuffmanNode root = HuffmanTree.makeHuffmanTree(mapLetterFrequency);
 
         //Stampo la codifica di Huffman di tutte le lettere
-        HuffmanTree.generateVariableLengthCodes(root, "");
+        mapHuffmanCodes = HuffmanTree.getMapHuffmanCodes(root);
         
         return "Prova testo";
     }

@@ -1,11 +1,14 @@
 package progettoasd;
 
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.Map;
 import java.util.PriorityQueue;
 import progettoasd.tree.HuffmanNode;
 
 public class HuffmanTree {
+    
+    private static Map<Character, String> mapHuffmanCodes;
 
     public static HuffmanNode makeHuffmanTree(Map<Character, Integer> letterFrequency) {
         //Credo la coda di priorità dei nodi di Huffman
@@ -37,12 +40,12 @@ public class HuffmanTree {
 
         // Radice dell'albero di Huffman
         HuffmanNode root = priorityQueue.poll();
-
+        
         return root;
     }
 
     //Funzione ricorsiva che legge tutti i HuffmanNode
-    public static void generateVariableLengthCodes(HuffmanNode node, String code) {
+    private static void generateVariableLengthCodes(HuffmanNode node, String code) {
         if (node == null) {
             return;
         }
@@ -50,10 +53,21 @@ public class HuffmanTree {
         //Controllo se non è un nodo interno, entro solo se è una foglia (solo le foglie contengono le lettere)
         if (node.getLetter() != '-') {
             //Bisogna salvarci la codifica delle lettere            
+            mapHuffmanCodes.put(node.getLetter(), code);
             System.out.println(node.getLetter() + ": " + code);
         }
 
         generateVariableLengthCodes(node.getLeftChild(), code + "0");
         generateVariableLengthCodes(node.getRightChild(), code + "1");
+    }
+    
+    public static Map<Character, String> getMapHuffmanCodes(HuffmanNode root){
+        //Resetto l'huffman code salvato in precedenza
+        mapHuffmanCodes = new HashMap<>();
+        
+        //Genero l'Huffman code
+        generateVariableLengthCodes(root, "");
+                
+        return mapHuffmanCodes;
     }
 }
