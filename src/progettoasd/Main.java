@@ -3,12 +3,14 @@ package progettoasd;
 import java.io.File;
 import java.io.IOException;
 import java.util.Map;
+import progettoasd.json.WriteJSON;
 import progettoasd.tree.HuffmanNode;
 
 public class Main {
 
     private static Map<Character, Integer> mapLetterFrequency;
     private static Map<Character, String> mapHuffmanCodes;
+    private static WriteJSON writeJSON = new WriteJSON();
 
     public static void main(String[] args) throws IOException {
 
@@ -30,8 +32,13 @@ public class Main {
 
         //Stampo la codifica di Huffman di tutte le lettere
         mapHuffmanCodes = HuffmanTree.getMapHuffmanCodes(root);
-
-        return "Prova file";
+        
+        //Salvo la codifica di Huffman (NON il testo codificato)
+        if(!writeJSON.writeFile(mapHuffmanCodes)){
+            return "Errore - Codifica NON salvata";
+        }
+        
+        return "SUCCESSO - Codifica salvata";
     }
 
     public static String encode(String inputStr) {
@@ -48,7 +55,12 @@ public class Main {
         //Stampo la codifica di Huffman di tutte le lettere
         mapHuffmanCodes = HuffmanTree.getMapHuffmanCodes(root);
         
-        return "Prova testo";
+        //Salvo la codifica di Huffman (NON il testo codificato)
+        if(!writeJSON.writeFile(mapHuffmanCodes)){
+            return "Errore - Codifica NON salvata";
+        }
+        
+        return "SUCCESSO - Codifica salvata";
     }
 
 }
