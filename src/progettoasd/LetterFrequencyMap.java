@@ -8,6 +8,36 @@ import java.util.*;
 
 public class LetterFrequencyMap {
 
+    
+    /*
+    Ciao Erco, non mi piace il fatto che qui utiliziamo 2 funzioni countLetterFrequency() una per i file e una per le stringhe.
+    
+    Io pensavo di fare 2 funzioni encode(String inputStr) e encode(String inputFile) nella classe Main così fatte:
+    
+    public static String encode(File inputFile) {
+    
+        String inputStr = converto inputFile in String;
+    
+        return encode(inputStr);
+        
+    
+    }
+    
+    public static String encode(String inputStr) {
+    
+        countLetterFrequency(inputStr);
+    
+        eccetera...
+    
+    }
+    
+    
+    È fattibile?
+    Baci, baci
+    DB
+    */
+    
+    
     //Conta le lettere da un file di testo come input
     public static Map<Character, Integer> countLetterFrequency(File file) throws IOException {
         Map<Character, Integer> letterFrequency = new HashMap<>();

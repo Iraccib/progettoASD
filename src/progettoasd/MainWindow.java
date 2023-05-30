@@ -170,6 +170,8 @@ public class MainWindow extends JFrame implements ActionListener {
         int returnVal = inputFileChooser.showOpenDialog(null);
 
         if (returnVal == JFileChooser.APPROVE_OPTION) {
+            
+            //File input selezionato
             inputFile = inputFileChooser.getSelectedFile();
             btnInputFile.setText(inputFile.getName());
         }
@@ -182,6 +184,8 @@ public class MainWindow extends JFrame implements ActionListener {
         int returnVal = outputFileChooser.showSaveDialog(null);
 
         if (returnVal == JFileChooser.APPROVE_OPTION) {
+            
+            //File output selezionato
             outputFile = outputFileChooser.getSelectedFile();
             btnOutputFile.setText(outputFile.getName());
         }
@@ -201,7 +205,7 @@ public class MainWindow extends JFrame implements ActionListener {
                     
                 }
             } else {
-                //taPlainText va codificato
+                //taInput va codificato
                 String inputStr = taInput.getText();
                 ouputStr = Main.encode(inputStr);
             }
@@ -210,29 +214,33 @@ public class MainWindow extends JFrame implements ActionListener {
                 //outputStr va salvata in outputFile
 
             }
-            //outputStr va stampata in taChiperText
-            taOutput.setText(ouputStr);
+            //outputStr va stampata in taOutput
+            
+            if (!ouputStr.equals("-1")){
+                taOutput.setText(ouputStr);
+                lblOutput.setText("Successo");
+            }
+            
+            
 
     } 
     
     @Override
     public void actionPerformed(ActionEvent evt) {
 
+        //btnEncode cliccato
         if (evt.getSource() == btnEncode) {
             btnEncodeActionPerformed(evt);
         }
         
-        if (evt.getSource() == btnOutputFile) {
-            btnOutputFileActionPerformed(evt);
-        }
-        
+        //btnInputFile cliccato
         if (evt.getSource() == btnInputFile) {
             btnInputFileActionPerformed(evt);
         }
         
-        //Input file chooser
-        if (evt.getSource() == inputFileChooser) {
-
+        //btnOutputFile cliccato
+        if (evt.getSource() == btnOutputFile) {
+            btnOutputFileActionPerformed(evt);
         }
 
     }

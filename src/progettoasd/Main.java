@@ -42,10 +42,11 @@ public class Main {
         
         //Salvo la codifica di Huffman (NON il testo codificato)
         if(!writeJSON.writeFile(mapHuffmanCodes, textEncoded)){
-            return "Errore - Codifica NON salvata";
+            //Errore
+            return "-1";
         }
         
-        return "SUCCESSO - Codifica salvata";
+        return textEncoded;
     }
 
     public static String encode(String inputStr) {
@@ -70,10 +71,11 @@ public class Main {
         
         //Salvo la codifica di Huffman (NON il testo codificato)
         if(!writeJSON.writeFile(mapHuffmanCodes, textEncoded)){
-            return "Errore - Codifica NON salvata";
+            //Errore
+            return "-1";
         }
         
-        return "SUCCESSO - Codifica salvata";
+        return textEncoded;
     }
 
 }
