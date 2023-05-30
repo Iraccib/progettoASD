@@ -14,9 +14,9 @@ public class Main {
     private static String textEncoded;
 
     public static void main(String[] args) throws IOException {
-
+        
         MainWindow wnd = new MainWindow();
-        wnd.run();
+        wnd.setVisible(true);
 
     }
 
