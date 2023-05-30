@@ -1,9 +1,5 @@
 package progettoasd;
 
-import java.io.BufferedReader;
-import java.io.File;
-import java.io.FileReader;
-import java.io.IOException;
 import java.util.*;
 
 public class LetterFrequencyMap {
@@ -35,34 +31,14 @@ public class LetterFrequencyMap {
     È fattibile?
     Baci, baci
     DB
+    
+    L'idea mi garba!!!! Ci avevo pensato ieri sera però mi sono dedicato ad altro :D
+    MODIFICA EFFETTUATA! (L'ho apportata pure in HuffmanEncoding.java)!
+    
+    Ho pure accorciato encode (sia File che String), ora richiama una funzione 
+    unica che riceve come input una stringa, così scriviamo il codice della codifica una sola volta.
+    
     */
-    
-    
-    //Conta le lettere da un file di testo come input
-    public static Map<Character, Integer> countLetterFrequency(File file) throws IOException {
-        Map<Character, Integer> letterFrequency = new HashMap<>();
-
-        try (BufferedReader br = new BufferedReader(new FileReader(file))) {
-            String line;
-            //Leggo tutte le righe del file
-            while ((line = br.readLine()) != null) {
-                //Converto tutti i caratteri in minuscolo per ignorarne le differenze tra Maiuscolo/minuscolo
-                line = line.toLowerCase();
-                //Leggo uno ad uno i caratteri della riga letta
-                for (int i = 0; i < line.length(); i++) {
-                    char character = line.charAt(i);
-                    //Controllo se il carattere è una lettera
-                    if (Character.isLetter(character)) {
-                        //Ricavo la frequenza del carattere e se non è mai stato trovato imposto la frequenza a 0
-                        int frequency = letterFrequency.getOrDefault(character, 0);
-                        //Incremento la frequenza del carattere riscontrato
-                        letterFrequency.put(character, frequency + 1);
-                    }
-                }
-            }
-        }
-        return letterFrequency;
-    }
 
     //Conta le lettere da una stringa come input
     public static Map<Character, Integer> countLetterFrequency(String text) {
