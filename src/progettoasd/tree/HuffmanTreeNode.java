@@ -1,34 +1,30 @@
 package progettoasd.tree;
 
-/**
- *
- * @author Alessio
- */
-public class HuffmanNode {
+public class HuffmanTreeNode {
 
     private char letter;
     private int frequency;
-    private HuffmanNode leftChild;
-    private HuffmanNode rightChild;
+    private HuffmanTreeNode leftChild;
+    private HuffmanTreeNode rightChild;
 
-    public HuffmanNode(char letter, int frequency) {
+    public HuffmanTreeNode(char letter, int frequency) {
         this.letter = letter;
         this.frequency = frequency;
     }
 
-    public void setLeftChild(HuffmanNode node) {
+    public void setLeftChild(HuffmanTreeNode node) {
         leftChild = node;
     }
 
-    public void setRightChild(HuffmanNode node) {
+    public void setRightChild(HuffmanTreeNode node) {
         rightChild = node;
     }
     
-    public HuffmanNode getLeftChild() {
+    public HuffmanTreeNode getLeftChild() {
         return leftChild;
     }
 
-    public HuffmanNode getRightChild() {
+    public HuffmanTreeNode getRightChild() {
         return rightChild;
     }
     
@@ -40,6 +36,4 @@ public class HuffmanNode {
         return letter;
     }
     
-    
-
 }

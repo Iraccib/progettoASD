@@ -1,34 +1,33 @@
-package progettoasd;
+package progettoasd.tree;
 
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.PriorityQueue;
-import progettoasd.tree.HuffmanNode;
 
 public class HuffmanTree {
     
     private static Map<Character, String> mapHuffmanCodes;
 
-    public static HuffmanNode makeHuffmanTree(Map<Character, Integer> letterFrequency) {
+    public static HuffmanTreeNode createHuffmanTree(Map<Character, Integer> letterFrequency) {
         //Credo la coda di priorità dei nodi di Huffman
         //Comparator.comparingInt(HuffmanNode::getFrequency) crea un comparatore basato sulla frequenza (getFrequency()) degli oggetti HuffmanNode.
-        PriorityQueue<HuffmanNode> priorityQueue = new PriorityQueue<>(Comparator.comparingInt(HuffmanNode::getFrequency)); 
+        PriorityQueue<HuffmanTreeNode> priorityQueue = new PriorityQueue<>(Comparator.comparingInt(HuffmanTreeNode::getFrequency)); 
 
         //Creo i nodi di Huffman iniziali per ogni lettera con associata la frequenza
         for (Map.Entry<Character, Integer> entry : letterFrequency.entrySet()) {
-            HuffmanNode node = new HuffmanNode(entry.getKey(), entry.getValue());
+            HuffmanTreeNode node = new HuffmanTreeNode(entry.getKey(), entry.getValue());
             priorityQueue.add(node);
         }
 
         //Costruisco l'albero di Huffman (da cui poi capirò la codifica di ogni lettera leggendolo)
         while (priorityQueue.size() > 1) {
-            HuffmanNode leftChild = priorityQueue.poll(); //Estrae dalla coda di priorità il nodo con frequenza/priorità minore
-            HuffmanNode rightChild = priorityQueue.poll(); //Estrae dalla coda di priorità il nodo con frequenza/priorità minore
+            HuffmanTreeNode leftChild = priorityQueue.poll(); //Estrae dalla coda di priorità il nodo con frequenza/priorità minore
+            HuffmanTreeNode rightChild = priorityQueue.poll(); //Estrae dalla coda di priorità il nodo con frequenza/priorità minore
 
             //Credo il nodo padre di left e right child, come da teoria
             //'-' indicano i nodi interni
-            HuffmanNode parent = new HuffmanNode('-', leftChild.getFrequency() + rightChild.getFrequency());
+            HuffmanTreeNode parent = new HuffmanTreeNode('-', leftChild.getFrequency() + rightChild.getFrequency());
 
             //Associo i figli al padre
             parent.setLeftChild(leftChild);
@@ -39,13 +38,13 @@ public class HuffmanTree {
         }
 
         // Radice dell'albero di Huffman
-        HuffmanNode root = priorityQueue.poll();
+        HuffmanTreeNode root = priorityQueue.poll();
         
         return root;
     }
 
     //Funzione ricorsiva che legge tutti i HuffmanNode
-    private static void generateVariableLengthCodes(HuffmanNode node, String code) {
+    private static void generateVariableLengthCodes(HuffmanTreeNode node, String code) {
         if (node == null) {
             return;
         }
@@ -61,7 +60,7 @@ public class HuffmanTree {
         generateVariableLengthCodes(node.getRightChild(), code + "1");
     }
     
-    public static Map<Character, String> getMapHuffmanCodes(HuffmanNode root){
+    public static Map<Character, String> getMapHuffmanCodes(HuffmanTreeNode root){
         //Resetto l'huffman code salvato in precedenza
         mapHuffmanCodes = new HashMap<>();
         

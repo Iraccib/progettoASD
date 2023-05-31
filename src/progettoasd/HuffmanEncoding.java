@@ -1,10 +1,65 @@
 package progettoasd;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
+import progettoasd.tree.HuffmanTree;
+import progettoasd.tree.HuffmanTreeNode;
 
 public class HuffmanEncoding {
 
-    private static String textEncoded;
+    private String plainText;
+    private String cipherText;
+    
+    private Map<Character, Integer> mapLetterFrequency;
+    private Map<Character, String> huffmanCodeMap;
+    
+    public String getPlainText(){
+        return plainText;
+    }
+    
+    public String getCipherText(){
+        return cipherText;
+    }
+    
+    public Map<Character, String> getHuffmanCodeMap(){
+        return huffmanCodeMap;
+    }
+    
+    //Ritorna la dimensione (in bit) della string plainText
+    public int getPlainTextBitLength(){
+        return plainText.getBytes().length * 8;
+    }
+    
+    //Ritorna la dimensione (in bit) della string plainText
+    public int getCipherTextBitLength(){
+        return cipherText.getBytes().length;
+    }
+    
+    public void encode(String inputStr){
+        
+        plainText = inputStr;
+        
+        //Credo la tabella che associa carattere-frequenza
+        mapLetterFrequency = countLetterFrequency(plainText);
+
+        //Stampo la tabella delle frequenze
+        printFrequencyTable(mapLetterFrequency);
+
+        //Creo l'albero di Huffman
+        HuffmanTreeNode root = HuffmanTree.createHuffmanTree(mapLetterFrequency);
+
+        //Stampo la codifica di Huffman di tutte le lettere
+        huffmanCodeMap = HuffmanTree.getMapHuffmanCodes(root);
+
+        //Codifico il testo
+        cipherText = encode(inputStr, huffmanCodeMap);
+        
+    }
 
     /*
     Cosa devo ricevere:
@@ -19,20 +74,82 @@ public class HuffmanEncoding {
     Ad ogni lettera del testo in input devo associargli la codifica di Huffman
      */
 
-    public static String encodingText(String inputText, Map<Character, String> mapHuffmanCodes) {
-        textEncoded = "";
+    private String encode(String inputText, Map<Character, String> mapHuffmanCodes) {
+        cipherText = "";
         inputText = inputText.toLowerCase();
         //Leggo tutti i caratteri della stringa
         for (int i = 0; i < inputText.length(); i++) {
             char character = inputText.charAt(i);
             //
-            //COME GESTIAMO GLI SPAZI, VIRGOLE, ACCAPI?????
+            //COME GESTIAMO GLI SPAZI, VIRGOLE, ACCAPI????
             //Per ora ho messo uno spazio vuoto
+            //Guardando online e anche l'esercitazione fatta dal prof, ogni carattere deve essere convertito
             String codeLetter = mapHuffmanCodes.getOrDefault(character, " ");
-            textEncoded = textEncoded + codeLetter;
+            cipherText = cipherText + codeLetter;
 
         }
-        return textEncoded;
+        return cipherText;
+    }
+    
+    //Conta le lettere da una stringa come input
+    private Map<Character, Integer> countLetterFrequency(String text) {
+        Map<Character, Integer> letterFrequency = new HashMap<>();
+
+        //Converto tutti i caratteri in minuscolo per ignorarne le differenze tra Maiuscolo/minuscolo
+        text = text.toLowerCase();
+        //Leggo uno ad uno i caratteri della riga letta
+        for (int i = 0; i < text.length(); i++) {
+            char character = text.charAt(i);
+            //Controllo se il carattere è una lettera
+            if (Character.isLetter(character)) {
+                //Ricavo la frequenza del carattere e se non è mai stato trovato imposto la frequenza a 0
+                int frequency = letterFrequency.getOrDefault(character, 0);
+                //Incremento la frequenza del carattere riscontrato
+                letterFrequency.put(character, frequency + 1);
+            }
+        }
+        return letterFrequency;
+    }
+
+    //Stampa la tabella delle lettere con la corrispettiva frequenza
+    private void printFrequencyTable(Map<Character, Integer> letterFrequency) {
+
+        //Ordino la tabella delle frequenze in modo decrescente
+        Map<Character, Integer> sortedMap = sortByFrequency(letterFrequency);
+
+        System.out.println("| Letter | Frequency |");
+        System.out.println("|--------|-----------|");
+
+        //Scorro tutti gli elementi (Entry) dell'oggetto Map
+        for (Map.Entry<Character, Integer> entry : sortedMap.entrySet()) {
+            System.out.println("|   " + entry.getKey() + "    |     " + entry.getValue() + "     |");
+        }
+    }
+
+    //Ordina i valori della mappa delle frequenze delle lettere in ordine decrescente.
+    private Map<Character, Integer> sortByFrequency(Map<Character, Integer> letterFrequency) {
+        //Creo una lista di estries di Map, dalla mappa delle frequenze delle lettere
+        List<Map.Entry<Character, Integer>> entries = new ArrayList<>(letterFrequency.entrySet());
+
+        //Ordinamento della lista in base ai valori in ordine decrescente utilizzando un comparatore personalizzato
+        Collections.sort(entries, new Comparator<Map.Entry<Character, Integer>>() {
+            @Override
+            public int compare(Map.Entry<Character, Integer> entry1, Map.Entry<Character, Integer> entry2) {
+                //compareTo restituisce 1 se entry2>entry1, 0 se entry2=entry1, -1 se entry2<entry1
+                //Uso come argomento di confronto entry2, perché voglio ordinare le frequenze in
+                //modo decrescente => entry con valori di frequenza più alti verranno posizionate prima nella lista
+                return entry2.getValue().compareTo(entry1.getValue());
+                //Se voglio ordinare in ordine crescente mi basta invertire entry2 con entry1                
+            }
+        });
+
+        //Creazione di una nuova LinkedHashMap per mantenere l'ordine di inserimento delle voci
+        Map<Character, Integer> sortedMap = new LinkedHashMap<>();
+
+        // Inserimento delle voci nella mappa ordinata utilizzando un ciclo for-each
+        entries.forEach(entry -> sortedMap.put(entry.getKey(), entry.getValue()));
+
+        return sortedMap;
     }
 
 }

@@ -2,18 +2,11 @@ package progettoasd;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.awt.GridBagConstraints;
-import java.awt.GridBagLayout;
-import java.awt.Insets;
 import java.io.File;
 import java.io.IOException;
-import java.util.logging.Level;
-import java.util.logging.Logger;
-import javax.swing.JButton;
-import javax.swing.JLabel;
-import javax.swing.JTextArea;
 import javax.swing.JFrame;
 import javax.swing.JFileChooser;
+import javax.swing.filechooser.FileNameExtensionFilter;
 
 public class MainWindow extends JFrame implements ActionListener {
 
@@ -24,12 +17,25 @@ public class MainWindow extends JFrame implements ActionListener {
     private File inputFile;
 
     private File outputFile;
+    
+    private HuffmanEncoding huffmanEncoding;
 
     /**
      * Creates new form MainWindowCopy
      */
     public MainWindow() {
         initComponents();
+        
+        //Impongo all'inputFileChooser di selezionare solo file di testo
+        inputFileChooser.setFileSelectionMode(JFileChooser.FILES_ONLY);
+        inputFileChooser.setAcceptAllFileFilterUsed(false);
+        inputFileChooser.setFileFilter(new FileNameExtensionFilter("TXT File", "txt"));
+        
+        //Impongo all'outputFileChooser di selezionare solo file di testo
+        outputFileChooser.setFileSelectionMode(JFileChooser.FILES_ONLY);
+        outputFileChooser.setAcceptAllFileFilterUsed(false);
+        outputFileChooser.setFileFilter(new FileNameExtensionFilter("TXT File", "txt"));
+ 
     }
 
     /**
@@ -75,6 +81,7 @@ public class MainWindow extends JFrame implements ActionListener {
         getContentPane().add(lblInput, gridBagConstraints);
 
         taInput.setColumns(20);
+        taInput.setLineWrap(true);
         taInput.setRows(5);
         taInput.setToolTipText("");
         jScrollPane1.setViewportView(taInput);
@@ -103,6 +110,7 @@ public class MainWindow extends JFrame implements ActionListener {
 
         taOutput.setEditable(false);
         taOutput.setColumns(20);
+        taOutput.setLineWrap(true);
         taOutput.setRows(5);
         jScrollPane2.setViewportView(taOutput);
 
@@ -200,14 +208,15 @@ public class MainWindow extends JFrame implements ActionListener {
             if (inputFileChooser.getSelectedFile() != null) {
                 try {
                     //inputFile va codificato
-                    ouputStr = Main.encode(inputFile);
+                    huffmanEncoding = Main.encode(inputFile);
+                    
                 } catch (IOException ex) {
                     
                 }
             } else {
                 //taInput va codificato
                 String inputStr = taInput.getText();
-                ouputStr = Main.encode(inputStr);
+                huffmanEncoding = Main.encode(inputStr);
             }
 
             if (outputFileChooser.getSelectedFile() != null) {
@@ -216,10 +225,13 @@ public class MainWindow extends JFrame implements ActionListener {
             }
             //outputStr va stampata in taOutput
             
-            if (!ouputStr.equals("-1")){
-                taOutput.setText(ouputStr);
-                lblOutput.setText("Successo");
-            }
+            ouputStr = huffmanEncoding.getCipherText();
+            taOutput.setText(ouputStr);
+            
+            
+
+            lblOutput.setText("Successo. Differenza di: " + String.valueOf(huffmanEncoding.getPlainTextBitLength()- huffmanEncoding.getCipherTextBitLength()) + " Bit");
+            
             
             
 
