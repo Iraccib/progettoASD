@@ -18,6 +18,7 @@ public class Main {
         wnd.setVisible(true);
 
     }
+
     //Avvia la codifica del file come input, convertendolo prima in stringa
     public static HuffmanEncoding encode(File inputFile) throws IOException {
         return encode(fileToString(inputFile));
@@ -58,5 +59,5 @@ public class Main {
         }
         return textFile;
     }
-
+    
 }
