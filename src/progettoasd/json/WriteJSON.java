@@ -52,7 +52,10 @@ public class WriteJSON {
 
     //Metodo per creare un file contenente la codifica di Huffman dei caratteri
     //Restituisce true se la scrittura avviene con successo, sennò restituisce false
-    public boolean writeFile(Map<Character, String> mapHuffmanCodes, String textEncoded) {
+    //
+    //NON bisogna preoccuparci se l'utente seleziona o no il path di output, perché questo metodo viene
+    //chiamato solo se viene selezionato un path di output
+    public boolean writeFile(Map<Character, String> mapHuffmanCodes, String textEncoded, String pathOutputFile) {
         //Creo il JSON
         jsonObject = new JSONObject();
 
@@ -68,7 +71,8 @@ public class WriteJSON {
             //
             //DA MODIFICARE IL PATHNAME, DEVE DECIDERLO L'UTENTE o NO??
             //
-            Path path = Paths.get(PATHNAME);
+            Path path = Paths.get(pathOutputFile);
+            //Path path = Paths.get(PATHNAME);
             Files.writeString(path, jsonString);
         } catch (IOException e) {
             return false;

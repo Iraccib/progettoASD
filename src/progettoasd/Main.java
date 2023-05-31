@@ -32,12 +32,6 @@ public class Main {
         //Stampo il testo codificato solo a fini di test
         System.out.println(huffmanEncoding.getCipherText());
 
-        //Salvo la codifica di Huffman
-        if (!writeJSON.writeFile(huffmanEncoding.getHuffmanCodeMap(), huffmanEncoding.getCipherText())) {
-            //Errore
-            System.err.println("Errore Salvataggio");
-        }
-        
         //Da rimuovere è solo a fini di test
         //ReadJSON.readFile();
 

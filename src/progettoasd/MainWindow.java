@@ -7,8 +7,11 @@ import java.io.IOException;
 import javax.swing.JFrame;
 import javax.swing.JFileChooser;
 import javax.swing.filechooser.FileNameExtensionFilter;
+import progettoasd.json.WriteJSON;
 
 public class MainWindow extends JFrame implements ActionListener {
+
+    private static WriteJSON writeJSON = new WriteJSON();
 
     private JFileChooser inputFileChooser = new JFileChooser();
 
@@ -17,7 +20,9 @@ public class MainWindow extends JFrame implements ActionListener {
     private File inputFile;
 
     private File outputFile;
-    
+
+    private String pathOutputFile;
+
     private HuffmanEncoding huffmanEncoding;
 
     /**
@@ -25,17 +30,25 @@ public class MainWindow extends JFrame implements ActionListener {
      */
     public MainWindow() {
         initComponents();
-        
+
         //Impongo all'inputFileChooser di selezionare solo file di testo
         inputFileChooser.setFileSelectionMode(JFileChooser.FILES_ONLY);
         inputFileChooser.setAcceptAllFileFilterUsed(false);
-        inputFileChooser.setFileFilter(new FileNameExtensionFilter("TXT File", "txt"));
         
+        //Filtro per i file .txt
+        FileNameExtensionFilter txtFilter = new FileNameExtensionFilter("TXT File", "txt");
+        inputFileChooser.addChoosableFileFilter(txtFilter);
+        
+        //Filtro per i file .json
+        FileNameExtensionFilter jsonFilter = new FileNameExtensionFilter("JSON File", "json");
+        inputFileChooser.addChoosableFileFilter(jsonFilter);
+        //inputFileChooser.setFileFilter(new FileNameExtensionFilter("TXT File", "txt"));
+
         //Impongo all'outputFileChooser di selezionare solo file di testo
         outputFileChooser.setFileSelectionMode(JFileChooser.FILES_ONLY);
         outputFileChooser.setAcceptAllFileFilterUsed(false);
-        outputFileChooser.setFileFilter(new FileNameExtensionFilter("TXT File", "txt"));
- 
+        outputFileChooser.setFileFilter(new FileNameExtensionFilter("JSON File", "json"));
+
     }
 
     /**
@@ -173,71 +186,70 @@ public class MainWindow extends JFrame implements ActionListener {
     }// </editor-fold>//GEN-END:initComponents
 
     //Pulsante file input cliccato
-    private void btnInputFileActionPerformed(ActionEvent evt) {                                             
+    private void btnInputFileActionPerformed(ActionEvent evt) {
 
         int returnVal = inputFileChooser.showOpenDialog(null);
 
         if (returnVal == JFileChooser.APPROVE_OPTION) {
-            
+
             //File input selezionato
             inputFile = inputFileChooser.getSelectedFile();
             btnInputFile.setText(inputFile.getName());
         }
 
     }
-    
-     //Pulsante file output cliccato
-    private void btnOutputFileActionPerformed(ActionEvent evt) {                                             
+
+    //Pulsante file output cliccato
+    private void btnOutputFileActionPerformed(ActionEvent evt) {
 
         int returnVal = outputFileChooser.showSaveDialog(null);
 
+        //File output selezionato
         if (returnVal == JFileChooser.APPROVE_OPTION) {
-            
-            //File output selezionato
             outputFile = outputFileChooser.getSelectedFile();
             btnOutputFile.setText(outputFile.getName());
+            pathOutputFile = outputFile.getPath() + ".json";
         }
-        
-    }  
-    
+
+    }
+
     //Pulsante codifica cliccato
-    private void btnEncodeActionPerformed(ActionEvent evt) {                                              
+    private void btnEncodeActionPerformed(ActionEvent evt) {
 
         String ouputStr = "";
 
-            if (inputFileChooser.getSelectedFile() != null) {
-                try {
-                    //inputFile va codificato
-                    huffmanEncoding = Main.encode(inputFile);
-                    
-                } catch (IOException ex) {
-                    
-                }
-            } else {
-                //taInput va codificato
-                String inputStr = taInput.getText();
-                huffmanEncoding = Main.encode(inputStr);
-            }
+        if (inputFileChooser.getSelectedFile() != null) {
+            try {
+                //inputFile va codificato
+                huffmanEncoding = Main.encode(inputFile);
 
-            if (outputFileChooser.getSelectedFile() != null) {
-                //outputStr va salvata in outputFile
+            } catch (IOException ex) {
 
             }
-            //outputStr va stampata in taOutput
-            
-            ouputStr = huffmanEncoding.getCipherText();
-            taOutput.setText(ouputStr);
-            
-            
+        } else {
+            //taInput va codificato
+            String inputStr = taInput.getText();
+            huffmanEncoding = Main.encode(inputStr);
+        }
 
-            lblOutput.setText("Peso iniziale: " + String.valueOf(huffmanEncoding.getPlainTextBitLength()+ "Bit, peso finale: "+ huffmanEncoding.getCipherTextBitLength()) + " Bit, "
-                    + "\nRisparmio di: "+String.valueOf(huffmanEncoding.getPlainTextBitLength()-huffmanEncoding.getCipherTextBitLength()) + " Bit");
-            
-            
-            
+        //outputStr va salvata in outputFile
+        if (outputFileChooser.getSelectedFile() != null) {
+            //Salvo la codifica di Huffman
+            if (!writeJSON.writeFile(huffmanEncoding.getHuffmanCodeMap(), huffmanEncoding.getCipherText(),pathOutputFile)) {
+                //Errore
+                System.err.println("Errore Salvataggio");
+            }
+        }
+        //outputStr va stampata in taOutput
 
-    } 
-    
+        ouputStr = huffmanEncoding.getCipherText();
+        taOutput.setText(ouputStr);
+
+        lblOutput.setText("Peso iniziale: " + String.valueOf(huffmanEncoding.getPlainTextBitLength() + "Bit, peso finale: " + huffmanEncoding.getCipherTextBitLength()) + " Bit, "
+                + "\nRisparmio di: " + String.valueOf(huffmanEncoding.getPlainTextBitLength() - huffmanEncoding.getCipherTextBitLength()) + " Bit");
+
+    }
+
     @Override
     public void actionPerformed(ActionEvent evt) {
 
@@ -245,12 +257,12 @@ public class MainWindow extends JFrame implements ActionListener {
         if (evt.getSource() == btnEncode) {
             btnEncodeActionPerformed(evt);
         }
-        
+
         //btnInputFile cliccato
         if (evt.getSource() == btnInputFile) {
             btnInputFileActionPerformed(evt);
         }
-        
+
         //btnOutputFile cliccato
         if (evt.getSource() == btnOutputFile) {
             btnOutputFileActionPerformed(evt);
