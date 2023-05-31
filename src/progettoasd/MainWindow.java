@@ -230,7 +230,8 @@ public class MainWindow extends JFrame implements ActionListener {
             
             
 
-            lblOutput.setText("Successo. Differenza di: " + String.valueOf(huffmanEncoding.getPlainTextBitLength()- huffmanEncoding.getCipherTextBitLength()) + " Bit");
+            lblOutput.setText("Peso iniziale: " + String.valueOf(huffmanEncoding.getPlainTextBitLength()+ "Bit, peso finale: "+ huffmanEncoding.getCipherTextBitLength()) + " Bit, "
+                    + "\nRisparmio di: "+String.valueOf(huffmanEncoding.getPlainTextBitLength()-huffmanEncoding.getCipherTextBitLength()) + " Bit");
             
             
             

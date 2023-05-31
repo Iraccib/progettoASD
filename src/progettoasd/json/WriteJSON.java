@@ -30,7 +30,7 @@ public class WriteJSON {
 
             //Conterrà gli oggetti character e code
             JSONObject charAndcodeObject = new JSONObject();
-            
+
             char character = entry.getKey();
             charAndcodeObject.put("character", "" + character);
             charAndcodeObject.put("code", entry.getValue());

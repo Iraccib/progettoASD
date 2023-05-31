@@ -9,13 +9,13 @@ public class HuffmanTree {
     
     private static Map<Character, String> mapHuffmanCodes;
 
-    public static HuffmanTreeNode createHuffmanTree(Map<Character, Integer> letterFrequency) {
+    public static HuffmanTreeNode createHuffmanTree(Map<Character, Integer> characterFrequency) {
         //Credo la coda di priorità dei nodi di Huffman
         //Comparator.comparingInt(HuffmanNode::getFrequency) crea un comparatore basato sulla frequenza (getFrequency()) degli oggetti HuffmanNode.
         PriorityQueue<HuffmanTreeNode> priorityQueue = new PriorityQueue<>(Comparator.comparingInt(HuffmanTreeNode::getFrequency)); 
 
         //Creo i nodi di Huffman iniziali per ogni lettera con associata la frequenza
-        for (Map.Entry<Character, Integer> entry : letterFrequency.entrySet()) {
+        for (Map.Entry<Character, Integer> entry : characterFrequency.entrySet()) {
             HuffmanTreeNode node = new HuffmanTreeNode(entry.getKey(), entry.getValue());
             priorityQueue.add(node);
         }
@@ -50,10 +50,10 @@ public class HuffmanTree {
         }
 
         //Controllo se non è un nodo interno, entro solo se è una foglia (solo le foglie contengono le lettere)
-        if (node.getLetter() != '-') {
+        if (node.getCharacter() != '-') {
             //Bisogna salvarci la codifica delle lettere            
-            mapHuffmanCodes.put(node.getLetter(), code);
-            System.out.println(node.getLetter() + ": " + code);
+            mapHuffmanCodes.put(node.getCharacter(), code);
+            System.out.println(node.getCharacter() + ": " + code);
         }
 
         generateVariableLengthCodes(node.getLeftChild(), code + "0");

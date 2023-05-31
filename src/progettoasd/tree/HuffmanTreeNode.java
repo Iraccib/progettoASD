@@ -2,13 +2,13 @@ package progettoasd.tree;
 
 public class HuffmanTreeNode {
 
-    private char letter;
+    private char character;
     private int frequency;
     private HuffmanTreeNode leftChild;
     private HuffmanTreeNode rightChild;
 
-    public HuffmanTreeNode(char letter, int frequency) {
-        this.letter = letter;
+    public HuffmanTreeNode(char character, int frequency) {
+        this.character = character;
         this.frequency = frequency;
     }
 
@@ -32,8 +32,8 @@ public class HuffmanTreeNode {
         return frequency;
     }
     
-    public char getLetter(){
-        return letter;
+    public char getCharacter(){
+        return character;
     }
     
 }

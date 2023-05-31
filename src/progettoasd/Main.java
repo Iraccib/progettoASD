@@ -5,6 +5,7 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.FileReader;
 import java.io.IOException;
+import progettoasd.json.ReadJSON;
 import progettoasd.json.WriteJSON;
 
 public class Main {
@@ -28,14 +29,17 @@ public class Main {
     public static HuffmanEncoding encode(String inputStr) {
         huffmanEncoding.encode(inputStr);
 
-        //Stampo il testo codificato
+        //Stampo il testo codificato solo a fini di test
         System.out.println(huffmanEncoding.getCipherText());
 
-        //Salvo la codifica di Huffman (NON il testo codificato)
+        //Salvo la codifica di Huffman
         if (!writeJSON.writeFile(huffmanEncoding.getHuffmanCodeMap(), huffmanEncoding.getCipherText())) {
             //Errore
             System.err.println("Errore Salvataggio");
         }
+        
+        //Da rimuovere è solo a fini di test
+        //ReadJSON.readFile();
 
         return huffmanEncoding;
     }

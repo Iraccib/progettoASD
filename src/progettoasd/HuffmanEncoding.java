@@ -14,51 +14,51 @@ public class HuffmanEncoding {
 
     private String plainText;
     private String cipherText;
-    
-    private Map<Character, Integer> mapLetterFrequency;
+
+    private Map<Character, Integer> mapCharacterFrequency;
     private Map<Character, String> huffmanCodeMap;
-    
-    public String getPlainText(){
+
+    public String getPlainText() {
         return plainText;
     }
-    
-    public String getCipherText(){
+
+    public String getCipherText() {
         return cipherText;
     }
-    
-    public Map<Character, String> getHuffmanCodeMap(){
+
+    public Map<Character, String> getHuffmanCodeMap() {
         return huffmanCodeMap;
     }
-    
+
     //Ritorna la dimensione (in bit) della string plainText
-    public int getPlainTextBitLength(){
+    public int getPlainTextBitLength() {
         return plainText.getBytes().length * 8;
     }
-    
+
     //Ritorna la dimensione (in bit) della string plainText
-    public int getCipherTextBitLength(){
+    public int getCipherTextBitLength() {
         return cipherText.getBytes().length;
     }
-    
-    public void encode(String inputStr){
-        
+
+    //Avvia la funzione di codifica del testo ricevuto come input
+    public void encode(String inputStr) {
+
         plainText = inputStr;
-        
+
         //Credo la tabella che associa carattere-frequenza
-        mapLetterFrequency = countLetterFrequency(plainText);
+        mapCharacterFrequency = countCharacterFrequency(plainText);
 
         //Stampo la tabella delle frequenze
-        printFrequencyTable(mapLetterFrequency);
+        printFrequencyTable(mapCharacterFrequency);
 
         //Creo l'albero di Huffman
-        HuffmanTreeNode root = HuffmanTree.createHuffmanTree(mapLetterFrequency);
+        HuffmanTreeNode root = HuffmanTree.createHuffmanTree(mapCharacterFrequency);
 
-        //Stampo la codifica di Huffman di tutte le lettere
+        //Ottengo la mappa della codifica di Huffman e la stampo
         huffmanCodeMap = HuffmanTree.getMapHuffmanCodes(root);
 
         //Codifico il testo
-        cipherText = encode(inputStr, huffmanCodeMap);
-        
+        cipherText = encodeToChiperText(plainText, huffmanCodeMap);
     }
 
     /*
@@ -73,8 +73,8 @@ public class HuffmanEncoding {
     Cosa devo fare: 
     Ad ogni lettera del testo in input devo associargli la codifica di Huffman
      */
-
-    private String encode(String inputText, Map<Character, String> mapHuffmanCodes) {
+    //Si occupa di cifrare il testo ricevuto come input
+    private String encodeToChiperText(String inputText, Map<Character, String> mapHuffmanCodes) {
         cipherText = "";
         inputText = inputText.toLowerCase();
         //Leggo tutti i caratteri della stringa
@@ -83,42 +83,44 @@ public class HuffmanEncoding {
             //
             //COME GESTIAMO GLI SPAZI, VIRGOLE, ACCAPI????
             //Per ora ho messo uno spazio vuoto
+            //
             //Guardando online e anche l'esercitazione fatta dal prof, ogni carattere deve essere convertito
-            String codeLetter = mapHuffmanCodes.getOrDefault(character, " ");
-            cipherText = cipherText + codeLetter;
+            //
+            //Okay, ora codifichiamo tutti i caratteri
+            //Ho eliminato la seguente riga da questa classe "if (Character.isLetter(character)) {}"
+            //In cui accettavo solo le lettere
+            String codeCharacter = mapHuffmanCodes.getOrDefault(character, "");
+            cipherText = cipherText + codeCharacter;
 
         }
         return cipherText;
     }
-    
+
     //Conta le lettere da una stringa come input
-    private Map<Character, Integer> countLetterFrequency(String text) {
-        Map<Character, Integer> letterFrequency = new HashMap<>();
+    private Map<Character, Integer> countCharacterFrequency(String text) {
+        Map<Character, Integer> characterFrequency = new HashMap<>();
 
         //Converto tutti i caratteri in minuscolo per ignorarne le differenze tra Maiuscolo/minuscolo
         text = text.toLowerCase();
         //Leggo uno ad uno i caratteri della riga letta
         for (int i = 0; i < text.length(); i++) {
             char character = text.charAt(i);
-            //Controllo se il carattere è una lettera
-            if (Character.isLetter(character)) {
-                //Ricavo la frequenza del carattere e se non è mai stato trovato imposto la frequenza a 0
-                int frequency = letterFrequency.getOrDefault(character, 0);
-                //Incremento la frequenza del carattere riscontrato
-                letterFrequency.put(character, frequency + 1);
-            }
+            //Ricavo la frequenza del carattere e se non è mai stato trovato imposto la frequenza a 0
+            int frequency = characterFrequency.getOrDefault(character, 0);
+            //Incremento la frequenza del carattere riscontrato
+            characterFrequency.put(character, frequency + 1);
         }
-        return letterFrequency;
+        return characterFrequency;
     }
 
     //Stampa la tabella delle lettere con la corrispettiva frequenza
-    private void printFrequencyTable(Map<Character, Integer> letterFrequency) {
+    private void printFrequencyTable(Map<Character, Integer> characterFrequency) {
 
         //Ordino la tabella delle frequenze in modo decrescente
-        Map<Character, Integer> sortedMap = sortByFrequency(letterFrequency);
+        Map<Character, Integer> sortedMap = sortByFrequency(characterFrequency);
 
-        System.out.println("| Letter | Frequency |");
-        System.out.println("|--------|-----------|");
+        System.out.println("| Character | Frequency |");
+        System.out.println("|-----------|-----------|");
 
         //Scorro tutti gli elementi (Entry) dell'oggetto Map
         for (Map.Entry<Character, Integer> entry : sortedMap.entrySet()) {
@@ -127,9 +129,9 @@ public class HuffmanEncoding {
     }
 
     //Ordina i valori della mappa delle frequenze delle lettere in ordine decrescente.
-    private Map<Character, Integer> sortByFrequency(Map<Character, Integer> letterFrequency) {
+    private Map<Character, Integer> sortByFrequency(Map<Character, Integer> characterFrequency) {
         //Creo una lista di estries di Map, dalla mappa delle frequenze delle lettere
-        List<Map.Entry<Character, Integer>> entries = new ArrayList<>(letterFrequency.entrySet());
+        List<Map.Entry<Character, Integer>> entries = new ArrayList<>(characterFrequency.entrySet());
 
         //Ordinamento della lista in base ai valori in ordine decrescente utilizzando un comparatore personalizzato
         Collections.sort(entries, new Comparator<Map.Entry<Character, Integer>>() {
