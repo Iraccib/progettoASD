@@ -16,30 +16,32 @@ public class WriteJSON {
     //Metodi:
     //Genera il JSON della codifica dei caratteri (Huffman)
     private JSONObject createVariableLengthCodesJSON(Map<Character, String> mapHuffmanCodes) {
-        
+
         //Memorizzo quanti caratteri sono codificati
         int howManyCharacter = 0;
-        
+
         JSONObject jsonObject = new JSONObject();
-        
-        //Conterrà gli oggetti character e code
-        JSONObject charAndcodeObject = new JSONObject();
-        
+
         //Creo un array di oggetti, necessario per la futura lettura
         JSONArray jsonArray = new JSONArray();
 
         //Creo i nodi di Huffman iniziali per ogni lettera con associata la frequenza
         for (Map.Entry<Character, String> entry : mapHuffmanCodes.entrySet()) {
-            charAndcodeObject.put("character", ""+entry.getKey());
-            charAndcodeObject.put("code", entry.getValue());
+
+            //Conterrà gli oggetti character e code
+            JSONObject charAndcodeObject = new JSONObject();
             
+            char character = entry.getKey();
+            charAndcodeObject.put("character", "" + character);
+            charAndcodeObject.put("code", entry.getValue());
+
             jsonArray.add(charAndcodeObject);
             howManyCharacter++;
         }
-        
+
         jsonObject.put("numberCharacter", howManyCharacter);
         jsonObject.put("encode", jsonArray);
-        
+
         return jsonObject;
     }
 

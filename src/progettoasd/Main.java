@@ -6,6 +6,7 @@ import java.io.FileNotFoundException;
 import java.io.FileReader;
 import java.io.IOException;
 import java.util.Map;
+import progettoasd.json.ReadJSON;
 import progettoasd.json.WriteJSON;
 import progettoasd.tree.HuffmanNode;
 
@@ -22,6 +23,7 @@ public class Main {
         wnd.setVisible(true);
 
     }
+
     //Avvia la codifica del file come input, convertendolo prima in stringa
     public static String encode(File inputFile) throws IOException {
         return encoding(fileToString(inputFile));
@@ -78,6 +80,8 @@ public class Main {
             //Errore
             return "-1";
         }
+
+        ReadJSON.readFile();
 
         return textEncoded;
     }
