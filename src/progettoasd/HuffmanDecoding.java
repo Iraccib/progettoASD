@@ -6,7 +6,7 @@ import progettoasd.json.ReadJSON;
 
 public class HuffmanDecoding {
 
-    private String plainText;
+    private String plainText = "";
     private String cipherText;
 
     private static Map<String, Character> mapHuffmanCodes;
