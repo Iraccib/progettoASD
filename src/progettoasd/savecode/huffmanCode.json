@@ -1,1 +1,1 @@
-{"HuffmanCode":{"encode":[{"character":"a","code":"100"},{"character":"\"","code":"0"},{"character":"c","code":"111"},{"character":"i","code":"110"},{"character":"o","code":"101"}],"numberCharacter":5},"textEncoded":"01111101001010"}
+{"HuffmanCode":{"encode":[{"character":"a","code":"100"},{"character":"\"","code":"0"},{"character":"c","code":"111"},{"character":"i","code":"110"},{"character":"o","code":"101"}],"numberCharacter":5},"cipherText":"01111101001010"}
