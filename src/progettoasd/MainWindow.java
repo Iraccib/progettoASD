@@ -2,10 +2,13 @@ package progettoasd;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.io.DataInputStream;
 import java.io.DataOutputStream;
 import java.io.File;
+import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.util.Map;
 import javax.swing.JFrame;
 import javax.swing.JFileChooser;
 import javax.swing.filechooser.FileNameExtensionFilter;
@@ -27,6 +30,9 @@ public class MainWindow extends JFrame implements ActionListener {
     private String pathOutputFile;
 
     private HuffmanEncoding huffmanEncoding;
+
+    String cipherText = "";
+    String textBin_read = "";
 
     /**
      * Creates new form MainWindowCopy
@@ -239,19 +245,13 @@ public class MainWindow extends JFrame implements ActionListener {
 
         //outputStr va salvata in outputFile
         if (outputFileChooser.getSelectedFile() != null) {//Salvo la codifica di Huffman
-            
+
             String pathFileNameDefault = "./src/progettoasd/savecode/huffmanCode.bin";
 
-            try (DataOutputStream outputStream = new DataOutputStream(new FileOutputStream(pathFileNameDefault))) {
-                // Scriv0 la sequenza di 0 ed 1 nel file
-                WriteBinary.writeBinarySequence(outputStream, huffmanEncoding.getCipherText());
+            writeBin(pathFileNameDefault);
 
-                System.out.println("File binario creato con successo: "+pathFileNameDefault);
-            } catch (IOException e) {
-                System.err.println("Errore durante la scrittura del file: " + e.getMessage());
-            }
+            readBin(pathFileNameDefault);
 
-            
             if (!writeJSON.writeFile(huffmanEncoding.getHuffmanCodeMap(), huffmanEncoding.getCipherText(), pathOutputFile)) {
                 //Errore
                 System.err.println("Errore Salvataggio");
@@ -303,4 +303,41 @@ public class MainWindow extends JFrame implements ActionListener {
     private javax.swing.JTextArea taInput;
     private javax.swing.JTextArea taOutput;
     // End of variables declaration//GEN-END:variables
+
+    private void writeBin(String pathFileNameDefault) {
+        try (DataOutputStream outputStream = new DataOutputStream(new FileOutputStream(pathFileNameDefault))) {
+
+            cipherText = huffmanEncoding.getCipherText();
+
+            //Scrivo la lunghezza del testo cifrato, utile se il testo non è lungo a multipli di 8 bit
+            //Mi permetterà di leggere (più che altro tagliare) il testo necessario
+            outputStream.writeInt(cipherText.length());
+
+            //Scrive la sequenza di 0 ed 1 nel file
+            WriteBinary.writeBinarySequence(outputStream, cipherText);
+
+            System.out.println("File binario creato con successo: " + pathFileNameDefault);
+        } catch (IOException e) {
+            System.err.println("Errore durante la scrittura del file: " + e.getMessage());
+        }
+    }
+
+    private void readBin(String pathFileNameDefault) {
+        try (DataInputStream inputStream = new DataInputStream(new FileInputStream(pathFileNameDefault))) {
+            
+            //Capisco quanto è lunga la sequenza
+            int cipherTextLength = inputStream.readInt();
+            
+            //Legge la sequenza di 0 ed 1 dal file
+            textBin_read = ReadBinary.readBinarySequence(inputStream, cipherTextLength);
+
+            //Taglio il testo letto per la lunghezza del testo cifrato 
+            textBin_read = textBin_read.substring(0, cipherTextLength);
+
+            System.out.println("Sequenza binaria: " + textBin_read);
+
+        } catch (IOException e) {
+            System.err.println("Errore durante la lettura del file: " + e.getMessage());
+        }
+    }
 }
