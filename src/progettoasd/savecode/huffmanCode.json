@@ -1,1 +1,1 @@
-{"HuffmanCode":{"encode":[{"character":"a","code":"1"},{"character":"c","code":"0"}],"numberCharacter":2},"textEncoded":"1110"}
+{"HuffmanCode":{"encode":[{"character":"a","code":"100"},{"character":"\"","code":"0"},{"character":"c","code":"111"},{"character":"i","code":"110"},{"character":"o","code":"101"}],"numberCharacter":5},"textEncoded":"01111101001010"}

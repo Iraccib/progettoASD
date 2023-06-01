@@ -31,11 +31,13 @@ public class HuffmanEncoding {
     }
 
     //Ritorna la dimensione (in bit) della string plainText
+    //Ogni carattere è composto da 8 bit
     public int getPlainTextBitLength() {
         return plainText.getBytes().length * 8;
     }
 
     //Ritorna la dimensione (in bit) della string plainText
+    //Ogni carattere rappresenta 1 bit
     public int getCipherTextBitLength() {
         return cipherText.getBytes().length;
     }

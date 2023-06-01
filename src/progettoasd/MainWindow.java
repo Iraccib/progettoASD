@@ -196,6 +196,8 @@ public class MainWindow extends JFrame implements ActionListener {
             //File input selezionato
             inputFile = inputFileChooser.getSelectedFile();
             btnInputFile.setText(inputFile.getName());
+            taInput.setText("");
+            taInput.setEnabled(false);
         }
 
     }

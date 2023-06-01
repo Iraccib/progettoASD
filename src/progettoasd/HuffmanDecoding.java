@@ -13,7 +13,7 @@ public class HuffmanDecoding {
 
     private ReadJSON readJSON = new ReadJSON();
 
-    //Decodifica il fiel ricevuto
+    //Decodifica il file ricevuto
     public void decode(File inputFile) {
         //Leggo il file JSON
         readJSON.readFile();
