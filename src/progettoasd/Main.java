@@ -13,7 +13,7 @@ public class Main {
     private static WriteJSON writeJSON = new WriteJSON();
     private static HuffmanEncoding huffmanEncoding = new HuffmanEncoding();
     private static HuffmanDecoding huffmanDecoding = new HuffmanDecoding();
-
+    
     public static void main(String[] args) throws IOException {
         
         MainWindow wnd = new MainWindow();
@@ -24,7 +24,7 @@ public class Main {
         System.out.println("Testo decodificato: "+huffmanDecoding.getPlainText());
 
     }
-
+    
     //Avvia la codifica del file come input, convertendolo prima in stringa
     public static HuffmanEncoding encode(File inputFile) throws IOException {
         return encode(fileToString(inputFile));

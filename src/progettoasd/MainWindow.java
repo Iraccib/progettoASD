@@ -2,7 +2,9 @@ package progettoasd;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.io.DataOutputStream;
 import java.io.File;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import javax.swing.JFrame;
 import javax.swing.JFileChooser;
@@ -236,8 +238,20 @@ public class MainWindow extends JFrame implements ActionListener {
         }
 
         //outputStr va salvata in outputFile
-        if (outputFileChooser.getSelectedFile() != null) {
-            //Salvo la codifica di Huffman
+        if (outputFileChooser.getSelectedFile() != null) {//Salvo la codifica di Huffman
+            
+            String pathFileNameDefault = "./src/progettoasd/savecode/huffmanCode.bin";
+
+            try (DataOutputStream outputStream = new DataOutputStream(new FileOutputStream(pathFileNameDefault))) {
+                // Scriv0 la sequenza di 0 ed 1 nel file
+                WriteBinary.writeBinarySequence(outputStream, huffmanEncoding.getCipherText());
+
+                System.out.println("File binario creato con successo: "+pathFileNameDefault);
+            } catch (IOException e) {
+                System.err.println("Errore durante la scrittura del file: " + e.getMessage());
+            }
+
+            
             if (!writeJSON.writeFile(huffmanEncoding.getHuffmanCodeMap(), huffmanEncoding.getCipherText(), pathOutputFile)) {
                 //Errore
                 System.err.println("Errore Salvataggio");
