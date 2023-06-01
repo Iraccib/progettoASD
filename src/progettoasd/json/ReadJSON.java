@@ -14,15 +14,16 @@ public class ReadJSON {
     //Attributi:
     public final static String PATHNAME = "./src/progettoasd/savecode/huffmanCode.json";
 
-    private static Map<Character, String> mapHuffmanCodes;
+    private static Map<String, Character> mapHuffmanCodes;
     private static JSONParser parser = new JSONParser();
     private static JSONObject jsonObject;
 
-    private static String textEncoded;
+    private static String cipherText;
 
     //Leggo lo stato dell'Inventario salvato nel file e ci costruisco un nuovo inventario
     private static void readHuffmanCode() {
 
+        //La mappa è inverita rispetto al solito: <codice,carattere> uso il codice come chiave
         mapHuffmanCodes = new HashMap<>();
 
         JSONObject huffmanCodeJSONObject = (JSONObject) jsonObject.get("HuffmanCode");
@@ -42,13 +43,13 @@ public class ReadJSON {
             String code = (String) elements.get("code");
 
             //Mi salvo la codifica
-            mapHuffmanCodes.put(character, code);
+            mapHuffmanCodes.put(code,character);
 
         }
     }
 
-    private static void readTextEncoded() {
-        textEncoded = (String) jsonObject.get("textEncoded");
+    private static void readCipherText() {
+        cipherText = (String) jsonObject.get("cipherText");
     }
 
     //Metodo che legge il contenuto di un salvataggio
@@ -69,28 +70,28 @@ public class ReadJSON {
         //Leggo lo stato del codice di Huffman
         readHuffmanCode();
         //Leggo il testo codificato
-        readTextEncoded();
+        readCipherText();
 
         System.out.println("\nTesto letto da file salvato, codice della classe ReadJSON.java:");
 
-        for (Map.Entry<Character, String> entry : mapHuffmanCodes.entrySet()) {
-            System.out.println(entry.getKey() + ": " + entry.getValue());
+        for (Map.Entry<String, Character> entry : mapHuffmanCodes.entrySet()) {
+            System.out.println(entry.getValue()+ ": " + entry.getKey() );
         }
 
-        System.out.println("Testo letto: " + textEncoded);
+        System.out.println("Testo letto: " + cipherText);
 
         return true; //Ritorna true se non riscontra errori
 
     }//end method readFile()
 
     //Restituisce la mappa di Huffman
-    public Map<Character, String> getMapHuffmanCodes() {
+    public Map<String, Character> getMapHuffmanCodes() {
         return mapHuffmanCodes;
     }
 
     //Restituisce il testo codificato
-    public String getTextEncoded() {
-        return textEncoded;
+    public String getCipherText() {
+        return cipherText;
     }
 
 }//end class

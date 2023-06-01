@@ -7,6 +7,7 @@ import java.io.IOException;
 import javax.swing.JFrame;
 import javax.swing.JFileChooser;
 import javax.swing.filechooser.FileNameExtensionFilter;
+import progettoasd.json.ReadJSON;
 import progettoasd.json.WriteJSON;
 
 public class MainWindow extends JFrame implements ActionListener {
@@ -34,11 +35,11 @@ public class MainWindow extends JFrame implements ActionListener {
         //Impongo all'inputFileChooser di selezionare solo file di testo
         inputFileChooser.setFileSelectionMode(JFileChooser.FILES_ONLY);
         inputFileChooser.setAcceptAllFileFilterUsed(false);
-        
+
         //Filtro per i file .txt
         FileNameExtensionFilter txtFilter = new FileNameExtensionFilter("TXT File", "txt");
         inputFileChooser.addChoosableFileFilter(txtFilter);
-        
+
         //Filtro per i file .json
         FileNameExtensionFilter jsonFilter = new FileNameExtensionFilter("JSON File", "json");
         inputFileChooser.addChoosableFileFilter(jsonFilter);
@@ -208,7 +209,7 @@ public class MainWindow extends JFrame implements ActionListener {
         if (returnVal == JFileChooser.APPROVE_OPTION) {
             outputFile = outputFileChooser.getSelectedFile();
             btnOutputFile.setText(outputFile.getName());
-            pathOutputFile = outputFile.getPath() + ".json";
+            pathOutputFile = outputFile.getPath();
         }
 
     }
@@ -235,10 +236,14 @@ public class MainWindow extends JFrame implements ActionListener {
         //outputStr va salvata in outputFile
         if (outputFileChooser.getSelectedFile() != null) {
             //Salvo la codifica di Huffman
-            if (!writeJSON.writeFile(huffmanEncoding.getHuffmanCodeMap(), huffmanEncoding.getCipherText(),pathOutputFile)) {
+            if (!writeJSON.writeFile(huffmanEncoding.getHuffmanCodeMap(), huffmanEncoding.getCipherText(), pathOutputFile)) {
                 //Errore
                 System.err.println("Errore Salvataggio");
             }
+
+            //Da rimuovere è solo a fini di test
+            ReadJSON.readFile();
+
         }
         //outputStr va stampata in taOutput
 

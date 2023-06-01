@@ -8,8 +8,6 @@ import org.json.simple.*;
 public class WriteJSON {
 
     //Attributi:
-    //Pathname in cui si deve salvare
-    private final static String PATHNAME = "./src/progettoasd/savecode/huffmanCode.json";
 
     private JSONObject jsonObject;
 
@@ -61,7 +59,7 @@ public class WriteJSON {
 
         jsonObject.put("HuffmanCode", createVariableLengthCodesJSON(mapHuffmanCodes));
         //Genera il JSON del testo codificato (Huffman)
-        jsonObject.put("textEncoded", textEncoded);
+        jsonObject.put("cipherText", textEncoded);
 
         //Converto il JSON in String
         String jsonString = JSONtoString(jsonObject);

@@ -12,11 +12,16 @@ public class Main {
 
     private static WriteJSON writeJSON = new WriteJSON();
     private static HuffmanEncoding huffmanEncoding = new HuffmanEncoding();
+    private static HuffmanDecoding huffmanDecoding = new HuffmanDecoding();
 
     public static void main(String[] args) throws IOException {
-
+        
         MainWindow wnd = new MainWindow();
         wnd.setVisible(true);
+        
+        //Codice di prova
+        huffmanDecoding.decode(null);
+        System.out.println("Testo decodificato: "+huffmanDecoding.getPlainText());
 
     }
 
@@ -32,11 +37,31 @@ public class Main {
         //Stampo il testo codificato solo a fini di test
         System.out.println(huffmanEncoding.getCipherText());
 
-        //Da rimuovere è solo a fini di test
-        //ReadJSON.readFile();
-
         return huffmanEncoding;
     }
+
+    /*
+    //Avvia la decodifica del file come input, convertendolo prima in stringa
+    public static String decode(File inputFile) throws IOException {
+        
+        huffmanDecoding.decode(inputFile);
+        
+        return huffmanDecoding.getPlainText();
+    }
+
+    
+    //Si occupa di decodificare la stringa in input
+    public static String decode(String inputStr) {
+        huffmanDecoding.encode(inputStr);
+
+        //Stampo il testo codificato solo a fini di test
+        System.out.println(huffmanDecoding.getCipherText());
+
+        //Da rimuovere è solo a fini di test
+        //ReadJSON.readFile();
+        return huffmanEncoding;
+    }*/
+
 
     //Converto il contenuto del file in input come stringa
     private static String fileToString(File inputFile) throws FileNotFoundException, IOException {
@@ -57,5 +82,5 @@ public class Main {
         }
         return textFile;
     }
-    
+
 }
