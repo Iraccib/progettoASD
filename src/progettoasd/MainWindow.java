@@ -315,6 +315,10 @@ public class MainWindow extends JFrame implements ActionListener {
 
             //Scrive la sequenza di 0 ed 1 nel file
             WriteBinary.writeBinarySequence(outputStream, cipherText);
+            
+            
+            // Scrivi la mappa di Huffman nel file
+            WriteBinary.writeHuffmanMap(outputStream, huffmanEncoding.getHuffmanCodeMap());
 
             System.out.println("File binario creato con successo: " + pathFileNameDefault);
         } catch (IOException e) {
@@ -322,7 +326,7 @@ public class MainWindow extends JFrame implements ActionListener {
         }
     }
 
-    private void readBin(String pathFileNameDefault) {
+    public void readBin(String pathFileNameDefault) {
         try (DataInputStream inputStream = new DataInputStream(new FileInputStream(pathFileNameDefault))) {
             
             //Capisco quanto è lunga la sequenza
@@ -333,8 +337,18 @@ public class MainWindow extends JFrame implements ActionListener {
 
             //Taglio il testo letto per la lunghezza del testo cifrato 
             textBin_read = textBin_read.substring(0, cipherTextLength);
-
+            
             System.out.println("Sequenza binaria: " + textBin_read);
+            
+            // Leggi la mappa di Huffman dal file
+            Map<Character, String> huffmanMap = ReadBinary.readHuffmanMap(inputStream);
+
+            // Stampa la mappa di Huffman
+            System.out.println("Mappa di Huffman:");
+            for (Map.Entry<Character, String> entry : huffmanMap.entrySet()) {
+                System.out.println(entry.getKey() + " -> " + entry.getValue());
+            }
+
 
         } catch (IOException e) {
             System.err.println("Errore durante la lettura del file: " + e.getMessage());
