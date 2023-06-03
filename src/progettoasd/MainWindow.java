@@ -17,8 +17,6 @@ import progettoasd.json.WriteJSON;
 
 public class MainWindow extends JFrame implements ActionListener {
 
-    private static WriteJSON writeJSON = new WriteJSON();
-
     private JFileChooser inputFileChooser = new JFileChooser();
 
     private JFileChooser outputFileChooser = new JFileChooser();
@@ -88,6 +86,7 @@ public class MainWindow extends JFrame implements ActionListener {
         setTitle("Huffman Coding");
         setBounds(new java.awt.Rectangle(0, 0, 0, 0));
         setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        setPreferredSize(new java.awt.Dimension(505, 530));
         setResizable(false);
         getContentPane().setLayout(new java.awt.GridBagLayout());
 
@@ -149,11 +148,6 @@ public class MainWindow extends JFrame implements ActionListener {
         getContentPane().add(jScrollPane2, gridBagConstraints);
 
         btnDecode.setText("Decodifica");
-        btnDecode.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnDecodeActionPerformed(evt);
-            }
-        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 3;
@@ -201,10 +195,6 @@ public class MainWindow extends JFrame implements ActionListener {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void btnDecodeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDecodeActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_btnDecodeActionPerformed
-
     //Pulsante file input cliccato
     private void btnInputFileActionPerformed(ActionEvent evt) {
 
@@ -222,7 +212,7 @@ public class MainWindow extends JFrame implements ActionListener {
 
     }
 
-    //Pulsante file output cliccato
+//Pulsante file output cliccato
     private void btnOutputFileActionPerformed(ActionEvent evt) {
 
         int returnVal = outputFileChooser.showSaveDialog(null);
@@ -236,7 +226,7 @@ public class MainWindow extends JFrame implements ActionListener {
 
     }
 
-    //Pulsante codifica cliccato
+//Pulsante codifica cliccato
     private void btnEncodeActionPerformed(ActionEvent evt) {
 
         String ouputStr = "";
@@ -307,6 +297,8 @@ public class MainWindow extends JFrame implements ActionListener {
         //btnOutputFile cliccato
         if (evt.getSource() == btnOutputFile) {
             btnOutputFileActionPerformed(evt);
+        }
+
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
