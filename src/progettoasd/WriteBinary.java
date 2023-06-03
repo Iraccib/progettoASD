@@ -1,13 +1,39 @@
 package progettoasd;
 
 import java.io.DataOutputStream;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.util.Map;
 
 public class WriteBinary {
+    
+    private static Map<String, Character> mapHuffmanCodes;
+
+    private static String cipherText;
+    
+    public void writeBin(Map<Character, String> mapHuffmanCodes, String cipherText, String pathOutputFile) {
+        try (DataOutputStream outputStream = new DataOutputStream(new FileOutputStream(pathOutputFile))) {
+            
+            this.cipherText = cipherText; 
+
+            //Scrivo la lunghezza del testo cifrato, utile se il testo non è lungo a multipli di 8 bit
+            //Mi permetterà di leggere (più che altro tagliare) il testo necessario
+            outputStream.writeInt(cipherText.length());
+
+            //Scrive la sequenza di 0 ed 1 nel file
+            WriteBinary.writeBinarySequence(outputStream, cipherText);
+
+            // Scrivi la mappa di Huffman nel file
+            WriteBinary.writeHuffmanMap(outputStream, mapHuffmanCodes);
+
+            System.out.println("File binario creato con successo: " + pathOutputFile);
+        } catch (IOException e) {
+            System.err.println("Errore durante la scrittura del file: " + e.getMessage());
+        }
+    }
 
     //Scrive la sequenza di 0 ed 1 nel file del testo codificato
-    public static void writeBinarySequence(DataOutputStream outputStream, String binarySequence) throws IOException {
+    private static void writeBinarySequence(DataOutputStream outputStream, String binarySequence) throws IOException {
 
         int length = binarySequence.length();
 
@@ -26,7 +52,7 @@ public class WriteBinary {
     }
     
     //Scrive la mappa dei caratteri di Huffman
-    public static void writeHuffmanMap(DataOutputStream outputStream, Map<Character, String> huffmanMap) throws IOException {
+    private static void writeHuffmanMap(DataOutputStream outputStream, Map<Character, String> huffmanMap) throws IOException {
         
         //Scrive la dimensione della mappa di Huffman nel file
         outputStream.writeInt(huffmanMap.size());

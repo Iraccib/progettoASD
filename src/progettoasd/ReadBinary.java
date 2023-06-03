@@ -1,14 +1,46 @@
 package progettoasd;
 
 import java.io.DataInputStream;
+import java.io.FileInputStream;
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
 
 public class ReadBinary {
 
+    private String cipherText = "";
+    private Map<String, Character> reverseHuffmanMap;
+
+    public void readBin(String pathFile) {
+        try (DataInputStream inputStream = new DataInputStream(new FileInputStream(pathFile))) {
+
+            //Capisco quanto è lunga la sequenza
+            int cipherTextBinLength = inputStream.readInt();
+
+            //Legge la sequenza di 0 ed 1 dal file
+            cipherText = ReadBinary.readBinarySequence(inputStream, cipherTextBinLength);
+
+            //Taglio il testo letto per la lunghezza del testo cifrato 
+            cipherText = cipherText.substring(0, cipherTextBinLength);
+
+            System.out.println("Sequenza binaria: " + cipherText);
+
+            //Legge la mappa di Huffman dal file
+            reverseHuffmanMap = ReadBinary.readHuffmanMap(inputStream);
+
+            // Stampa la mappa di Huffman
+            System.out.println("Mappa di Huffman:");
+            for (Map.Entry<String, Character> entry : reverseHuffmanMap.entrySet()) {
+                System.out.println(entry.getValue() + " -> " + entry.getKey());
+            }
+
+        } catch (IOException e) {
+            System.err.println("Errore durante la lettura del file: " + e.getMessage());
+        }
+    }
+
     //Legge la sequenza di 0 ed 1 del testo criptato con Huffman
-    public static String readBinarySequence(DataInputStream inputStream, int sequenceLength) throws IOException {
+    private static String readBinarySequence(DataInputStream inputStream, int sequenceLength) throws IOException {
         //USato per concatenare le stringhe
         StringBuilder binarySequence = new StringBuilder();
 
@@ -26,10 +58,10 @@ public class ReadBinary {
 
         return binarySequence.toString();
     }
-    
+
     //Legge la mappa dei caratteri di Huffman
-    public static Map<Character, String> readHuffmanMap(DataInputStream inputStream) throws IOException {
-        Map<Character, String> huffmanMap = new HashMap<>();
+    private static Map<String, Character> readHuffmanMap(DataInputStream inputStream) throws IOException {
+        Map<String, Character> huffmanMap = new HashMap<>();
 
         //Legge la dimensione della mappa di Huffman dal file
         int mapSize = inputStream.readInt();
@@ -44,17 +76,25 @@ public class ReadBinary {
             byte[] codeBytes = new byte[codeLength];
             //Legge in modo completo un array di byte con quantità codeBytes, dallo stream di input corrente
             inputStream.readFully(codeBytes);//Se non ci sono abbastanza byte disponibili nel flusso di input, il metodo si bloccherà 
-                                               //fino a quando non saranno disponibili abbastanza byte o si verificherà un'eccezione di input/output.
-                                               //
-                                               //Per gestire l'errore/eccezione basta lavorare sul try () del metodo readBin() - Classe MainWindow.java
-                                               //
+            //fino a quando non saranno disponibili abbastanza byte o si verificherà un'eccezione di input/output.
+            //
+            //Per gestire l'errore/eccezione basta lavorare sul try () del metodo readBin() - Classe MainWindow.java
+            //
             //Converte il codice Huffman in una stringa
             String huffmanCode = new String(codeBytes);
-            //Aggiunge la coppia chiave-valore alla mappa di Huffman
-            huffmanMap.put(character, huffmanCode);
+            //Aggiunge la coppia valore-chiave alla mappa di Huffman
+            huffmanMap.put(huffmanCode, character);
         }
 
         return huffmanMap;
+    }
+
+    public Map<String, Character> getReverseHuffmanMap() {
+        return reverseHuffmanMap;
+    }
+
+    public String getCipherText() {
+        return cipherText;
     }
 
 }

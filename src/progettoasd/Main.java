@@ -5,7 +5,7 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.FileReader;
 import java.io.IOException;
-import progettoasd.json.ReadJSON;
+import java.util.Map;
 import progettoasd.json.WriteJSON;
 
 public class Main {
@@ -13,18 +13,21 @@ public class Main {
     private static WriteJSON writeJSON = new WriteJSON();
     private static HuffmanEncoding huffmanEncoding = new HuffmanEncoding();
     private static HuffmanDecoding huffmanDecoding = new HuffmanDecoding();
-    
+
+    private static ReadBinary readBinary = new ReadBinary();
+    private static WriteBinary writeBinary = new WriteBinary();
+
     public static void main(String[] args) throws IOException {
-        
+
         MainWindow wnd = new MainWindow();
         wnd.setVisible(true);
-        
+
         //Codice di prova
         huffmanDecoding.decode(null);
-        System.out.println("Testo decodificato: "+huffmanDecoding.getPlainText());
+        System.out.println("Testo decodificato: " + huffmanDecoding.getPlainText());
 
     }
-    
+
     //Avvia la codifica del file come input, convertendolo prima in stringa
     public static HuffmanEncoding encode(File inputFile) throws IOException {
         return encode(fileToString(inputFile));
@@ -38,6 +41,14 @@ public class Main {
         System.out.println(huffmanEncoding.getCipherText());
 
         return huffmanEncoding;
+    }
+
+    public static void writeBin(Map<Character, String> mapHuffmanCodes, String cipherText, String pathOutputFile) {
+        writeBinary.writeBin(mapHuffmanCodes, cipherText, pathOutputFile);
+    }
+
+    public static void readBin(String pathInputFile) {
+        readBinary.readBin(pathInputFile);
     }
 
     /*
@@ -61,8 +72,6 @@ public class Main {
         //ReadJSON.readFile();
         return huffmanEncoding;
     }*/
-
-
     //Converto il contenuto del file in input come stringa
     private static String fileToString(File inputFile) throws FileNotFoundException, IOException {
 
@@ -82,5 +91,5 @@ public class Main {
         }
         return textFile;
     }
-    
+
 }
