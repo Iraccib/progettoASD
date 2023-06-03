@@ -28,11 +28,14 @@ public class MainWindow extends JFrame implements ActionListener {
     private File outputFile;
 
     private String pathOutputFile;
+    private String pathInputFile;
 
     private HuffmanEncoding huffmanEncoding;
 
     String cipherText = "";
     String textBin_read = "";
+
+    private final static String extensionEncodingAndDecoding = ".bin";
 
     /**
      * Creates new form MainWindowCopy
@@ -85,7 +88,6 @@ public class MainWindow extends JFrame implements ActionListener {
         setTitle("Huffman Coding");
         setBounds(new java.awt.Rectangle(0, 0, 0, 0));
         setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
-        setPreferredSize(new java.awt.Dimension(505, 530));
         setResizable(false);
         getContentPane().setLayout(new java.awt.GridBagLayout());
 
@@ -147,6 +149,11 @@ public class MainWindow extends JFrame implements ActionListener {
         getContentPane().add(jScrollPane2, gridBagConstraints);
 
         btnDecode.setText("Decodifica");
+        btnDecode.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnDecodeActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 3;
@@ -194,6 +201,10 @@ public class MainWindow extends JFrame implements ActionListener {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    private void btnDecodeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDecodeActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnDecodeActionPerformed
+
     //Pulsante file input cliccato
     private void btnInputFileActionPerformed(ActionEvent evt) {
 
@@ -203,6 +214,7 @@ public class MainWindow extends JFrame implements ActionListener {
 
             //File input selezionato
             inputFile = inputFileChooser.getSelectedFile();
+            pathInputFile = inputFile.getPath();
             btnInputFile.setText(inputFile.getName());
             taInput.setText("");
             taInput.setEnabled(false);
@@ -246,20 +258,22 @@ public class MainWindow extends JFrame implements ActionListener {
         //outputStr va salvata in outputFile
         if (outputFileChooser.getSelectedFile() != null) {//Salvo la codifica di Huffman
 
-            String pathFileNameDefault = "./src/progettoasd/savecode/huffmanCode.bin";
+            pathOutputFile = checkExtension(pathOutputFile, extensionEncodingAndDecoding);
 
-            writeBin(pathFileNameDefault);
+            //Scrivo il file Bin
+            Main.writeBin(huffmanEncoding.getHuffmanCodeMap(), huffmanEncoding.getCipherText(), pathOutputFile);
+            
+            
+            pathInputFile = checkExtension(pathInputFile, extensionEncodingAndDecoding);
+            Main.readBin(pathInputFile);
 
-            readBin(pathFileNameDefault);
-
+            /*
             if (!writeJSON.writeFile(huffmanEncoding.getHuffmanCodeMap(), huffmanEncoding.getCipherText(), pathOutputFile)) {
                 //Errore
                 System.err.println("Errore Salvataggio");
-            }
-
+            }*/
             //Da rimuovere è solo a fini di test
-            ReadJSON.readFile();
-
+            //ReadJSON.readFile();
         }
         //outputStr va stampata in taOutput
 
@@ -270,6 +284,12 @@ public class MainWindow extends JFrame implements ActionListener {
                 + "\nRisparmio di: " + String.valueOf(huffmanEncoding.getPlainTextBitLength() - huffmanEncoding.getCipherTextBitLength()) + " Bit");
 
     }
+    
+    //
+    //
+    //VA AGGIUNTO IL PULSANTE DI DECODIFICA
+    //
+    //
 
     @Override
     public void actionPerformed(ActionEvent evt) {
@@ -287,8 +307,6 @@ public class MainWindow extends JFrame implements ActionListener {
         //btnOutputFile cliccato
         if (evt.getSource() == btnOutputFile) {
             btnOutputFileActionPerformed(evt);
-        }
-
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
@@ -304,54 +322,14 @@ public class MainWindow extends JFrame implements ActionListener {
     private javax.swing.JTextArea taOutput;
     // End of variables declaration//GEN-END:variables
 
-    private void writeBin(String pathFileNameDefault) {
-        try (DataOutputStream outputStream = new DataOutputStream(new FileOutputStream(pathFileNameDefault))) {
+    //Controlla se il file selezionato abbia la giusta estensione o no
+    private String checkExtension(String pathFile, String correctExtension) {
+        //Ricavo l'estensione del file
+        String extensionOutputFile = pathFile.substring(pathOutputFile.length() - 4, pathOutputFile.length());
+        if (!extensionOutputFile.equals(correctExtension)) {
+            pathFile += correctExtension;
+        }//Se è giusta non faccio nulla
 
-            cipherText = huffmanEncoding.getCipherText();
-
-            //Scrivo la lunghezza del testo cifrato, utile se il testo non è lungo a multipli di 8 bit
-            //Mi permetterà di leggere (più che altro tagliare) il testo necessario
-            outputStream.writeInt(cipherText.length());
-
-            //Scrive la sequenza di 0 ed 1 nel file
-            WriteBinary.writeBinarySequence(outputStream, cipherText);
-            
-            
-            // Scrivi la mappa di Huffman nel file
-            WriteBinary.writeHuffmanMap(outputStream, huffmanEncoding.getHuffmanCodeMap());
-
-            System.out.println("File binario creato con successo: " + pathFileNameDefault);
-        } catch (IOException e) {
-            System.err.println("Errore durante la scrittura del file: " + e.getMessage());
-        }
-    }
-
-    public void readBin(String pathFileNameDefault) {
-        try (DataInputStream inputStream = new DataInputStream(new FileInputStream(pathFileNameDefault))) {
-            
-            //Capisco quanto è lunga la sequenza
-            int cipherTextLength = inputStream.readInt();
-            
-            //Legge la sequenza di 0 ed 1 dal file
-            textBin_read = ReadBinary.readBinarySequence(inputStream, cipherTextLength);
-
-            //Taglio il testo letto per la lunghezza del testo cifrato 
-            textBin_read = textBin_read.substring(0, cipherTextLength);
-            
-            System.out.println("Sequenza binaria: " + textBin_read);
-            
-            // Leggi la mappa di Huffman dal file
-            Map<Character, String> huffmanMap = ReadBinary.readHuffmanMap(inputStream);
-
-            // Stampa la mappa di Huffman
-            System.out.println("Mappa di Huffman:");
-            for (Map.Entry<Character, String> entry : huffmanMap.entrySet()) {
-                System.out.println(entry.getKey() + " -> " + entry.getValue());
-            }
-
-
-        } catch (IOException e) {
-            System.err.println("Errore durante la lettura del file: " + e.getMessage());
-        }
+        return pathFile;
     }
 }
