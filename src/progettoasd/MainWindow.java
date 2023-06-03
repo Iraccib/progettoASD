@@ -253,9 +253,9 @@ public class MainWindow extends JFrame implements ActionListener {
             //Scrivo il file Bin
             Main.writeBin(huffmanEncoding.getHuffmanCodeMap(), huffmanEncoding.getCipherText(), pathOutputFile);
             
-            
-            pathInputFile = checkExtension(pathInputFile, extensionEncodingAndDecoding);
-            Main.readBin(pathInputFile);
+            //E' SOLO UNA COSA MOMENTANEA bisogna fare il tasto decodifica
+            //pathInputFile = checkExtension(pathInputFile, extensionEncodingAndDecoding);
+            System.out.println("Testo decodificato BIN : " + Main.decode(pathOutputFile));//ci andrebbe pathInputFile
 
             /*
             if (!writeJSON.writeFile(huffmanEncoding.getHuffmanCodeMap(), huffmanEncoding.getCipherText(), pathOutputFile)) {

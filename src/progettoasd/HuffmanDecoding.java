@@ -9,19 +9,21 @@ public class HuffmanDecoding {
     private String plainText = "";
     private String cipherText;
 
-    private static Map<String, Character> mapHuffmanCodes;
+    private static Map<String, Character> reverseMapHuffmanCodes;
 
     private ReadJSON readJSON = new ReadJSON();
+    private static ReadBinary readBinary = new ReadBinary();
 
     //Decodifica il file ricevuto
-    public void decode(File inputFile) {
-        //Leggo il file JSON
-        readJSON.readFile();
+    public void decode(String pathInputFile) {
+        plainText = "";
+        readBinary.readBin(pathInputFile);
+        
         //Ottengo il testo cifrato
-        cipherText = readJSON.getCipherText();
+        cipherText = readBinary.getCipherText();
         //Ottengo la codifica dei caratteri di Huffman
         //La mappa è inverita rispetto al solito: <codice,carattere> uso il codice come chiave
-        mapHuffmanCodes = readJSON.getMapHuffmanCodes();
+        reverseMapHuffmanCodes = readBinary.getReverseHuffmanMap();
 
         String cipherCharacter = "";
 
@@ -33,7 +35,7 @@ public class HuffmanDecoding {
 
             //Ottengo dalla mappa il valore associato al codice appena letto, se non esiste il
             //codice mi restituisce un carattere speciale § (è poco usato come carattere è difficile che coincide con i testi classici)
-            char plainCharacter = mapHuffmanCodes.getOrDefault(cipherCharacter, '§');
+            char plainCharacter = reverseMapHuffmanCodes.getOrDefault(cipherCharacter, '§');
 
             //Il carattere § indica che il testo appena letto non è associato ad alcun carattere della
             //codifica di huffman

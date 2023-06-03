@@ -22,10 +22,6 @@ public class Main {
         MainWindow wnd = new MainWindow();
         wnd.setVisible(true);
 
-        //Codice di prova
-        huffmanDecoding.decode(null);
-        System.out.println("Testo decodificato: " + huffmanDecoding.getPlainText());
-
     }
 
     //Avvia la codifica del file come input, convertendolo prima in stringa
@@ -46,32 +42,15 @@ public class Main {
     public static void writeBin(Map<Character, String> mapHuffmanCodes, String cipherText, String pathOutputFile) {
         writeBinary.writeBin(mapHuffmanCodes, cipherText, pathOutputFile);
     }
-
-    public static void readBin(String pathInputFile) {
-        readBinary.readBin(pathInputFile);
-    }
-
-    /*
+    
     //Avvia la decodifica del file come input, convertendolo prima in stringa
-    public static String decode(File inputFile) throws IOException {
+    public static String decode(String pathInputFile){
         
-        huffmanDecoding.decode(inputFile);
+        huffmanDecoding.decode(pathInputFile);
         
         return huffmanDecoding.getPlainText();
     }
 
-    
-    //Si occupa di decodificare la stringa in input
-    public static String decode(String inputStr) {
-        huffmanDecoding.encode(inputStr);
-
-        //Stampo il testo codificato solo a fini di test
-        System.out.println(huffmanDecoding.getCipherText());
-
-        //Da rimuovere è solo a fini di test
-        //ReadJSON.readFile();
-        return huffmanEncoding;
-    }*/
     //Converto il contenuto del file in input come stringa
     private static String fileToString(File inputFile) throws FileNotFoundException, IOException {
 

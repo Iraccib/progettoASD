@@ -43,6 +43,11 @@ public class WriteBinary {
             //Estrae il chunk di 8 bit dalla sequenza
             String chunk = binarySequence.substring(i, Math.min(i + 8, length));
 
+            if(chunk.length() != 8){
+                chunk += "0000000";
+                chunk = chunk.substring(0,8);
+            }
+            
             //Converte il chunk in un valore byte utilizzando la base binaria (2)
             byte value = (byte) Integer.parseInt(chunk, 2);
 
