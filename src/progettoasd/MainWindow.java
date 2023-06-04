@@ -293,6 +293,11 @@ public class MainWindow extends JFrame implements ActionListener {
         } else {
             //taInput va decodificato
             //Da decidere se e come implementarlo
+            //
+            //La decodifica la farei solo se abbiamo il file BIN come input, 
+            //sennò dobbiamo crearci un nostro protocollo di scrittura dei file codificati
+            //per i file txt e scriverlo sul README.txt 
+            //Non è una cosa primaria, però ci possiamo pensare
         }
 
         //outputStr va salvata in outputFile
