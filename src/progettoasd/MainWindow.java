@@ -37,6 +37,8 @@ public class MainWindow extends JFrame implements ActionListener {
 
     private final static String extensionEncodingAndDecoding = ".bin";
 
+    private final static String extensionFileTxt = ".txt";
+
     /**
      * Creates new form MainWindowCopy
      */
@@ -284,15 +286,10 @@ public class MainWindow extends JFrame implements ActionListener {
         String ouputStr = "";
 
         if (inputFileChooser.getSelectedFile() != null) {
-            
-            
-            //E' SOLO UNA COSA MOMENTANEA bisogna fare il tasto decodifica
             pathInputFile = checkExtension(pathInputFile, extensionEncodingAndDecoding);
 
             //inputFile va decodificato
             huffmanDecoding = Main.decode(pathInputFile);
-            System.out.println("Testo decodificato BIN : " +huffmanDecoding.getPlainText());//ci andrebbe pathInputFile
-
         } else {
             //taInput va decodificato
             //Da decidere se e come implementarlo
@@ -301,7 +298,10 @@ public class MainWindow extends JFrame implements ActionListener {
         //outputStr va salvata in outputFile
         if (outputFileChooser.getSelectedFile() != null) {
 
-            //Da decidere se e come implementarlo
+            pathOutputFile = checkExtension(pathOutputFile, extensionFileTxt);
+
+            //Scrivo il testo decoficato sul file scelto dall'utente
+            WriteTxt.writeTxt(pathOutputFile, huffmanDecoding.getPlainText());
         }
 
         //outputStr va stampata in taOutput
@@ -309,7 +309,6 @@ public class MainWindow extends JFrame implements ActionListener {
         taOutput.setText(ouputStr);
 
         lblOutput.setText("Successo");
-
     }
 
     @Override

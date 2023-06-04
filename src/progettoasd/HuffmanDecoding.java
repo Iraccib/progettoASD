@@ -1,5 +1,6 @@
 package progettoasd;
 
+import progettoasd.binary.ReadBinary;
 import java.io.File;
 import java.util.Map;
 import progettoasd.json.ReadJSON;

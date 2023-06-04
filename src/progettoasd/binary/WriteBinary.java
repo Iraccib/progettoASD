@@ -1,4 +1,4 @@
-package progettoasd;
+package progettoasd.binary;
 
 import java.io.DataOutputStream;
 import java.io.FileOutputStream;
