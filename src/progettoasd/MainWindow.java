@@ -63,7 +63,7 @@ public class MainWindow extends JFrame implements ActionListener {
         //Impongo all'outputFileChooser di selezionare solo file di testo
         outputFileChooser.setFileSelectionMode(JFileChooser.FILES_ONLY);
         outputFileChooser.setAcceptAllFileFilterUsed(false);
-        outputFileChooser.setFileFilter(new FileNameExtensionFilter("JSON File", "json"));
+        outputFileChooser.setFileFilter(new FileNameExtensionFilter("BIN File", "BIN"));
 
     }
 
@@ -260,10 +260,6 @@ public class MainWindow extends JFrame implements ActionListener {
             //Scrivo il file Bin
             Main.writeBin(huffmanEncoding.getHuffmanCodeMap(), huffmanEncoding.getCipherText(), pathOutputFile);
 
-            //E' SOLO UNA COSA MOMENTANEA bisogna fare il tasto decodifica
-            //pathInputFile = checkExtension(pathInputFile, extensionEncodingAndDecoding);
-            System.out.println("Testo decodificato BIN : " + Main.decode(pathOutputFile));//ci andrebbe pathInputFile
-
             /*
             if (!writeJSON.writeFile(huffmanEncoding.getHuffmanCodeMap(), huffmanEncoding.getCipherText(), pathOutputFile)) {
                 //Errore
@@ -288,9 +284,14 @@ public class MainWindow extends JFrame implements ActionListener {
         String ouputStr = "";
 
         if (inputFileChooser.getSelectedFile() != null) {
+            
+            
+            //E' SOLO UNA COSA MOMENTANEA bisogna fare il tasto decodifica
+            pathInputFile = checkExtension(pathInputFile, extensionEncodingAndDecoding);
 
             //inputFile va decodificato
-            huffmanDecoding = Main.decode(inputFile.getPath());
+            huffmanDecoding = Main.decode(pathInputFile);
+            System.out.println("Testo decodificato BIN : " +huffmanDecoding.getPlainText());//ci andrebbe pathInputFile
 
         } else {
             //taInput va decodificato
@@ -352,7 +353,7 @@ public class MainWindow extends JFrame implements ActionListener {
     //Controlla se il file selezionato abbia la giusta estensione o no
     private String checkExtension(String pathFile, String correctExtension) {
         //Ricavo l'estensione del file
-        String extensionOutputFile = pathFile.substring(pathOutputFile.length() - 4, pathOutputFile.length());
+        String extensionOutputFile = pathFile.substring(pathFile.length() - 4, pathFile.length());
         if (!extensionOutputFile.equals(correctExtension)) {
             pathFile += correctExtension;
         }//Se è giusta non faccio nulla
