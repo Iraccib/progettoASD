@@ -31,6 +31,10 @@ public class Main {
 
     //Si occupa di codificare con Huffman la stringa in input
     public static HuffmanEncoding encode(String inputStr) {
+        
+        //Rimuovo eventuali spazi ad inizio e fine stringa
+        inputStr = inputStr.strip();
+        
         huffmanEncoding.encode(inputStr);
 
         //Stampo il testo codificato solo a fini di test

@@ -2,18 +2,11 @@ package progettoasd;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.io.DataInputStream;
-import java.io.DataOutputStream;
 import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
 import java.io.IOException;
-import java.util.Map;
 import javax.swing.JFrame;
 import javax.swing.JFileChooser;
 import javax.swing.filechooser.FileNameExtensionFilter;
-import progettoasd.json.ReadJSON;
-import progettoasd.json.WriteJSON;
 
 public class MainWindow extends JFrame implements ActionListener {
 
@@ -60,10 +53,10 @@ public class MainWindow extends JFrame implements ActionListener {
         FileNameExtensionFilter binFilter = new FileNameExtensionFilter("BIN File", "bin");
         inputFileChooser.addChoosableFileFilter(binFilter);
 
-        //Impongo all'outputFileChooser di selezionare solo file di testo
+        //Impongo all'outputFileChooser di selezionare solo file bin
         outputFileChooser.setFileSelectionMode(JFileChooser.FILES_ONLY);
         outputFileChooser.setAcceptAllFileFilterUsed(false);
-        outputFileChooser.setFileFilter(new FileNameExtensionFilter("JSON File", "json"));
+        outputFileChooser.setFileFilter(new FileNameExtensionFilter("BIN File", "bin"));
 
     }
 
