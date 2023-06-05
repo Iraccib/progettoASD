@@ -2,18 +2,11 @@ package progettoasd;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.io.DataInputStream;
-import java.io.DataOutputStream;
 import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
 import java.io.IOException;
-import java.util.Map;
 import javax.swing.JFrame;
 import javax.swing.JFileChooser;
 import javax.swing.filechooser.FileNameExtensionFilter;
-import progettoasd.json.ReadJSON;
-import progettoasd.json.WriteJSON;
 
 public class MainWindow extends JFrame implements ActionListener {
 
@@ -212,13 +205,15 @@ public class MainWindow extends JFrame implements ActionListener {
             inputFile = inputFileChooser.getSelectedFile();
             pathInputFile = inputFile.getPath();
             btnInputFile.setText(inputFile.getName());
+
+            //Disabilito la textArea->taInput
             taInput.setText("");
             taInput.setEnabled(false);
         }
 
     }
 
-//Pulsante file output cliccato
+    //Pulsante file output cliccato
     private void btnOutputFileActionPerformed(ActionEvent evt) {
 
         int returnVal = outputFileChooser.showSaveDialog(null);
@@ -232,7 +227,7 @@ public class MainWindow extends JFrame implements ActionListener {
 
     }
 
-//Pulsante codifica cliccato
+    //Pulsante codifica cliccato
     private void btnEncodeActionPerformed(ActionEvent evt) {
 
         String ouputStr = "";
@@ -249,6 +244,12 @@ public class MainWindow extends JFrame implements ActionListener {
                 taInput.setText(huffmanEncoding.getPlainText());
                 typeInput = "file";
                 sizeInput = inputFile.length();
+
+                //Resetto la selezione del file
+                inputFileChooser.setSelectedFile(null);
+                inputFileChooser.cancelSelection();
+
+                taInput.setEnabled(true);
             } catch (IOException ex) {
 
             }
@@ -281,15 +282,15 @@ public class MainWindow extends JFrame implements ActionListener {
             typeOutput = "testo";
             sizeOutput = huffmanEncoding.getCipherTextBitLength();
         }
-        
+
         ouputStr = huffmanEncoding.getCipherText();
         //Stampo il testo cifrato nella textArea taOutput
         taOutput.setText(ouputStr);
-        
+
         //Restituisco il risparmio (o un maggiore uso di risorse)
-        double savingsPercentage = (double)(sizeInput - sizeOutput)/sizeInput*100;
+        double savingsPercentage = (double) (sizeInput - sizeOutput) / sizeInput * 100;
         lblOutput.setText("Peso iniziale " + typeInput + ": " + sizeInput + "Bit, peso finale " + typeOutput + ": " + sizeOutput + " Bit, "
-                + "\nRisparmio del: " + (int)(savingsPercentage) + "%");
+                + "\nRisparmio del: " + (int) (savingsPercentage) + "%");
 
     }
 
