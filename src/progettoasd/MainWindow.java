@@ -22,18 +22,16 @@ public class MainWindow extends JFrame implements ActionListener {
     private JFileChooser outputFileChooser = new JFileChooser();
 
     private File inputFile;
-
     private File outputFile;
-
-    private String pathOutputFile;
     private String pathInputFile;
+    private String pathOutputFile;
+
+    private long sizeInputFile;
+    private long sizeOutputFile;
 
     private HuffmanEncoding huffmanEncoding;
 
     private HuffmanDecoding huffmanDecoding;
-
-    String cipherText = "";
-    String textBin_read = "";
 
     private final static String extensionEncodingAndDecoding = ".bin";
 
@@ -214,6 +212,7 @@ public class MainWindow extends JFrame implements ActionListener {
             //File input selezionato
             inputFile = inputFileChooser.getSelectedFile();
             pathInputFile = inputFile.getPath();
+            sizeInputFile = inputFile.length();
             btnInputFile.setText(inputFile.getName());
             taInput.setText("");
             taInput.setEnabled(false);
@@ -244,6 +243,7 @@ public class MainWindow extends JFrame implements ActionListener {
             try {
                 //inputFile va codificato
                 huffmanEncoding = Main.encode(inputFile);
+                taInput.setText(huffmanEncoding.getPlainText());
 
             } catch (IOException ex) {
 
@@ -252,6 +252,10 @@ public class MainWindow extends JFrame implements ActionListener {
             //taInput va codificato
             String inputStr = taInput.getText();
             huffmanEncoding = Main.encode(inputStr);
+            
+            lblOutput.setText("Peso iniziale: " + String.valueOf(huffmanEncoding.getPlainTextBitLength() + "Bit, peso finale: " + huffmanEncoding.getCipherTextBitLength()) + " Bit, "
+                    + "\nRisparmio di: " + String.valueOf(huffmanEncoding.getPlainTextBitLength() - huffmanEncoding.getCipherTextBitLength()) + " Bit");
+
         }
 
         //outputStr va salvata in outputFile
@@ -261,6 +265,11 @@ public class MainWindow extends JFrame implements ActionListener {
 
             //Scrivo il file Bin
             Main.writeBin(huffmanEncoding.getHuffmanCodeMap(), huffmanEncoding.getCipherText(), pathOutputFile);
+
+            sizeOutputFile = outputFile.length();
+
+            lblOutput.setText("Peso iniziale: " + sizeInputFile + "Bit, peso finale: " + sizeOutputFile + " Bit, "
+                    + "\nRisparmio di: " + String.valueOf(sizeInputFile - sizeOutputFile) + " Bit");
 
             /*
             if (!writeJSON.writeFile(huffmanEncoding.getHuffmanCodeMap(), huffmanEncoding.getCipherText(), pathOutputFile)) {
@@ -274,9 +283,6 @@ public class MainWindow extends JFrame implements ActionListener {
 
         ouputStr = huffmanEncoding.getCipherText();
         taOutput.setText(ouputStr);
-
-        lblOutput.setText("Peso iniziale: " + String.valueOf(huffmanEncoding.getPlainTextBitLength() + "Bit, peso finale: " + huffmanEncoding.getCipherTextBitLength()) + " Bit, "
-                + "\nRisparmio di: " + String.valueOf(huffmanEncoding.getPlainTextBitLength() - huffmanEncoding.getCipherTextBitLength()) + " Bit");
 
     }
 
