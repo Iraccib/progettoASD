@@ -26,9 +26,6 @@ public class MainWindow extends JFrame implements ActionListener {
     private String pathInputFile;
     private String pathOutputFile;
 
-    private long sizeInputFile;
-    private long sizeOutputFile;
-
     private HuffmanEncoding huffmanEncoding;
 
     private HuffmanDecoding huffmanDecoding;
@@ -36,6 +33,10 @@ public class MainWindow extends JFrame implements ActionListener {
     private final static String extensionEncodingAndDecoding = ".bin";
 
     private final static String extensionFileTxt = ".txt";
+
+    private final static FileNameExtensionFilter TXT_FILTER = new FileNameExtensionFilter("TXT File", "txt");
+    private final static FileNameExtensionFilter JSON_FILTER = new FileNameExtensionFilter("JSON File", "json");
+    private final static FileNameExtensionFilter BIN_FILTER = new FileNameExtensionFilter("BIN File", "bin");
 
     /**
      * Creates new form MainWindowCopy
@@ -48,22 +49,20 @@ public class MainWindow extends JFrame implements ActionListener {
         inputFileChooser.setAcceptAllFileFilterUsed(false);
 
         //Filtro per i file .txt in input
-        FileNameExtensionFilter txtFilter = new FileNameExtensionFilter("TXT File", "txt");
-        inputFileChooser.addChoosableFileFilter(txtFilter);
+        inputFileChooser.addChoosableFileFilter(TXT_FILTER);
 
         //Filtro per i file .json in input
-        FileNameExtensionFilter jsonFilter = new FileNameExtensionFilter("JSON File", "json");
-        inputFileChooser.addChoosableFileFilter(jsonFilter);
+        inputFileChooser.addChoosableFileFilter(JSON_FILTER);
         //inputFileChooser.setFileFilter(new FileNameExtensionFilter("TXT File", "txt"));
 
         //Filtro per i file .bin in input
-        FileNameExtensionFilter binFilter = new FileNameExtensionFilter("BIN File", "bin");
-        inputFileChooser.addChoosableFileFilter(binFilter);
+        inputFileChooser.addChoosableFileFilter(BIN_FILTER);
 
         //Impongo all'outputFileChooser di selezionare solo file di testo
         outputFileChooser.setFileSelectionMode(JFileChooser.FILES_ONLY);
         outputFileChooser.setAcceptAllFileFilterUsed(false);
-        outputFileChooser.setFileFilter(new FileNameExtensionFilter("BIN File", "BIN"));
+        outputFileChooser.addChoosableFileFilter(BIN_FILTER);
+        outputFileChooser.addChoosableFileFilter(TXT_FILTER);
 
     }
 
@@ -212,7 +211,6 @@ public class MainWindow extends JFrame implements ActionListener {
             //File input selezionato
             inputFile = inputFileChooser.getSelectedFile();
             pathInputFile = inputFile.getPath();
-            sizeInputFile = inputFile.length();
             btnInputFile.setText(inputFile.getName());
             taInput.setText("");
             taInput.setEnabled(false);
@@ -239,12 +237,18 @@ public class MainWindow extends JFrame implements ActionListener {
 
         String ouputStr = "";
 
+        long sizeInput = 0;
+        long sizeOutput = 0;
+        String typeInput = "";
+        String typeOutput = "";
+
         if (inputFileChooser.getSelectedFile() != null) {
             try {
                 //inputFile va codificato
                 huffmanEncoding = Main.encode(inputFile);
                 taInput.setText(huffmanEncoding.getPlainText());
-
+                typeInput = "file";
+                sizeInput = inputFile.length();
             } catch (IOException ex) {
 
             }
@@ -252,10 +256,8 @@ public class MainWindow extends JFrame implements ActionListener {
             //taInput va codificato
             String inputStr = taInput.getText();
             huffmanEncoding = Main.encode(inputStr);
-            
-            lblOutput.setText("Peso iniziale: " + String.valueOf(huffmanEncoding.getPlainTextBitLength() + "Bit, peso finale: " + huffmanEncoding.getCipherTextBitLength()) + " Bit, "
-                    + "\nRisparmio di: " + String.valueOf(huffmanEncoding.getPlainTextBitLength() - huffmanEncoding.getCipherTextBitLength()) + " Bit");
-
+            typeInput = "testo";
+            sizeInput = huffmanEncoding.getPlainTextBitLength();
         }
 
         //outputStr va salvata in outputFile
@@ -266,11 +268,8 @@ public class MainWindow extends JFrame implements ActionListener {
             //Scrivo il file Bin
             Main.writeBin(huffmanEncoding.getHuffmanCodeMap(), huffmanEncoding.getCipherText(), pathOutputFile);
 
-            sizeOutputFile = outputFile.length();
-
-            lblOutput.setText("Peso iniziale: " + sizeInputFile + "Bit, peso finale: " + sizeOutputFile + " Bit, "
-                    + "\nRisparmio di: " + String.valueOf(sizeInputFile - sizeOutputFile) + " Bit");
-
+            typeOutput = "file";
+            sizeOutput = outputFile.length();
             /*
             if (!writeJSON.writeFile(huffmanEncoding.getHuffmanCodeMap(), huffmanEncoding.getCipherText(), pathOutputFile)) {
                 //Errore
@@ -278,15 +277,23 @@ public class MainWindow extends JFrame implements ActionListener {
             }*/
             //Da rimuovere è solo a fini di test
             //ReadJSON.readFile();
+        } else {
+            typeOutput = "testo";
+            sizeOutput = huffmanEncoding.getCipherTextBitLength();
         }
-        //outputStr va stampata in taOutput
-
+        
         ouputStr = huffmanEncoding.getCipherText();
+        //Stampo il testo cifrato nella textArea taOutput
         taOutput.setText(ouputStr);
+        
+        //Restituisco il risparmio (o un maggiore uso di risorse)
+        double savingsPercentage = (double)(sizeInput - sizeOutput)/sizeInput*100;
+        lblOutput.setText("Peso iniziale " + typeInput + ": " + sizeInput + "Bit, peso finale " + typeOutput + ": " + sizeOutput + " Bit, "
+                + "\nRisparmio del: " + (int)(savingsPercentage) + "%");
 
     }
 
-    //Pulsante decodfica cliccato
+//Pulsante decodfica cliccato
     private void btnDecodeActionPerformed(ActionEvent evt) {
 
         String ouputStr = "";
