@@ -51,6 +51,12 @@ public class HuffmanTree {
 
         //Controllo se non è un nodo interno, entro solo se è una foglia (solo le foglie contengono le lettere)
         if (node.getCharacter() != '-') {
+            
+            //Equivale a controlare se un albero è fatto da SOLO UN NODO
+            if(code == ""){
+                code = "0"; //Imposto il codice parti a 0, perché sennò non assume alcun valore
+            }
+            
             //Bisogna salvarci la codifica delle lettere            
             mapHuffmanCodes.put(node.getCharacter(), code);
             System.out.println(node.getCharacter() + ": " + code);
