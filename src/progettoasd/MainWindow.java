@@ -30,6 +30,8 @@ public class MainWindow extends JFrame implements ActionListener {
 
     private final static String extensionEncodingAndDecoding = ".bin";
 
+    private final static String extensionFileTxt = ".txt";
+
     /**
      * Creates new form MainWindowCopy
      */
@@ -56,7 +58,7 @@ public class MainWindow extends JFrame implements ActionListener {
         //Impongo all'outputFileChooser di selezionare solo file bin
         outputFileChooser.setFileSelectionMode(JFileChooser.FILES_ONLY);
         outputFileChooser.setAcceptAllFileFilterUsed(false);
-        outputFileChooser.setFileFilter(new FileNameExtensionFilter("BIN File", "bin"));
+        outputFileChooser.setFileFilter(new FileNameExtensionFilter("BIN File", "BIN"));
 
     }
 
@@ -253,10 +255,6 @@ public class MainWindow extends JFrame implements ActionListener {
             //Scrivo il file Bin
             Main.writeBin(huffmanEncoding.getHuffmanCodeMap(), huffmanEncoding.getCipherText(), pathOutputFile);
 
-            //E' SOLO UNA COSA MOMENTANEA bisogna fare il tasto decodifica
-            //pathInputFile = checkExtension(pathInputFile, extensionEncodingAndDecoding);
-            System.out.println("Testo decodificato BIN : " + Main.decode(pathOutputFile));//ci andrebbe pathInputFile
-
             /*
             if (!writeJSON.writeFile(huffmanEncoding.getHuffmanCodeMap(), huffmanEncoding.getCipherText(), pathOutputFile)) {
                 //Errore
@@ -281,19 +279,28 @@ public class MainWindow extends JFrame implements ActionListener {
         String ouputStr = "";
 
         if (inputFileChooser.getSelectedFile() != null) {
+            pathInputFile = checkExtension(pathInputFile, extensionEncodingAndDecoding);
 
             //inputFile va decodificato
-            huffmanDecoding = Main.decode(inputFile.getPath());
-
+            huffmanDecoding = Main.decode(pathInputFile);
         } else {
             //taInput va decodificato
             //Da decidere se e come implementarlo
+            //
+            //La decodifica la farei solo se abbiamo il file BIN come input, 
+            //sennò dobbiamo crearci un nostro protocollo di scrittura dei file codificati
+            //per i file txt e scriverlo sul README.txt 
+            //Non è una cosa primaria, però ci possiamo pensare
+            //Sono D'accordo, non è fondamentale
         }
 
         //outputStr va salvata in outputFile
         if (outputFileChooser.getSelectedFile() != null) {
 
-            //Da decidere se e come implementarlo
+            pathOutputFile = checkExtension(pathOutputFile, extensionFileTxt);
+
+            //Scrivo il testo decoficato sul file scelto dall'utente
+            WriteTxt.writeTxt(pathOutputFile, huffmanDecoding.getPlainText());
         }
 
         //outputStr va stampata in taOutput
@@ -301,7 +308,6 @@ public class MainWindow extends JFrame implements ActionListener {
         taOutput.setText(ouputStr);
 
         lblOutput.setText("Successo");
-
     }
 
     @Override
@@ -345,7 +351,7 @@ public class MainWindow extends JFrame implements ActionListener {
     //Controlla se il file selezionato abbia la giusta estensione o no
     private String checkExtension(String pathFile, String correctExtension) {
         //Ricavo l'estensione del file
-        String extensionOutputFile = pathFile.substring(pathOutputFile.length() - 4, pathOutputFile.length());
+        String extensionOutputFile = pathFile.substring(pathFile.length() - 4, pathFile.length());
         if (!extensionOutputFile.equals(correctExtension)) {
             pathFile += correctExtension;
         }//Se è giusta non faccio nulla
