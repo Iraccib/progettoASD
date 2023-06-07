@@ -1,5 +1,6 @@
 package progettoasd;
 
+import java.awt.FlowLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.File;
@@ -32,7 +33,6 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
     private final static String extensionFileTxt = ".txt";
 
     private final static FileNameExtensionFilter TXT_FILTER = new FileNameExtensionFilter("TXT File", "txt");
-    private final static FileNameExtensionFilter JSON_FILTER = new FileNameExtensionFilter("JSON File", "json");
     private final static FileNameExtensionFilter BIN_FILTER = new FileNameExtensionFilter("BIN File", "bin");
 
     /**
@@ -48,10 +48,6 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
         //Filtro per i file .txt in input
         inputFileChooser.addChoosableFileFilter(TXT_FILTER);
 
-        //Filtro per i file .json in input
-        inputFileChooser.addChoosableFileFilter(JSON_FILTER);
-        //inputFileChooser.setFileFilter(new FileNameExtensionFilter("TXT File", "txt"));
-
         //Filtro per i file .bin in input
         inputFileChooser.addChoosableFileFilter(BIN_FILTER);
 
@@ -61,6 +57,15 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
         outputFileChooser.addChoosableFileFilter(BIN_FILTER);
         outputFileChooser.addChoosableFileFilter(TXT_FILTER);
 
+        //Impostazioni btnDeselectInputFile
+        btnInputFile.setLayout(new FlowLayout(FlowLayout.RIGHT));
+        btnInputFile.add(btnDeselectInputFile);
+        btnDeselectInputFile.setVisible(false);
+        
+        //Impostazioni btnDeselectInputFile
+        btnOutputFile.setLayout(new FlowLayout(FlowLayout.RIGHT));
+        btnOutputFile.add(btnDeselectOutputFile);
+        btnDeselectOutputFile.setVisible(false);
     }
 
     /**
@@ -73,6 +78,8 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
     private void initComponents() {
         java.awt.GridBagConstraints gridBagConstraints;
 
+        btnDeselectInputFile = new javax.swing.JButton();
+        btnDeselectOutputFile = new javax.swing.JButton();
         lblInput = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
         taInput = new javax.swing.JTextArea();
@@ -86,6 +93,38 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
         lblDecode = new javax.swing.JLabel();
         btnStart = new javax.swing.JButton();
 
+        btnDeselectInputFile.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
+        btnDeselectInputFile.setForeground(new java.awt.Color(255, 0, 0));
+        btnDeselectInputFile.setText("X");
+        btnDeselectInputFile.setToolTipText("");
+        btnDeselectInputFile.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        btnDeselectInputFile.setBorderPainted(false);
+        btnDeselectInputFile.setContentAreaFilled(false);
+        btnDeselectInputFile.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        btnDeselectInputFile.setFocusPainted(false);
+        btnDeselectInputFile.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        btnDeselectInputFile.setMaximumSize(new java.awt.Dimension(20, 20));
+        btnDeselectInputFile.setMinimumSize(new java.awt.Dimension(20, 20));
+        btnDeselectInputFile.setPreferredSize(new java.awt.Dimension(20, 20));
+        btnDeselectInputFile.setSelected(true);
+        btnDeselectInputFile.addActionListener(this);
+
+        btnDeselectOutputFile.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
+        btnDeselectOutputFile.setForeground(new java.awt.Color(255, 0, 0));
+        btnDeselectOutputFile.setText("X");
+        btnDeselectOutputFile.setToolTipText("");
+        btnDeselectOutputFile.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        btnDeselectOutputFile.setBorderPainted(false);
+        btnDeselectOutputFile.setContentAreaFilled(false);
+        btnDeselectOutputFile.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        btnDeselectOutputFile.setFocusPainted(false);
+        btnDeselectOutputFile.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        btnDeselectOutputFile.setMaximumSize(new java.awt.Dimension(20, 20));
+        btnDeselectOutputFile.setMinimumSize(new java.awt.Dimension(20, 20));
+        btnDeselectOutputFile.setPreferredSize(new java.awt.Dimension(20, 20));
+        btnDeselectOutputFile.setSelected(true);
+        btnDeselectOutputFile.addActionListener(this);
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Huffman Coding");
         setBounds(new java.awt.Rectangle(0, 0, 0, 0));
@@ -97,6 +136,7 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
         lblInput.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblInput.setText("Scrivi il testo da codificare o carica un file di testo");
         lblInput.setToolTipText("");
+        lblInput.setPreferredSize(new java.awt.Dimension(140, 16));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 0;
@@ -111,6 +151,7 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
         taInput.setLineWrap(true);
         taInput.setRows(5);
         taInput.setToolTipText("");
+        taInput.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 1, true));
         jScrollPane1.setViewportView(taInput);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -139,6 +180,9 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
         taOutput.setColumns(20);
         taOutput.setLineWrap(true);
         taOutput.setRows(5);
+        taOutput.setMaximumSize(new java.awt.Dimension(140, 2147483647));
+        taOutput.setMinimumSize(new java.awt.Dimension(140, 20));
+        taOutput.setPreferredSize(new java.awt.Dimension(140, 84));
         jScrollPane2.setViewportView(taOutput);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -152,6 +196,10 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
         getContentPane().add(jScrollPane2, gridBagConstraints);
 
         btnOutputFile.setText("Seleziona File Ouput");
+        btnOutputFile.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 1, true));
+        btnOutputFile.setMaximumSize(new java.awt.Dimension(140, 24));
+        btnOutputFile.setMinimumSize(new java.awt.Dimension(140, 24));
+        btnOutputFile.setPreferredSize(new java.awt.Dimension(140, 24));
         btnOutputFile.addActionListener(this);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
@@ -164,6 +212,10 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
         getContentPane().add(btnOutputFile, gridBagConstraints);
 
         btnInputFile.setText("Seleziona File Input");
+        btnInputFile.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 1, true));
+        btnInputFile.setMaximumSize(new java.awt.Dimension(140, 24));
+        btnInputFile.setMinimumSize(new java.awt.Dimension(140, 24));
+        btnInputFile.setPreferredSize(new java.awt.Dimension(140, 24));
         btnInputFile.addActionListener(this);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
@@ -186,12 +238,14 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 3;
         gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
-        gridBagConstraints.weightx = 0.2;
-        gridBagConstraints.insets = new java.awt.Insets(9, 3, 6, 3);
+        gridBagConstraints.insets = new java.awt.Insets(9, 2, 6, 2);
         getContentPane().add(sliderEncodeDecode, gridBagConstraints);
 
         lblEncode.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblEncode.setText("Codifica");
+        lblEncode.setMaximumSize(new java.awt.Dimension(50, 16));
+        lblEncode.setMinimumSize(new java.awt.Dimension(50, 16));
+        lblEncode.setPreferredSize(new java.awt.Dimension(50, 16));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 3;
@@ -202,6 +256,9 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
 
         lblDecode.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblDecode.setText("Decodifica");
+        lblDecode.setMaximumSize(new java.awt.Dimension(50, 16));
+        lblDecode.setMinimumSize(new java.awt.Dimension(50, 16));
+        lblDecode.setPreferredSize(new java.awt.Dimension(50, 16));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 2;
         gridBagConstraints.gridy = 3;
@@ -211,6 +268,10 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
         getContentPane().add(lblDecode, gridBagConstraints);
 
         btnStart.setText("Avvia");
+        btnStart.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 1, true));
+        btnStart.setMaximumSize(new java.awt.Dimension(140, 24));
+        btnStart.setMinimumSize(new java.awt.Dimension(140, 24));
+        btnStart.setPreferredSize(new java.awt.Dimension(140, 24));
         btnStart.addActionListener(this);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
@@ -238,8 +299,10 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
             btnInputFile.setText(inputFile.getName());
 
             //Disabilito la textArea->taInput
+            tempTaInput = taInput.getText();
             taInput.setText("");
             taInput.setEnabled(false);
+            btnDeselectInputFile.setVisible(true);
         }
 
     }
@@ -254,6 +317,7 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
             outputFile = outputFileChooser.getSelectedFile();
             btnOutputFile.setText(outputFile.getName());
             pathOutputFile = outputFile.getPath();
+            btnDeselectOutputFile.setVisible(true);
         }
 
     }
@@ -376,6 +440,24 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
             decodeSelected();
         }
     }
+    
+    //Pulsante btnDeselectInputFile cliccato
+    private void btnDeselectInputFileActionPerformed(ActionEvent evt) {
+        
+        inputFileChooser.setSelectedFile(null);
+        btnInputFile.setText("Seleziona File Input");
+        btnDeselectInputFile.setVisible(false);
+        taInput.setText(tempTaInput);
+        taInput.setEnabled(true);
+    }
+    
+    //Pulsante btnDeselectOutputFile cliccato
+    private void btnDeselectOutputFileActionPerformed(ActionEvent evt) {
+        
+        outputFileChooser.setSelectedFile(null);
+        btnOutputFile.setText("Seleziona File Output");
+        btnDeselectOutputFile.setVisible(false);
+    }
 
     @Override
     public void stateChanged(ChangeEvent evt) {
@@ -424,15 +506,27 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
         if (evt.getSource() == btnInputFile) {
             btnInputFileActionPerformed(evt);
         }
+        
+        //btnDeselectInputFile cliccato
+        if (evt.getSource() == btnDeselectInputFile) {
+            btnDeselectInputFileActionPerformed(evt);
+        }
 
         //btnOutputFile cliccato
         if (evt.getSource() == btnOutputFile) {
             btnOutputFileActionPerformed(evt);
         }
+        
+        //btnDeselectOutputFile cliccato
+        if (evt.getSource() == btnDeselectOutputFile) {
+            btnDeselectOutputFileActionPerformed(evt);
+        }
 
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnDeselectInputFile;
+    private javax.swing.JButton btnDeselectOutputFile;
     private javax.swing.JButton btnInputFile;
     private javax.swing.JButton btnOutputFile;
     private javax.swing.JButton btnStart;

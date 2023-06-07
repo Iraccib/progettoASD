@@ -7,7 +7,7 @@ public class GenerateText {
     public static String generateText(int targetStringLength, int numberDifferentLetter) {
 
         int leftLimit = 97; // letter 'a'
-        int rightLimit = leftLimit + numberDifferentLetter -1; // -1 perché parto già da a
+        int rightLimit = leftLimit + numberDifferentLetter -1; // -1 perché parto già da 'a'
 
         if (rightLimit > 122) {
             //Devo restituire errore, perchè 122 rappresenta il carattere z
