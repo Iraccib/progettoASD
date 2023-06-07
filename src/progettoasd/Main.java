@@ -8,11 +8,9 @@ import java.io.FileNotFoundException;
 import java.io.FileReader;
 import java.io.IOException;
 import java.util.Map;
-import progettoasd.json.WriteJSON;
 
 public class Main {
 
-    private static WriteJSON writeJSON = new WriteJSON();
     private static HuffmanEncoding huffmanEncoding = new HuffmanEncoding();
     private static HuffmanDecoding huffmanDecoding = new HuffmanDecoding();
 

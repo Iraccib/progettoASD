@@ -3,7 +3,6 @@ package progettoasd;
 import progettoasd.binary.ReadBinary;
 import java.io.File;
 import java.util.Map;
-import progettoasd.json.ReadJSON;
 
 public class HuffmanDecoding {
 
@@ -12,7 +11,6 @@ public class HuffmanDecoding {
 
     private static Map<String, Character> reverseMapHuffmanCodes;
 
-    private ReadJSON readJSON = new ReadJSON();
     private static ReadBinary readBinary = new ReadBinary();
 
     //Decodifica il file ricevuto
@@ -24,7 +22,7 @@ public class HuffmanDecoding {
         cipherText = readBinary.getCipherText();
         //Ottengo la codifica dei caratteri di Huffman
         //La mappa è inverita rispetto al solito: <codice,carattere> uso il codice come chiave
-        reverseMapHuffmanCodes = readBinary.getReverseHuffmanMap();
+        reverseMapHuffmanCodes = readBinary.getReversedHuffmanMap();
 
         String cipherCharacter = "";
 

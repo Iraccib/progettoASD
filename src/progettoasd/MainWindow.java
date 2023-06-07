@@ -6,9 +6,11 @@ import java.io.File;
 import java.io.IOException;
 import javax.swing.JFrame;
 import javax.swing.JFileChooser;
+import javax.swing.event.ChangeEvent;
+import javax.swing.event.ChangeListener;
 import javax.swing.filechooser.FileNameExtensionFilter;
 
-public class MainWindow extends JFrame implements ActionListener {
+public class MainWindow extends JFrame implements ActionListener, ChangeListener {
 
     private JFileChooser inputFileChooser = new JFileChooser();
 
@@ -18,6 +20,8 @@ public class MainWindow extends JFrame implements ActionListener {
     private File outputFile;
     private String pathInputFile;
     private String pathOutputFile;
+    
+    private String tempTaInput = "";
 
     private HuffmanEncoding huffmanEncoding;
 
@@ -75,10 +79,12 @@ public class MainWindow extends JFrame implements ActionListener {
         lblOutput = new javax.swing.JLabel();
         jScrollPane2 = new javax.swing.JScrollPane();
         taOutput = new javax.swing.JTextArea();
-        btnDecode = new javax.swing.JButton();
-        btnEncode = new javax.swing.JButton();
         btnOutputFile = new javax.swing.JButton();
         btnInputFile = new javax.swing.JButton();
+        sliderEncodeDecode = new javax.swing.JSlider();
+        lblEncode = new javax.swing.JLabel();
+        lblDecode = new javax.swing.JLabel();
+        btnStart = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Huffman Coding");
@@ -94,7 +100,7 @@ public class MainWindow extends JFrame implements ActionListener {
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 0;
-        gridBagConstraints.gridwidth = 2;
+        gridBagConstraints.gridwidth = 3;
         gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
         gridBagConstraints.weightx = 1.0;
         gridBagConstraints.weighty = 0.1;
@@ -110,7 +116,7 @@ public class MainWindow extends JFrame implements ActionListener {
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 2;
-        gridBagConstraints.gridwidth = 2;
+        gridBagConstraints.gridwidth = 3;
         gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
         gridBagConstraints.weightx = 1.0;
         gridBagConstraints.weighty = 1.0;
@@ -121,8 +127,8 @@ public class MainWindow extends JFrame implements ActionListener {
         lblOutput.setText("Il risultato apparirà qui sotto");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 4;
-        gridBagConstraints.gridwidth = 2;
+        gridBagConstraints.gridy = 5;
+        gridBagConstraints.gridwidth = 3;
         gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
         gridBagConstraints.weightx = 1.0;
         gridBagConstraints.weighty = 0.1;
@@ -137,42 +143,20 @@ public class MainWindow extends JFrame implements ActionListener {
 
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 5;
-        gridBagConstraints.gridwidth = 2;
+        gridBagConstraints.gridy = 6;
+        gridBagConstraints.gridwidth = 3;
         gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
         gridBagConstraints.weightx = 1.0;
         gridBagConstraints.weighty = 1.0;
         gridBagConstraints.insets = new java.awt.Insets(3, 3, 3, 3);
         getContentPane().add(jScrollPane2, gridBagConstraints);
 
-        btnDecode.setText("Decodifica");
-        btnDecode.addActionListener(this);
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 1;
-        gridBagConstraints.gridy = 3;
-        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
-        gridBagConstraints.weightx = 1.0;
-        gridBagConstraints.weighty = 0.2;
-        gridBagConstraints.insets = new java.awt.Insets(10, 3, 10, 3);
-        getContentPane().add(btnDecode, gridBagConstraints);
-
-        btnEncode.setText("Codifica");
-        btnEncode.addActionListener(this);
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 3;
-        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
-        gridBagConstraints.weightx = 1.0;
-        gridBagConstraints.weighty = 0.2;
-        gridBagConstraints.insets = new java.awt.Insets(10, 3, 10, 3);
-        getContentPane().add(btnEncode, gridBagConstraints);
-
         btnOutputFile.setText("Seleziona File Ouput");
         btnOutputFile.addActionListener(this);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 6;
-        gridBagConstraints.gridwidth = 2;
+        gridBagConstraints.gridy = 7;
+        gridBagConstraints.gridwidth = 3;
         gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
         gridBagConstraints.weightx = 1.0;
         gridBagConstraints.weighty = 0.2;
@@ -184,12 +168,59 @@ public class MainWindow extends JFrame implements ActionListener {
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 1;
-        gridBagConstraints.gridwidth = 2;
+        gridBagConstraints.gridwidth = 3;
         gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
         gridBagConstraints.weightx = 1.0;
         gridBagConstraints.weighty = 0.2;
         gridBagConstraints.insets = new java.awt.Insets(3, 3, 3, 3);
         getContentPane().add(btnInputFile, gridBagConstraints);
+
+        sliderEncodeDecode.addChangeListener(this);
+        sliderEncodeDecode.setMaximum(1);
+        sliderEncodeDecode.setValue(0);
+        sliderEncodeDecode.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        sliderEncodeDecode.setMaximumSize(new java.awt.Dimension(100, 20));
+        sliderEncodeDecode.setMinimumSize(new java.awt.Dimension(100, 20));
+        sliderEncodeDecode.setPreferredSize(new java.awt.Dimension(100, 20));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 3;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
+        gridBagConstraints.weightx = 0.2;
+        gridBagConstraints.insets = new java.awt.Insets(9, 3, 6, 3);
+        getContentPane().add(sliderEncodeDecode, gridBagConstraints);
+
+        lblEncode.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblEncode.setText("Codifica");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 3;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(9, 3, 6, 3);
+        getContentPane().add(lblEncode, gridBagConstraints);
+
+        lblDecode.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblDecode.setText("Decodifica");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 2;
+        gridBagConstraints.gridy = 3;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(9, 3, 6, 3);
+        getContentPane().add(lblDecode, gridBagConstraints);
+
+        btnStart.setText("Avvia");
+        btnStart.addActionListener(this);
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 4;
+        gridBagConstraints.gridwidth = 3;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.weighty = 0.2;
+        gridBagConstraints.insets = new java.awt.Insets(3, 3, 3, 3);
+        getContentPane().add(btnStart, gridBagConstraints);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -227,8 +258,8 @@ public class MainWindow extends JFrame implements ActionListener {
 
     }
 
-    //Pulsante codifica cliccato
-    private void btnEncodeActionPerformed(ActionEvent evt) {
+    //Start encode
+    private void encodeSelected() {
 
         String ouputStr = "";
 
@@ -250,6 +281,7 @@ public class MainWindow extends JFrame implements ActionListener {
                 inputFileChooser.cancelSelection();
 
                 taInput.setEnabled(true);
+                btnInputFile.setText("Seleziona Input File");
             } catch (IOException ex) {
 
             }
@@ -294,8 +326,8 @@ public class MainWindow extends JFrame implements ActionListener {
 
     }
 
-//Pulsante decodfica cliccato
-    private void btnDecodeActionPerformed(ActionEvent evt) {
+    //Start decode
+    private void decodeSelected() {
 
         String ouputStr = "";
 
@@ -331,17 +363,61 @@ public class MainWindow extends JFrame implements ActionListener {
         lblOutput.setText("Successo");
     }
 
+    //Pulsante start cliccato
+    private void btnStartActionPerformed(ActionEvent evt) {
+        int sliderValue = sliderEncodeDecode.getValue();
+
+        if (sliderValue == sliderEncodeDecode.getMinimum()) {
+            //Avvia codifica
+            encodeSelected();
+
+        } else if (sliderValue == sliderEncodeDecode.getMaximum()) {
+            //Avvia decodifica
+            decodeSelected();
+        }
+    }
+
+    @Override
+    public void stateChanged(ChangeEvent evt) {
+
+        if ((evt.getSource() == sliderEncodeDecode) && (!sliderEncodeDecode.getValueIsAdjusting())) {
+            
+            //SliderEncodeDecode è stato spostato
+            int sliderValue = sliderEncodeDecode.getValue();
+            
+            //Confronto il valore attuale dello slider
+            if (sliderValue <= sliderEncodeDecode.getMaximum() / 2) {
+                //Codifica selezionata
+                
+                //Verifico se la taInput deve essere riabilitata
+                if (inputFileChooser.getSelectedFile() == null) {
+                    taInput.setText(tempTaInput);
+                    taInput.setEnabled(true);
+                } else {
+                    taInput.setEnabled(false);
+                }
+                
+                sliderEncodeDecode.setValue(sliderEncodeDecode.getMinimum());
+                
+            } else if (sliderValue > sliderEncodeDecode.getMaximum() / 2) {
+                //Decodifica selezionata
+                
+                //Disabilito la taInput
+                tempTaInput = taInput.getText();
+                taInput.setText("");
+                taInput.setEnabled(false);
+                sliderEncodeDecode.setValue(sliderEncodeDecode.getMaximum());
+            }
+        }
+
+    }
+
     @Override
     public void actionPerformed(ActionEvent evt) {
 
-        //btnEncode cliccato
-        if (evt.getSource() == btnEncode) {
-            btnEncodeActionPerformed(evt);
-        }
-
-        //btnDecode cliccato
-        if (evt.getSource() == btnDecode) {
-            btnDecodeActionPerformed(evt);
+        //btnStart cliccato
+        if (evt.getSource() == btnStart) {
+            btnStartActionPerformed(evt);
         }
 
         //btnInputFile cliccato
@@ -357,14 +433,16 @@ public class MainWindow extends JFrame implements ActionListener {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnDecode;
-    private javax.swing.JButton btnEncode;
     private javax.swing.JButton btnInputFile;
     private javax.swing.JButton btnOutputFile;
+    private javax.swing.JButton btnStart;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JLabel lblDecode;
+    private javax.swing.JLabel lblEncode;
     private javax.swing.JLabel lblInput;
     private javax.swing.JLabel lblOutput;
+    private javax.swing.JSlider sliderEncodeDecode;
     private javax.swing.JTextArea taInput;
     private javax.swing.JTextArea taOutput;
     // End of variables declaration//GEN-END:variables

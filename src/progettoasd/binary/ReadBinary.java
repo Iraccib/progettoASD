@@ -9,7 +9,7 @@ import java.util.Map;
 public class ReadBinary {
 
     private String cipherText = "";
-    private Map<String, Character> reverseHuffmanMap;
+    private Map<String, Character> reversedHuffmanMap;
 
     public void readBin(String pathFile) {
         try (DataInputStream inputStream = new DataInputStream(new FileInputStream(pathFile))) {
@@ -26,11 +26,11 @@ public class ReadBinary {
             System.out.println("Sequenza binaria: " + cipherText);
 
             //Legge la mappa di Huffman dal file
-            reverseHuffmanMap = ReadBinary.readHuffmanMap(inputStream);
+            reversedHuffmanMap = ReadBinary.readHuffmanMap(inputStream);
 
             // Stampa la mappa di Huffman
             System.out.println("Mappa di Huffman:");
-            for (Map.Entry<String, Character> entry : reverseHuffmanMap.entrySet()) {
+            for (Map.Entry<String, Character> entry : reversedHuffmanMap.entrySet()) {
                 System.out.println(entry.getValue() + " -> " + entry.getKey());
             }
 
@@ -89,8 +89,8 @@ public class ReadBinary {
         return huffmanMap;
     }
 
-    public Map<String, Character> getReverseHuffmanMap() {
-        return reverseHuffmanMap;
+    public Map<String, Character> getReversedHuffmanMap() {
+        return reversedHuffmanMap;
     }
 
     public String getCipherText() {
