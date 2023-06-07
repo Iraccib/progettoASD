@@ -1,6 +1,7 @@
 package progettoasd.binary;
 
 import java.io.DataOutputStream;
+import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.util.Map;
@@ -9,19 +10,14 @@ public class WriteBinary {
 
     private static Map<String, Character> mapHuffmanCodes;
 
-    public void writeBin(Map<Character, String> mapHuffmanCodes, String cipherText, String pathOutputFile) {
-        try (DataOutputStream outputStream = new DataOutputStream(new FileOutputStream(pathOutputFile))) {
+    public void writeBin(Map<Character, String> mapHuffmanCodes, String cipherText, String pathOutputFile) throws FileNotFoundException, IOException {
+        DataOutputStream outputStream = new DataOutputStream(new FileOutputStream(pathOutputFile));
 
-            //Scrive la sequenza di 0 ed 1 nel file
-            WriteBinary.writeBinarySequence(outputStream, cipherText);
+        //Scrive la sequenza di 0 ed 1 nel file
+        WriteBinary.writeBinarySequence(outputStream, cipherText);
 
-            // Scrivi la mappa di Huffman nel file
-            WriteBinary.writeHuffmanMap(outputStream, mapHuffmanCodes);
-
-            System.out.println("File binario creato con successo: " + pathOutputFile);
-        } catch (IOException e) {
-            System.err.println("Errore durante la scrittura del file: " + e.getMessage());
-        }
+        // Scrivi la mappa di Huffman nel file
+        WriteBinary.writeHuffmanMap(outputStream, mapHuffmanCodes);
     }
 
     //Scrive la sequenza di 0 ed 1 nel file del testo codificato
@@ -65,7 +61,7 @@ public class WriteBinary {
 
         //Scrivere le coppie chiave-valore dalla mappa di Huffman nel file
         for (Map.Entry<Character, String> entry : huffmanMap.entrySet()) {
-            
+
             //Scrive il carattere nella mappa di Huffman
             outputStream.writeChar(entry.getKey());
             //Scrive la lunghezza del codice Huffman per il carattere

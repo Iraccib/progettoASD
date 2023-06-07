@@ -2,6 +2,7 @@ package progettoasd.binary;
 
 import java.io.DataInputStream;
 import java.io.FileInputStream;
+import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
@@ -11,32 +12,29 @@ public class ReadBinary {
     private String cipherText = "";
     private Map<String, Character> reversedHuffmanMap;
 
-    public void readBin(String pathFile) {
-        try (DataInputStream inputStream = new DataInputStream(new FileInputStream(pathFile))) {
+    public void readBin(String pathFile) throws FileNotFoundException, IOException {
+        DataInputStream inputStream = new DataInputStream(new FileInputStream(pathFile));
 
-            //Capisco quanto è lunga la sequenza
-            int cipherTextBinLength = inputStream.readInt();
+        //Capisco quanto è lunga la sequenza
+        int cipherTextBinLength = inputStream.readInt();
 
-            //Legge la sequenza di 0 ed 1 dal file
-            cipherText = ReadBinary.readBinarySequence(inputStream, cipherTextBinLength);
+        //Legge la sequenza di 0 ed 1 dal file
+        cipherText = ReadBinary.readBinarySequence(inputStream, cipherTextBinLength);
 
-            //Taglio il testo letto per la lunghezza del testo cifrato 
-            cipherText = cipherText.substring(0, cipherTextBinLength);
+        //Taglio il testo letto per la lunghezza del testo cifrato 
+        cipherText = cipherText.substring(0, cipherTextBinLength);
 
-            System.out.println("Sequenza binaria: " + cipherText);
+        System.out.println("Sequenza binaria: " + cipherText);
 
-            //Legge la mappa di Huffman dal file
-            reversedHuffmanMap = ReadBinary.readHuffmanMap(inputStream);
+        //Legge la mappa di Huffman dal file
+        reversedHuffmanMap = ReadBinary.readHuffmanMap(inputStream);
 
-            // Stampa la mappa di Huffman
-            System.out.println("Mappa di Huffman:");
-            for (Map.Entry<String, Character> entry : reversedHuffmanMap.entrySet()) {
-                System.out.println(entry.getValue() + " -> " + entry.getKey());
-            }
-
-        } catch (IOException e) {
-            System.err.println("Errore durante la lettura del file: " + e.getMessage());
+        // Stampa la mappa di Huffman
+        System.out.println("Mappa di Huffman:");
+        for (Map.Entry<String, Character> entry : reversedHuffmanMap.entrySet()) {
+            System.out.println(entry.getValue() + " -> " + entry.getKey());
         }
+
     }
 
     //Legge la sequenza di 0 ed 1 del testo criptato con Huffman

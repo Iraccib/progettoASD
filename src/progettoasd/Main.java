@@ -9,6 +9,8 @@ import java.io.FileReader;
 import java.io.IOException;
 import java.nio.charset.Charset;
 import java.util.Map;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 public class Main {
 
@@ -22,8 +24,6 @@ public class Main {
 
         MainWindow wnd = new MainWindow();
         wnd.setVisible(true);
-        
-        GenerateText.generateText(1000,2);
 
     }
 
@@ -46,7 +46,7 @@ public class Main {
         return huffmanEncoding;
     }
 
-    public static void writeBin(Map<Character, String> mapHuffmanCodes, String cipherText, String pathOutputFile) {
+    public static void writeBin(Map<Character, String> mapHuffmanCodes, String cipherText, String pathOutputFile) throws IOException {
         writeBinary.writeBin(mapHuffmanCodes, cipherText, pathOutputFile);
     }
     
@@ -59,7 +59,7 @@ public class Main {
     }
 
     //Converto il contenuto del file in input come stringa
-    private static String fileToString(File inputFile) throws FileNotFoundException, IOException {
+    private static String fileToString(File inputFile) throws IOException{
 
         String textFile = "";
 
@@ -74,6 +74,9 @@ public class Main {
                     textFile = textFile + character;
                 }
             }
+        } catch (FileNotFoundException ex) {
+            new PopUp().showPopUpErrorMessage("Il file non è stato trovato \n "
+                    + "Prova con un altro file", "File non trovato");
         }
         return textFile;
     }
