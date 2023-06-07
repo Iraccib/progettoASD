@@ -5,8 +5,6 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.File;
 import java.io.IOException;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 import javax.swing.JFrame;
 import javax.swing.JFileChooser;
 import javax.swing.event.ChangeEvent;
@@ -42,32 +40,7 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
      */
     public MainWindow() {
         initComponents();
-
-        //Impongo all'inputFileChooser di selezionare solo file di testo
-        inputFileChooser.setFileSelectionMode(JFileChooser.FILES_ONLY);
-        inputFileChooser.setAcceptAllFileFilterUsed(false);
-
-        //Filtro per i file .txt in input
-        inputFileChooser.addChoosableFileFilter(TXT_FILTER);
-
-        //Filtro per i file .bin in input
-        inputFileChooser.addChoosableFileFilter(BIN_FILTER);
-
-        //Impongo all'outputFileChooser di selezionare solo file bin
-        outputFileChooser.setFileSelectionMode(JFileChooser.FILES_ONLY);
-        outputFileChooser.setAcceptAllFileFilterUsed(false);
-        outputFileChooser.addChoosableFileFilter(BIN_FILTER);
-        outputFileChooser.addChoosableFileFilter(TXT_FILTER);
-
-        //Impostazioni btnDeselectInputFile
-        btnInputFile.setLayout(new FlowLayout(FlowLayout.RIGHT));
-        btnInputFile.add(btnDeselectInputFile);
-        btnDeselectInputFile.setVisible(false);
-        
-        //Impostazioni btnDeselectInputFile
-        btnOutputFile.setLayout(new FlowLayout(FlowLayout.RIGHT));
-        btnOutputFile.add(btnDeselectOutputFile);
-        btnDeselectOutputFile.setVisible(false);
+        initComponentsCustom();
     }
 
     /**
@@ -149,11 +122,13 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
         gridBagConstraints.insets = new java.awt.Insets(3, 3, 3, 3);
         getContentPane().add(lblInput, gridBagConstraints);
 
+        jScrollPane1.setBorder(null);
+
         taInput.setColumns(20);
         taInput.setLineWrap(true);
         taInput.setRows(5);
         taInput.setToolTipText("");
-        taInput.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 1, true));
+        taInput.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         jScrollPane1.setViewportView(taInput);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -178,13 +153,15 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
         gridBagConstraints.insets = new java.awt.Insets(3, 3, 3, 3);
         getContentPane().add(lblOutput, gridBagConstraints);
 
+        jScrollPane2.setBorder(null);
+
         taOutput.setEditable(false);
         taOutput.setColumns(20);
         taOutput.setLineWrap(true);
         taOutput.setRows(5);
+        taOutput.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         taOutput.setMaximumSize(new java.awt.Dimension(140, 2147483647));
         taOutput.setMinimumSize(new java.awt.Dimension(140, 20));
-        taOutput.setPreferredSize(new java.awt.Dimension(140, 84));
         jScrollPane2.setViewportView(taOutput);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -198,7 +175,7 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
         getContentPane().add(jScrollPane2, gridBagConstraints);
 
         btnOutputFile.setText("Seleziona File Ouput");
-        btnOutputFile.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 1, true));
+        btnOutputFile.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         btnOutputFile.setMaximumSize(new java.awt.Dimension(140, 24));
         btnOutputFile.setMinimumSize(new java.awt.Dimension(140, 24));
         btnOutputFile.setPreferredSize(new java.awt.Dimension(140, 24));
@@ -214,7 +191,7 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
         getContentPane().add(btnOutputFile, gridBagConstraints);
 
         btnInputFile.setText("Seleziona File Input");
-        btnInputFile.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 1, true));
+        btnInputFile.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         btnInputFile.setMaximumSize(new java.awt.Dimension(140, 24));
         btnInputFile.setMinimumSize(new java.awt.Dimension(140, 24));
         btnInputFile.setPreferredSize(new java.awt.Dimension(140, 24));
@@ -270,7 +247,7 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
         getContentPane().add(lblDecode, gridBagConstraints);
 
         btnStart.setText("Avvia");
-        btnStart.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 1, true));
+        btnStart.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         btnStart.setMaximumSize(new java.awt.Dimension(140, 24));
         btnStart.setMinimumSize(new java.awt.Dimension(140, 24));
         btnStart.setPreferredSize(new java.awt.Dimension(140, 24));
@@ -288,6 +265,38 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    private void initComponentsCustom() {
+        
+        
+        //Impongo all'inputFileChooser di selezionare solo file di testo
+        inputFileChooser.setFileSelectionMode(JFileChooser.FILES_ONLY);
+        inputFileChooser.setAcceptAllFileFilterUsed(false);
+
+        //Filtro per i file .txt in input
+        inputFileChooser.addChoosableFileFilter(TXT_FILTER);
+
+        //Filtro per i file .bin in input
+        inputFileChooser.addChoosableFileFilter(BIN_FILTER);
+
+        //Impongo all'outputFileChooser di selezionare solo file bin
+        outputFileChooser.setFileSelectionMode(JFileChooser.FILES_ONLY);
+        outputFileChooser.setAcceptAllFileFilterUsed(false);
+        outputFileChooser.addChoosableFileFilter(BIN_FILTER);
+        outputFileChooser.addChoosableFileFilter(TXT_FILTER);
+
+        //Impostazioni btnDeselectInputFile
+        btnInputFile.setLayout(new FlowLayout(FlowLayout.RIGHT));
+        btnInputFile.add(btnDeselectInputFile);
+        btnDeselectInputFile.setVisible(false);
+        
+        //Impostazioni btnDeselectInputFile
+        btnOutputFile.setLayout(new FlowLayout(FlowLayout.RIGHT));
+        btnOutputFile.add(btnDeselectOutputFile);
+        btnDeselectOutputFile.setVisible(false);
+        
+        
+    }
+    
     //Pulsante file input cliccato
     private void btnInputFileActionPerformed(ActionEvent evt) {
 
