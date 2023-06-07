@@ -7,6 +7,7 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.FileReader;
 import java.io.IOException;
+import java.nio.charset.Charset;
 import java.util.Map;
 
 public class Main {
@@ -21,6 +22,8 @@ public class Main {
 
         MainWindow wnd = new MainWindow();
         wnd.setVisible(true);
+        
+        GenerateText.generateText(1000,2);
 
     }
 
