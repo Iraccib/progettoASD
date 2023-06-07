@@ -4,13 +4,16 @@ import java.util.Random;
 
 public class GenerateText {
 
+    //Genera il testo casuale, in input riceve la lunghezza del testo desiderato e quante lettere differenti si devono usare
     public static String generateText(int targetStringLength, int numberDifferentLetter) {
 
         int leftLimit = 97; // letter 'a'
-        int rightLimit = leftLimit + numberDifferentLetter -1; // -1 perché parto già da a
+        int rightLimit = leftLimit + numberDifferentLetter - 1; // -1 perché parto già da a
 
         if (rightLimit > 122) {
             //Devo restituire errore, perchè 122 rappresenta il carattere z
+            new PopUp().showPopUpErrorMessage("Hai superato il numero di lettere differenti \n "
+                    + "Il numero di lettere differenti massimo è 25", "Troppe lettere differenti");
         }
 
         Random random = new Random();
@@ -19,12 +22,10 @@ public class GenerateText {
         for (int i = 0; i < targetStringLength; i++) {
             //Genero un numero random che rappresenterà il carattere in ASCII (tra a e z)
             int randomLimitedInt = leftLimit + (int) (random.nextFloat() * (rightLimit - leftLimit + 1));
-            System.out.println("random.nextFloat(): "+ randomLimitedInt );
             //Converto il numero generato in un carattere, usando il codice di ASCII
             bufferText.append((char) randomLimitedInt);
         }
-        
-        System.out.println("TEsto: " + bufferText.toString());
+
         //Restituisco il testo generato
         return bufferText.toString();
     }
