@@ -22,4 +22,4 @@ public class PopUp {
         JOptionPane.showMessageDialog(null, message, title, JOptionPane.ERROR_MESSAGE);
     }
     
-}
+}//end class

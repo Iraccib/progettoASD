@@ -64,4 +64,4 @@ public class HuffmanDecoding {
     public String getChipherText() {
         return cipherText;
     }
-}
+}//end class
