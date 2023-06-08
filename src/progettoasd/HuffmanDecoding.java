@@ -1,11 +1,8 @@
 package progettoasd;
 
 import progettoasd.binary.ReadBinary;
-import java.io.File;
 import java.io.IOException;
 import java.util.Map;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 
 public class HuffmanDecoding {
 

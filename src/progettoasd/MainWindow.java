@@ -28,9 +28,9 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
 
     private HuffmanDecoding huffmanDecoding;
 
-    private final static String extensionFileBin = ".bin";
+    private final static String EXTENSION_FILE_BIN = ".bin";
 
-    private final static String extensionFileTxt = ".txt";
+    private final static String EXTENSION_FILE_TXT = ".txt";
 
     private final static FileNameExtensionFilter TXT_FILTER = new FileNameExtensionFilter("TXT File", "txt");
     private final static FileNameExtensionFilter BIN_FILTER = new FileNameExtensionFilter("BIN File", "bin");
@@ -266,8 +266,7 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
     }// </editor-fold>//GEN-END:initComponents
 
     private void initComponentsCustom() {
-        
-        
+
         //Impongo all'inputFileChooser di selezionare solo file di testo
         inputFileChooser.setFileSelectionMode(JFileChooser.FILES_ONLY);
         inputFileChooser.setAcceptAllFileFilterUsed(false);
@@ -288,15 +287,14 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
         btnInputFile.setLayout(new FlowLayout(FlowLayout.RIGHT));
         btnInputFile.add(btnDeselectInputFile);
         btnDeselectInputFile.setVisible(false);
-        
+
         //Impostazioni btnDeselectInputFile
         btnOutputFile.setLayout(new FlowLayout(FlowLayout.RIGHT));
         btnOutputFile.add(btnDeselectOutputFile);
         btnDeselectOutputFile.setVisible(false);
-        
-        
+
     }
-    
+
     //Pulsante file input cliccato
     private void btnInputFileActionPerformed(ActionEvent evt) {
 
@@ -346,9 +344,9 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
         if (inputFileChooser.getSelectedFile() != null) {
 
             //Controllo se l'estensione del file è giusta
-            if (!checkExtension(pathInputFile, extensionFileTxt)) {
+            if (!checkExtension(pathInputFile, EXTENSION_FILE_TXT)) {
                 new PopUp().showPopUpErrorMessage("Estensione del file errata \n"
-                        + "L'estensione correta è " + extensionFileTxt, "Estensione errata");
+                        + "L'estensione correta è " + EXTENSION_FILE_TXT, "Estensione errata");
                 return false;
             }
 
@@ -361,18 +359,14 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
                 return false;
             }
 
-            //Scrivo a video il contentuo del file
-            taInput.setText(huffmanEncoding.getPlainText());
-            //Abilito la scrittura a video
-            taInput.setEnabled(true);
+            //Salvo il contenuto del testo letto
+            tempTaInput = huffmanEncoding.getPlainText();
+            
+            //Scrivo a video il contentuo del testo
+            taInput.setText(tempTaInput);
 
             typeInput = "file";
             sizeInput = inputFile.length();
-
-            //Resetto la selezione del file
-            inputFileChooser.setSelectedFile(null);
-            inputFileChooser.cancelSelection();
-            btnInputFile.setText("Seleziona Input File");
 
         } else {
             //taInput va codificato
@@ -386,9 +380,9 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
         if (outputFileChooser.getSelectedFile() != null) {//Salvo la codifica di Huffman
 
             //Controllo se l'estensione del file è giusta
-            if (!checkExtension(pathOutputFile, extensionFileBin)) {
+            if (!checkExtension(pathOutputFile, EXTENSION_FILE_BIN)) {
                 new PopUp().showPopUpErrorMessage("Estensione del file errata \n"
-                        + "L'estensione correta è " + extensionFileBin, "Estensione errata");
+                        + "L'estensione correta è " + EXTENSION_FILE_BIN, "Estensione errata");
                 return false;
             }
 
@@ -428,23 +422,27 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
 
         if (inputFileChooser.getSelectedFile() != null) {
             //Controllo se l'estensione del file è giusta
-            if (!checkExtension(pathInputFile, extensionFileBin)) {
+            if (!checkExtension(pathInputFile, EXTENSION_FILE_BIN)) {
                 new PopUp().showPopUpErrorMessage("Estensione del file errata \n"
-                        + "L'estensione correta è " + extensionFileBin, "Estensione errata");
+                        + "L'estensione correta è " + EXTENSION_FILE_BIN, "Estensione errata");
                 return false;
             }
 
             //inputFile va decodificato
             huffmanDecoding = Main.decode(pathInputFile);
+        } else {//Caso in cui viene scelto il file da decodificare
+            new PopUp().showPopUpErrorMessage("File mancante \n"
+                    + "Seleziona un file .BIN da decodificare", "File Mancante");
+            return false;
         }
 
         //outputStr va salvata in outputFile
         if (outputFileChooser.getSelectedFile() != null) {
 
             //Controllo se l'estensione del file è giusta
-            if (checkExtension(pathOutputFile, extensionFileTxt)) {
+            if (checkExtension(pathOutputFile, EXTENSION_FILE_TXT)) {
                 new PopUp().showPopUpErrorMessage("Estensione del file errata \n"
-                        + "L'estensione correta è " + extensionFileTxt, "Estensione errata");
+                        + "L'estensione correta è " + EXTENSION_FILE_TXT, "Estensione errata");
                 return false;
             }
 
@@ -485,20 +483,20 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
             }
         }
     }
-    
+
     //Pulsante btnDeselectInputFile cliccato
     private void btnDeselectInputFileActionPerformed(ActionEvent evt) {
-        
+
         inputFileChooser.setSelectedFile(null);
         btnInputFile.setText("Seleziona File Input");
         btnDeselectInputFile.setVisible(false);
         taInput.setText(tempTaInput);
         taInput.setEnabled(true);
     }
-    
+
     //Pulsante btnDeselectOutputFile cliccato
     private void btnDeselectOutputFileActionPerformed(ActionEvent evt) {
-        
+
         outputFileChooser.setSelectedFile(null);
         btnOutputFile.setText("Seleziona File Output");
         btnDeselectOutputFile.setVisible(false);
@@ -515,7 +513,7 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
             //Confronto il valore attuale dello slider
             if (sliderValue <= sliderEncodeDecode.getMaximum() / 2) {
                 //Codifica selezionata
-
+                
                 //Verifico se la taInput deve essere riabilitata
                 if (inputFileChooser.getSelectedFile() == null) {
                     taInput.setText(tempTaInput);
@@ -551,7 +549,7 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
         if (evt.getSource() == btnInputFile) {
             btnInputFileActionPerformed(evt);
         }
-        
+
         //btnDeselectInputFile cliccato
         if (evt.getSource() == btnDeselectInputFile) {
             btnDeselectInputFileActionPerformed(evt);
@@ -561,7 +559,7 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
         if (evt.getSource() == btnOutputFile) {
             btnOutputFileActionPerformed(evt);
         }
-        
+
         //btnDeselectOutputFile cliccato
         if (evt.getSource() == btnDeselectOutputFile) {
             btnDeselectOutputFileActionPerformed(evt);
