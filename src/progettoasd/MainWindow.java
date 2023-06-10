@@ -67,6 +67,7 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
         lblEncode = new javax.swing.JLabel();
         lblDecode = new javax.swing.JLabel();
         btnStart = new javax.swing.JButton();
+        btnOption = new javax.swing.JButton();
 
         btnDeselectInputFile.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
         btnDeselectInputFile.setForeground(new java.awt.Color(255, 0, 0));
@@ -248,19 +249,34 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
 
         btnStart.setText("Avvia");
         btnStart.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
-        btnStart.setMaximumSize(new java.awt.Dimension(140, 24));
-        btnStart.setMinimumSize(new java.awt.Dimension(140, 24));
-        btnStart.setPreferredSize(new java.awt.Dimension(140, 24));
+        btnStart.setMaximumSize(new java.awt.Dimension(88, 24));
+        btnStart.setMinimumSize(new java.awt.Dimension(88, 24));
+        btnStart.setPreferredSize(new java.awt.Dimension(88, 24));
         btnStart.addActionListener(this);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 4;
-        gridBagConstraints.gridwidth = 3;
+        gridBagConstraints.gridwidth = 2;
         gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
         gridBagConstraints.weightx = 1.0;
         gridBagConstraints.weighty = 0.2;
-        gridBagConstraints.insets = new java.awt.Insets(3, 3, 3, 3);
+        gridBagConstraints.insets = new java.awt.Insets(3, 3, 3, 4);
         getContentPane().add(btnStart, gridBagConstraints);
+
+        btnOption.setText("Opzioni");
+        btnOption.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        btnOption.setMaximumSize(new java.awt.Dimension(44, 24));
+        btnOption.setMinimumSize(new java.awt.Dimension(44, 24));
+        btnOption.setPreferredSize(new java.awt.Dimension(44, 24));
+        btnOption.addActionListener(this);
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 2;
+        gridBagConstraints.gridy = 4;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.weighty = 0.2;
+        gridBagConstraints.insets = new java.awt.Insets(3, 4, 3, 3);
+        getContentPane().add(btnOption, gridBagConstraints);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -328,6 +344,13 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
             pathOutputFile = outputFile.getPath();
             btnDeselectOutputFile.setVisible(true);
         }
+
+    }
+    
+    //Pulsante btnOption cliccato
+    private void btnOptionActionPerformed(ActionEvent evt) {
+        //Da fare
+        System.out.println("Opzioni");
 
     }
 
@@ -564,6 +587,11 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
         if (evt.getSource() == btnDeselectOutputFile) {
             btnDeselectOutputFileActionPerformed(evt);
         }
+        
+        //btnOption cliccato
+        if (evt.getSource() == btnOption) {
+            btnOptionActionPerformed(evt);
+        }
 
     }
 
@@ -571,6 +599,7 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
     private javax.swing.JButton btnDeselectInputFile;
     private javax.swing.JButton btnDeselectOutputFile;
     private javax.swing.JButton btnInputFile;
+    private javax.swing.JButton btnOption;
     private javax.swing.JButton btnOutputFile;
     private javax.swing.JButton btnStart;
     private javax.swing.JScrollPane jScrollPane1;
