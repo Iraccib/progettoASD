@@ -31,10 +31,10 @@ public class Main {
 
     //Si occupa di codificare con Huffman la stringa in input
     public static HuffmanEncoding encode(String inputStr) {
-        
+
         //Rimuovo eventuali spazi ad inizio e fine stringa
         inputStr = inputStr.strip();
-        
+
         huffmanEncoding.encode(inputStr);
 
         //Stampo il testo codificato solo a fini di test
@@ -46,17 +46,17 @@ public class Main {
     public static void writeBin(Map<Character, String> mapHuffmanCodes, String cipherText, String pathOutputFile) throws IOException {
         writeBinary.writeBin(mapHuffmanCodes, cipherText, pathOutputFile);
     }
-    
+
     //Avvia la decodifica del file come input, convertendolo prima in stringa
-    public static HuffmanDecoding decode(String pathInputFile){
-        
+    public static HuffmanDecoding decode(String pathInputFile) {
+
         huffmanDecoding.decode(pathInputFile);
-        
+
         return huffmanDecoding;
     }
 
     //Converto il contenuto del file in input come stringa
-    private static String fileToString(File inputFile) throws IOException{
+    private static String fileToString(File inputFile) throws IOException {
 
         String textFile = "";
 
@@ -64,8 +64,10 @@ public class Main {
             String line;
             //Leggo tutte le righe del file
             while ((line = br.readLine()) != null) {
-                //Converto tutti i caratteri in minuscolo per ignorarne le differenze tra Maiuscolo/minuscolo
-                line = line.toLowerCase();
+                if (!OptionWindow.getStatusUppercase()) {
+                    //Converto tutti i caratteri in minuscolo per ignorarne le differenze tra Maiuscolo/minuscolo
+                    line = line.toLowerCase();
+                }
                 for (int i = 0; i < line.length(); i++) {
                     char character = line.charAt(i);
                     textFile = textFile + character;

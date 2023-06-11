@@ -63,34 +63,15 @@ public class HuffmanEncoding {
         cipherText = encodeToChiperText(plainText, huffmanCodeMap);
     }
 
-    /*
-    Cosa devo ricevere:
-    Ricevo il testo
-    Ricevo la codifica di Huffman
-    Ricevo OUPUT_PATH (dove salvare il file codificato)
-    
-    Cosa restituire:
-    Restituisco testo codificato in formato stringa/File
-    
-    Cosa devo fare: 
-    Ad ogni lettera del testo in input devo associargli la codifica di Huffman
-     */
     //Si occupa di cifrare il testo ricevuto come input
     private String encodeToChiperText(String inputText, Map<Character, String> mapHuffmanCodes) {
         cipherText = "";
-        inputText = inputText.toLowerCase();
+        if (!OptionWindow.getStatusUppercase()) {
+            inputText = inputText.toLowerCase();
+        }
         //Leggo tutti i caratteri della stringa
         for (int i = 0; i < inputText.length(); i++) {
             char character = inputText.charAt(i);
-            //
-            //COME GESTIAMO GLI SPAZI, VIRGOLE, ACCAPI????
-            //Per ora ho messo uno spazio vuoto
-            //
-            //Guardando online e anche l'esercitazione fatta dal prof, ogni carattere deve essere convertito
-            //
-            //Okay, ora codifichiamo tutti i caratteri
-            //Ho eliminato la seguente riga da questa classe "if (Character.isLetter(character)) {}"
-            //In cui accettavo solo le lettere
             String codeCharacter = mapHuffmanCodes.getOrDefault(character, "");
             cipherText = cipherText + codeCharacter;
 
@@ -102,8 +83,10 @@ public class HuffmanEncoding {
     private Map<Character, Integer> countCharacterFrequency(String text) {
         Map<Character, Integer> characterFrequency = new HashMap<>();
 
-        //Converto tutti i caratteri in minuscolo per ignorarne le differenze tra Maiuscolo/minuscolo
-        text = text.toLowerCase();
+        if (!OptionWindow.getStatusUppercase()) {
+            //Converto tutti i caratteri in minuscolo per ignorarne le differenze tra Maiuscolo/minuscolo
+            text = text.toLowerCase();
+        }
         //Leggo uno ad uno i caratteri della riga letta
         for (int i = 0; i < text.length(); i++) {
             char character = text.charAt(i);

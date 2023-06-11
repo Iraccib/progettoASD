@@ -9,11 +9,25 @@ public class GenerateText {
 
         int leftLimit = 97; // letter 'a'
         int rightLimit = leftLimit + numberDifferentLetter -1; // -1 perché parto già da 'a'
+        
+        boolean error = false;
+        
+        if(targetStringLength <= 0){
+            //Devo restituire errore, perchè 122 rappresenta il carattere z
+            new PopUp().showPopUpErrorMessage("Aumenta la lunghezza del testo \n "
+                    + "Stai richiedendo un testo con meno di 0 caratteri", "Lunghezza del testo errata");
+            error = true;
+        }
 
         if (rightLimit > 122) {
             //Devo restituire errore, perchè 122 rappresenta il carattere z
             new PopUp().showPopUpErrorMessage("Hai superato il numero di lettere differenti \n "
                     + "Il numero di lettere differenti massimo è 25", "Troppe lettere differenti");
+            error = true;
+        }
+        
+        if(error){
+            return "Errore";
         }
 
         Random random = new Random();

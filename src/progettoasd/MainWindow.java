@@ -355,8 +355,18 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
         System.out.println("Opzioni");
         
         this.setVisible(false);
-        opWnd.setVisible(true);
+        opWnd.visible();
 
+    }
+    
+    //Rende visibile l'interfaccia
+    public void visible (String textGenerate){
+        this.setVisible(true);
+        if(!textGenerate.equals("")){
+            tempTaInput = textGenerate;
+            //Deselezioni i file selezionati + scrivo il testo salvato
+            btnDeselectInputFileActionPerformed(null);
+        }
     }
 
     //Start encode

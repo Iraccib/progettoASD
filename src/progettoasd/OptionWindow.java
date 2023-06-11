@@ -7,15 +7,21 @@ import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 
 public class OptionWindow extends JFrame implements ActionListener, ChangeListener {
-    
+
     private MainWindow mainWindow;
-    
+    private static boolean uppercase;
+    private String textGenerated = "";
+    private int targetStringLength;
+    private int numberDifferentLetter;
+
     /**
      * Creates new form OptionWindowCopy
      */
     public OptionWindow(MainWindow mnw) {
         initComponents();
         mainWindow = mnw;
+        uppercase = false;
+        taGenerateText.setEnabled(false);
     }
 
     /**
@@ -30,11 +36,11 @@ public class OptionWindow extends JFrame implements ActionListener, ChangeListen
 
         lblInput = new javax.swing.JLabel();
         jScrollPane2 = new javax.swing.JScrollPane();
-        taOutput = new javax.swing.JTextArea();
+        taGenerateText = new javax.swing.JTextArea();
         lblInput1 = new javax.swing.JLabel();
-        jCheckBox2 = new javax.swing.JCheckBox();
-        jSpinner1 = new javax.swing.JSpinner();
-        jSpinner2 = new javax.swing.JSpinner();
+        uppercaseCheckBox = new javax.swing.JCheckBox();
+        strLengthSpinner = new javax.swing.JSpinner();
+        diffLetterSpinner = new javax.swing.JSpinner();
         jButton1 = new javax.swing.JButton();
         jButton2 = new javax.swing.JButton();
         lblInput2 = new javax.swing.JLabel();
@@ -64,14 +70,14 @@ public class OptionWindow extends JFrame implements ActionListener, ChangeListen
 
         jScrollPane2.setBorder(null);
 
-        taOutput.setEditable(false);
-        taOutput.setColumns(20);
-        taOutput.setLineWrap(true);
-        taOutput.setRows(5);
-        taOutput.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
-        taOutput.setMaximumSize(new java.awt.Dimension(140, 2147483647));
-        taOutput.setMinimumSize(new java.awt.Dimension(140, 20));
-        jScrollPane2.setViewportView(taOutput);
+        taGenerateText.setEditable(false);
+        taGenerateText.setColumns(20);
+        taGenerateText.setLineWrap(true);
+        taGenerateText.setRows(5);
+        taGenerateText.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        taGenerateText.setMaximumSize(new java.awt.Dimension(140, 2147483647));
+        taGenerateText.setMinimumSize(new java.awt.Dimension(140, 20));
+        jScrollPane2.setViewportView(taGenerateText);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
@@ -94,29 +100,29 @@ public class OptionWindow extends JFrame implements ActionListener, ChangeListen
         gridBagConstraints.insets = new java.awt.Insets(3, 3, 3, 3);
         getContentPane().add(lblInput1, gridBagConstraints);
 
-        jCheckBox2.setText("Differenza caratteri Maiuscoli/Minuscoli");
-        jCheckBox2.addActionListener(new java.awt.event.ActionListener() {
+        uppercaseCheckBox.setText("Differenza caratteri Maiuscoli/Minuscoli");
+        uppercaseCheckBox.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jCheckBox2ActionPerformed(evt);
+                uppercaseCheckBoxActionPerformed(evt);
             }
         });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 1;
         gridBagConstraints.insets = new java.awt.Insets(3, 3, 3, 3);
-        getContentPane().add(jCheckBox2, gridBagConstraints);
+        getContentPane().add(uppercaseCheckBox, gridBagConstraints);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 4;
         gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
         gridBagConstraints.insets = new java.awt.Insets(3, 3, 3, 3);
-        getContentPane().add(jSpinner1, gridBagConstraints);
+        getContentPane().add(strLengthSpinner, gridBagConstraints);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 5;
         gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
         gridBagConstraints.insets = new java.awt.Insets(3, 3, 3, 3);
-        getContentPane().add(jSpinner2, gridBagConstraints);
+        getContentPane().add(diffLetterSpinner, gridBagConstraints);
 
         jButton1.setText("Indietro");
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -171,10 +177,35 @@ public class OptionWindow extends JFrame implements ActionListener, ChangeListen
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jCheckBox2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCheckBox2ActionPerformed
+    private void uppercaseCheckBoxActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_uppercaseCheckBoxActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jCheckBox2ActionPerformed
+        uppercase = !uppercase;
+    }//GEN-LAST:event_uppercaseCheckBoxActionPerformed
 
+    public static boolean getStatusUppercase(){
+        return uppercase;
+    }
+    
+    /* Codice per quando premo il pulsante "indietro"
+    
+    this.setVisible(false);
+    mainWindow.visible(taGenerateText.getText());
+     */
+    
+    /* Codice per quando premo il pulsante "genera"
+    
+    targetStringLength = (int) strLengthSpinner.getValue();
+    numberDifferentLetter =(int) diffLetterSpinner.getValue();
+    
+    textGenerated = GenerateText.generateText(targetStringLength, numberDifferentLetter);
+    taGenerateText.setText(textGenerated);
+    
+    */
+    
+    //Rende visibile l'interfaccia
+    public void visible(){
+        this.setVisible(true);
+    }
     
     //Pulsante btnOption cliccato
     private void btnOptionActionPerformed(ActionEvent evt) {
@@ -185,22 +216,22 @@ public class OptionWindow extends JFrame implements ActionListener, ChangeListen
 
     @Override
     public void actionPerformed(ActionEvent evt) {
-        
+
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JSpinner diffLetterSpinner;
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton2;
-    private javax.swing.JCheckBox jCheckBox2;
     private javax.swing.JScrollPane jScrollPane2;
-    private javax.swing.JSpinner jSpinner1;
-    private javax.swing.JSpinner jSpinner2;
     private javax.swing.JLabel lblInput;
     private javax.swing.JLabel lblInput1;
     private javax.swing.JLabel lblInput2;
     private javax.swing.JLabel lblInput3;
     private javax.swing.JLabel lblInput4;
-    private javax.swing.JTextArea taOutput;
+    private javax.swing.JSpinner strLengthSpinner;
+    private javax.swing.JTextArea taGenerateText;
+    private javax.swing.JCheckBox uppercaseCheckBox;
     // End of variables declaration//GEN-END:variables
 
     @Override
