@@ -355,7 +355,7 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
         System.out.println("Opzioni");
         
         this.setVisible(false);
-        opWnd.visible();
+        opWnd.setVisible(true);
 
     }
     

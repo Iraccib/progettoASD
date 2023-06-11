@@ -6,7 +6,7 @@ import javax.swing.JFrame;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 
-public class OptionWindow extends JFrame implements ActionListener, ChangeListener {
+public class OptionWindow extends JFrame implements ActionListener {
 
     private MainWindow mainWindow;
     private static boolean uppercase;
@@ -34,18 +34,19 @@ public class OptionWindow extends JFrame implements ActionListener, ChangeListen
     private void initComponents() {
         java.awt.GridBagConstraints gridBagConstraints;
 
-        lblInput = new javax.swing.JLabel();
+        lblAdditionalOptions = new javax.swing.JLabel();
         jScrollPane2 = new javax.swing.JScrollPane();
         taGenerateText = new javax.swing.JTextArea();
-        lblInput1 = new javax.swing.JLabel();
+        lblGenerateText = new javax.swing.JLabel();
         uppercaseCheckBox = new javax.swing.JCheckBox();
         strLengthSpinner = new javax.swing.JSpinner();
         diffLetterSpinner = new javax.swing.JSpinner();
-        jButton1 = new javax.swing.JButton();
-        jButton2 = new javax.swing.JButton();
-        lblInput2 = new javax.swing.JLabel();
-        lblInput3 = new javax.swing.JLabel();
-        lblInput4 = new javax.swing.JLabel();
+        btnBack = new javax.swing.JButton();
+        btnGenerate = new javax.swing.JButton();
+        lblTextLength = new javax.swing.JLabel();
+        lblCharNum = new javax.swing.JLabel();
+        lblEncodingOption = new javax.swing.JLabel();
+        btnApply = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Huffman Coding");
@@ -57,16 +58,18 @@ public class OptionWindow extends JFrame implements ActionListener, ChangeListen
         setResizable(false);
         getContentPane().setLayout(new java.awt.GridBagLayout());
 
-        lblInput.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        lblInput.setText("Opzioni aggiuntive");
-        lblInput.setToolTipText("");
-        lblInput.setPreferredSize(new java.awt.Dimension(140, 16));
+        lblAdditionalOptions.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblAdditionalOptions.setText("Opzioni aggiuntive");
+        lblAdditionalOptions.setToolTipText("");
+        lblAdditionalOptions.setPreferredSize(new java.awt.Dimension(140, 16));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 0;
         gridBagConstraints.gridwidth = 2;
-        gridBagConstraints.insets = new java.awt.Insets(3, 3, 3, 3);
-        getContentPane().add(lblInput, gridBagConstraints);
+        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
+        gridBagConstraints.weightx = 2.0;
+        gridBagConstraints.insets = new java.awt.Insets(3, 3, 5, 3);
+        getContentPane().add(lblAdditionalOptions, gridBagConstraints);
 
         jScrollPane2.setBorder(null);
 
@@ -81,161 +84,226 @@ public class OptionWindow extends JFrame implements ActionListener, ChangeListen
 
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 7;
+        gridBagConstraints.gridy = 6;
         gridBagConstraints.gridwidth = 2;
         gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
-        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.weightx = 2.0;
         gridBagConstraints.weighty = 1.0;
         gridBagConstraints.insets = new java.awt.Insets(3, 3, 3, 3);
         getContentPane().add(jScrollPane2, gridBagConstraints);
 
-        lblInput1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        lblInput1.setText("Generatore Testo");
-        lblInput1.setToolTipText("");
-        lblInput1.setPreferredSize(new java.awt.Dimension(140, 16));
+        lblGenerateText.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblGenerateText.setText("Generatore Testo");
+        lblGenerateText.setToolTipText("");
+        lblGenerateText.setPreferredSize(new java.awt.Dimension(140, 16));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 3;
+        gridBagConstraints.gridy = 2;
         gridBagConstraints.gridwidth = 2;
-        gridBagConstraints.insets = new java.awt.Insets(3, 3, 3, 3);
-        getContentPane().add(lblInput1, gridBagConstraints);
+        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
+        gridBagConstraints.weightx = 2.0;
+        gridBagConstraints.insets = new java.awt.Insets(10, 3, 3, 3);
+        getContentPane().add(lblGenerateText, gridBagConstraints);
 
-        uppercaseCheckBox.setText("Differenza caratteri Maiuscoli/Minuscoli");
-        uppercaseCheckBox.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                uppercaseCheckBoxActionPerformed(evt);
-            }
-        });
+        uppercaseCheckBox.setText("Comprimi i caratteri maiuscoli in minuscoli");
+        uppercaseCheckBox.setMaximumSize(new java.awt.Dimension(67, 24));
+        uppercaseCheckBox.setMinimumSize(new java.awt.Dimension(67, 24));
+        uppercaseCheckBox.setPreferredSize(new java.awt.Dimension(67, 24));
+        uppercaseCheckBox.addActionListener(this);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 1;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
+        gridBagConstraints.weightx = 1.0;
         gridBagConstraints.insets = new java.awt.Insets(3, 3, 3, 3);
         getContentPane().add(uppercaseCheckBox, gridBagConstraints);
+
+        strLengthSpinner.setMaximumSize(new java.awt.Dimension(67, 24));
+        strLengthSpinner.setMinimumSize(new java.awt.Dimension(67, 24));
+        strLengthSpinner.setPreferredSize(new java.awt.Dimension(67, 24));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 3;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(3, 3, 3, 3);
+        getContentPane().add(strLengthSpinner, gridBagConstraints);
+
+        diffLetterSpinner.setMaximumSize(new java.awt.Dimension(67, 24));
+        diffLetterSpinner.setMinimumSize(new java.awt.Dimension(67, 24));
+        diffLetterSpinner.setPreferredSize(new java.awt.Dimension(67, 24));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 4;
         gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
-        gridBagConstraints.insets = new java.awt.Insets(3, 3, 3, 3);
-        getContentPane().add(strLengthSpinner, gridBagConstraints);
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 1;
-        gridBagConstraints.gridy = 5;
-        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
+        gridBagConstraints.weightx = 1.0;
         gridBagConstraints.insets = new java.awt.Insets(3, 3, 3, 3);
         getContentPane().add(diffLetterSpinner, gridBagConstraints);
 
-        jButton1.setText("Indietro");
+        btnBack.setText("Indietro");
+        btnBack.setMaximumSize(new java.awt.Dimension(67, 24));
+        btnBack.setMinimumSize(new java.awt.Dimension(67, 24));
+        btnBack.setPreferredSize(new java.awt.Dimension(67, 24));
+        btnBack.addActionListener(this);
         gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 8;
-        gridBagConstraints.gridwidth = 2;
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 7;
         gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
-        gridBagConstraints.insets = new java.awt.Insets(3, 3, 3, 3);
-        getContentPane().add(jButton1, gridBagConstraints);
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.weighty = 0.1;
+        gridBagConstraints.insets = new java.awt.Insets(5, 3, 3, 3);
+        getContentPane().add(btnBack, gridBagConstraints);
 
-        jButton2.setText("Genera");
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 6;
-        gridBagConstraints.gridwidth = 2;
-        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
-        gridBagConstraints.insets = new java.awt.Insets(3, 3, 3, 3);
-        getContentPane().add(jButton2, gridBagConstraints);
-
-        lblInput2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        lblInput2.setText("Lunghezza testo");
-        lblInput2.setToolTipText("");
-        lblInput2.setPreferredSize(new java.awt.Dimension(140, 16));
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 4;
-        gridBagConstraints.insets = new java.awt.Insets(3, 3, 3, 3);
-        getContentPane().add(lblInput2, gridBagConstraints);
-
-        lblInput3.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        lblInput3.setText("Numero caratteri differenti");
-        lblInput3.setToolTipText("");
-        lblInput3.setPreferredSize(new java.awt.Dimension(140, 16));
+        btnGenerate.setText("Genera");
+        btnGenerate.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        btnGenerate.setMaximumSize(new java.awt.Dimension(140, 24));
+        btnGenerate.setMinimumSize(new java.awt.Dimension(140, 24));
+        btnGenerate.setPreferredSize(new java.awt.Dimension(140, 24));
+        btnGenerate.addActionListener(this);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 5;
-        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
-        gridBagConstraints.ipadx = 6;
+        gridBagConstraints.gridwidth = 2;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
+        gridBagConstraints.weightx = 2.0;
+        gridBagConstraints.weighty = 0.1;
         gridBagConstraints.insets = new java.awt.Insets(3, 3, 3, 3);
-        getContentPane().add(lblInput3, gridBagConstraints);
+        getContentPane().add(btnGenerate, gridBagConstraints);
 
-        lblInput4.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        lblInput4.setText("Opzione Codifica:");
-        lblInput4.setToolTipText("");
-        lblInput4.setPreferredSize(new java.awt.Dimension(140, 16));
+        lblTextLength.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblTextLength.setText("Lunghezza testo");
+        lblTextLength.setToolTipText("");
+        lblTextLength.setMaximumSize(new java.awt.Dimension(67, 24));
+        lblTextLength.setMinimumSize(new java.awt.Dimension(67, 24));
+        lblTextLength.setPreferredSize(new java.awt.Dimension(67, 24));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 3;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(3, 3, 3, 3);
+        getContentPane().add(lblTextLength, gridBagConstraints);
+
+        lblCharNum.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblCharNum.setText("Numero caratteri differenti");
+        lblCharNum.setToolTipText("");
+        lblCharNum.setMaximumSize(new java.awt.Dimension(67, 24));
+        lblCharNum.setMinimumSize(new java.awt.Dimension(67, 24));
+        lblCharNum.setPreferredSize(new java.awt.Dimension(67, 24));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 4;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(3, 3, 3, 3);
+        getContentPane().add(lblCharNum, gridBagConstraints);
+
+        lblEncodingOption.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblEncodingOption.setText("Opzione Codifica:");
+        lblEncodingOption.setToolTipText("");
+        lblEncodingOption.setMaximumSize(new java.awt.Dimension(67, 24));
+        lblEncodingOption.setMinimumSize(new java.awt.Dimension(67, 24));
+        lblEncodingOption.setPreferredSize(new java.awt.Dimension(67, 24));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 1;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
+        gridBagConstraints.weightx = 1.0;
         gridBagConstraints.insets = new java.awt.Insets(3, 3, 3, 3);
-        getContentPane().add(lblInput4, gridBagConstraints);
+        getContentPane().add(lblEncodingOption, gridBagConstraints);
+
+        btnApply.setText("Applica");
+        btnApply.setMaximumSize(new java.awt.Dimension(67, 24));
+        btnApply.setMinimumSize(new java.awt.Dimension(67, 24));
+        btnApply.setPreferredSize(new java.awt.Dimension(67, 24));
+        btnApply.addActionListener(this);
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 7;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.weighty = 0.1;
+        gridBagConstraints.insets = new java.awt.Insets(5, 3, 3, 3);
+        getContentPane().add(btnApply, gridBagConstraints);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void uppercaseCheckBoxActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_uppercaseCheckBoxActionPerformed
-        // TODO add your handling code here:
-        uppercase = !uppercase;
-    }//GEN-LAST:event_uppercaseCheckBoxActionPerformed
-
-    public static boolean getStatusUppercase(){
+    public static boolean getStatusUppercase() {
         return uppercase;
     }
-    
-    /* Codice per quando premo il pulsante "indietro"
-    
-    this.setVisible(false);
-    mainWindow.visible(taGenerateText.getText());
-     */
-    
-    /* Codice per quando premo il pulsante "genera"
-    
-    targetStringLength = (int) strLengthSpinner.getValue();
-    numberDifferentLetter =(int) diffLetterSpinner.getValue();
-    
-    textGenerated = GenerateText.generateText(targetStringLength, numberDifferentLetter);
-    taGenerateText.setText(textGenerated);
-    
-    */
-    
-    //Rende visibile l'interfaccia
-    public void visible(){
-        this.setVisible(true);
+
+    private void uppercaseCheckBoxActionPerformed(java.awt.event.ActionEvent evt) {
+        // TODO add your handling code here:
+        uppercase = !uppercase;
+    }
+
+    private void btnBackActionPerformed(java.awt.event.ActionEvent evt) {
+        //Codice per quando premo il pulsante "indietro"
+
+        this.setVisible(false);
+        mainWindow.visible(taGenerateText.getText());
+
     }
     
-    //Pulsante btnOption cliccato
-    private void btnOptionActionPerformed(ActionEvent evt) {
-        //Da fare
-        System.out.println("Opzioni");
+    private void btnApplyActionPerformed(java.awt.event.ActionEvent evt) {
+        //Codice per quando premo il pulsante "indietro"
+
+        this.setVisible(false);
+        mainWindow.visible(taGenerateText.getText());
+
+    }
+
+    private void btnGenerateActionPerformed(java.awt.event.ActionEvent evt) {
+        // Codice per quando premo il pulsante "genera"
+
+        targetStringLength = (int) strLengthSpinner.getValue();
+        numberDifferentLetter = (int) diffLetterSpinner.getValue();
+
+        textGenerated = GenerateText.generateText(targetStringLength, numberDifferentLetter);
+        taGenerateText.setText(textGenerated);
 
     }
 
     @Override
     public void actionPerformed(ActionEvent evt) {
 
+        //btnBack cliccato
+        if (evt.getSource() == btnBack) {
+            btnBackActionPerformed(evt);
+        }
+
+        //btnGenerate cliccato
+        if (evt.getSource() == btnGenerate) {
+            btnGenerateActionPerformed(evt);
+        }
+
+        //uppercaseCheckBox modificato
+        if (evt.getSource() == uppercaseCheckBox) {
+            uppercaseCheckBoxActionPerformed(evt);
+        }
+        
+        //uppercaseCheckBox modificato
+        if (evt.getSource() == btnApply) {
+            btnApplyActionPerformed(evt);
+        }
+
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnApply;
+    private javax.swing.JButton btnBack;
+    private javax.swing.JButton btnGenerate;
     private javax.swing.JSpinner diffLetterSpinner;
-    private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton2;
     private javax.swing.JScrollPane jScrollPane2;
-    private javax.swing.JLabel lblInput;
-    private javax.swing.JLabel lblInput1;
-    private javax.swing.JLabel lblInput2;
-    private javax.swing.JLabel lblInput3;
-    private javax.swing.JLabel lblInput4;
+    private javax.swing.JLabel lblAdditionalOptions;
+    private javax.swing.JLabel lblCharNum;
+    private javax.swing.JLabel lblEncodingOption;
+    private javax.swing.JLabel lblGenerateText;
+    private javax.swing.JLabel lblTextLength;
     private javax.swing.JSpinner strLengthSpinner;
     private javax.swing.JTextArea taGenerateText;
     private javax.swing.JCheckBox uppercaseCheckBox;
     // End of variables declaration//GEN-END:variables
 
-    @Override
-    public void stateChanged(ChangeEvent e) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
-    }
 }
