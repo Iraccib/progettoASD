@@ -34,6 +34,7 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
 
     private final static FileNameExtensionFilter TXT_FILTER = new FileNameExtensionFilter("TXT File", "txt");
     private final static FileNameExtensionFilter BIN_FILTER = new FileNameExtensionFilter("BIN File", "bin");
+    private OptionWindow opWnd ;
 
     /**
      * Creates new form MainWindowCopy
@@ -41,6 +42,7 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
     public MainWindow() {
         initComponents();
         initComponentsCustom();
+        opWnd = new OptionWindow(this);
     }
 
     /**
@@ -351,6 +353,9 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
     private void btnOptionActionPerformed(ActionEvent evt) {
         //Da fare
         System.out.println("Opzioni");
+        
+        this.setVisible(false);
+        opWnd.setVisible(true);
 
     }
 
