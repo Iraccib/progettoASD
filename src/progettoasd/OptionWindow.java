@@ -3,13 +3,12 @@ package progettoasd;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import javax.swing.JFrame;
-import javax.swing.event.ChangeEvent;
-import javax.swing.event.ChangeListener;
 
 public class OptionWindow extends JFrame implements ActionListener {
 
     private MainWindow mainWindow;
     private static boolean uppercase;
+    private static boolean tempUppercase;
     private String textGenerated = "";
     private int targetStringLength;
     private int numberDifferentLetter;
@@ -21,7 +20,9 @@ public class OptionWindow extends JFrame implements ActionListener {
         initComponents();
         mainWindow = mnw;
         uppercase = false;
+        tempUppercase = false;
         taGenerateText.setEnabled(false);
+        initSpinners();
     }
 
     /**
@@ -235,20 +236,25 @@ public class OptionWindow extends JFrame implements ActionListener {
 
     private void uppercaseCheckBoxActionPerformed(java.awt.event.ActionEvent evt) {
         // TODO add your handling code here:
-        uppercase = !uppercase;
+        tempUppercase = !tempUppercase;
     }
 
+    //Premo il tasto "indietro"
     private void btnBackActionPerformed(java.awt.event.ActionEvent evt) {
         //Codice per quando premo il pulsante "indietro"
 
         this.setVisible(false);
-        mainWindow.visible(taGenerateText.getText());
+        mainWindow.visible("");
 
     }
-    
-    private void btnApplyActionPerformed(java.awt.event.ActionEvent evt) {
-        //Codice per quando premo il pulsante "indietro"
 
+    //Premo il tasto "applica"
+    private void btnApplyActionPerformed(java.awt.event.ActionEvent evt) {
+
+        //Salvo il valore della check box
+        uppercase = tempUppercase;
+
+        //Codice per quando premo il pulsante "indietro"
         this.setVisible(false);
         mainWindow.visible(taGenerateText.getText());
 
@@ -282,7 +288,7 @@ public class OptionWindow extends JFrame implements ActionListener {
         if (evt.getSource() == uppercaseCheckBox) {
             uppercaseCheckBoxActionPerformed(evt);
         }
-        
+
         //uppercaseCheckBox modificato
         if (evt.getSource() == btnApply) {
             btnApplyActionPerformed(evt);
@@ -305,5 +311,11 @@ public class OptionWindow extends JFrame implements ActionListener {
     private javax.swing.JTextArea taGenerateText;
     private javax.swing.JCheckBox uppercaseCheckBox;
     // End of variables declaration//GEN-END:variables
+
+    private void initSpinners() {
+
+        strLengthSpinner.setValue(1);
+        diffLetterSpinner.setValue(1);
+    }
 
 }

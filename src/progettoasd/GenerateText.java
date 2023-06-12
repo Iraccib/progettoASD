@@ -19,10 +19,14 @@ public class GenerateText {
             error = true;
         }
 
-        if (rightLimit > 122) {
-            //Devo restituire errore, perchè 122 rappresenta il carattere z
+        if (numberDifferentLetter > 25) {
+            //Devo restituire errore, perchè il 25° carattere rappresenta z
             new PopUp().showPopUpErrorMessage("Hai superato il numero di lettere differenti \n "
                     + "Il numero di lettere differenti massimo è 25", "Troppe lettere differenti");
+            error = true;
+        }else if(numberDifferentLetter < 1){
+            new PopUp().showPopUpErrorMessage("Troppe poche lettere differenti \n "
+                    + "Il numero minimo di lettere differenti è 1", "Poche lettere differenti");
             error = true;
         }
         
