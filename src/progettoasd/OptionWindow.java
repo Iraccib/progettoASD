@@ -228,8 +228,10 @@ public class OptionWindow extends JFrame implements ActionListener {
         getContentPane().add(btnApply, gridBagConstraints);
 
         pack();
+        setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
 
+    
     public static boolean getStatusUppercase() {
         return uppercase;
     }

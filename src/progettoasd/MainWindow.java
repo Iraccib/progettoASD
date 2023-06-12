@@ -1,6 +1,8 @@
 package progettoasd;
 
+import java.awt.Dimension;
 import java.awt.FlowLayout;
+import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.File;
@@ -281,10 +283,11 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
         getContentPane().add(btnOption, gridBagConstraints);
 
         pack();
+        setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
 
     private void initComponentsCustom() {
-
+      
         //Impongo all'inputFileChooser di selezionare solo file di testo
         inputFileChooser.setFileSelectionMode(JFileChooser.FILES_ONLY);
         inputFileChooser.setAcceptAllFileFilterUsed(false);
