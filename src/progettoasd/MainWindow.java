@@ -2,6 +2,7 @@ package progettoasd;
 
 import java.awt.Dimension;
 import java.awt.FlowLayout;
+import java.awt.Point;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -357,14 +358,19 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
         //Da fare
         System.out.println("Opzioni");
         
+        //La finestra OptionWindow assumerà la stessa posizione di MainWindow 
+        opWnd.showFrame( getLocation());
+        
         this.setVisible(false);
-        opWnd.setVisible(true);
-
     }
     
     //Rende visibile l'interfaccia
-    public void visible (String textGenerate){
-        this.setVisible(true);
+    public void showFrame (String textGenerate, Point point){
+        
+        //La finestra MainWindow assumerà la stessa posizione di OptionWindow
+        setLocation(point);
+        
+        setVisible(true);
         if(!textGenerate.equals("")){
             tempTaInput = textGenerate;
             //Deselezioni i file selezionati + scrivo il testo salvato

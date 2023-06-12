@@ -1,5 +1,6 @@
 package progettoasd;
 
+import java.awt.Point;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import javax.swing.JFrame;
@@ -231,7 +232,6 @@ public class OptionWindow extends JFrame implements ActionListener {
         setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
 
-    
     public static boolean getStatusUppercase() {
         return uppercase;
     }
@@ -243,23 +243,17 @@ public class OptionWindow extends JFrame implements ActionListener {
 
     //Premo il tasto "indietro"
     private void btnBackActionPerformed(java.awt.event.ActionEvent evt) {
-        //Codice per quando premo il pulsante "indietro"
-
-        this.setVisible(false);
-        mainWindow.visible("");
-
+        //Nascondo il JFrame
+        hideFrame("");
     }
 
     //Premo il tasto "applica"
     private void btnApplyActionPerformed(java.awt.event.ActionEvent evt) {
-
         //Salvo il valore della check box
         uppercase = tempUppercase;
-
-        //Codice per quando premo il pulsante "indietro"
-        this.setVisible(false);
-        mainWindow.visible(taGenerateText.getText());
-
+        
+        //Nascondo il JFrame
+        hideFrame(taGenerateText.getText());
     }
 
     private void btnGenerateActionPerformed(java.awt.event.ActionEvent evt) {
@@ -314,10 +308,26 @@ public class OptionWindow extends JFrame implements ActionListener {
     private javax.swing.JCheckBox uppercaseCheckBox;
     // End of variables declaration//GEN-END:variables
 
+    //Impostazioni JSpinner
     private void initSpinners() {
-
         strLengthSpinner.setValue(1);
         diffLetterSpinner.setValue(1);
+    }
+    
+    public void showFrame(Point point){
+        //La finestra MainWindow assumerà la stessa posizione di OptionWindow
+        setLocation(point);
+        setVisible(true);
+    }
+    
+    //Nasconde OptionWindow e mostra MainWindow
+    private void hideFrame(String generateText){
+        
+        //La finestra MainWindow assumerà la stessa posizione di OptionWindow
+        mainWindow.showFrame(generateText, getLocation());
+
+        //Nascondo il JFrame
+        setVisible(false);
     }
 
 }
