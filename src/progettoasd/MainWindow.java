@@ -25,7 +25,7 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
     private String pathInputFile;
     private String pathOutputFile;
     private long startTime;
-    private long endTime; 
+    private long endTime;
 
     private String tempTaInput = "";
 
@@ -39,7 +39,8 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
 
     private final static FileNameExtensionFilter TXT_FILTER = new FileNameExtensionFilter("TXT File", "txt");
     private final static FileNameExtensionFilter BIN_FILTER = new FileNameExtensionFilter("BIN File", "bin");
-    private OptionWindow opWnd ;
+    private final static int VIEW_TEXT_LENGTH_MAX = 10000;
+    private OptionWindow opWnd;
 
     /**
      * Creates new form MainWindowCopy
@@ -292,7 +293,7 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
     }// </editor-fold>//GEN-END:initComponents
 
     private void initComponentsCustom() {
-      
+
         //Impongo all'inputFileChooser di selezionare solo file di testo
         inputFileChooser.setFileSelectionMode(JFileChooser.FILES_ONLY);
         inputFileChooser.setAcceptAllFileFilterUsed(false);
@@ -360,26 +361,26 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
         }
 
     }
-    
+
     //Pulsante btnOption cliccato
     private void btnOptionActionPerformed(ActionEvent evt) {
         //Da fare
         System.out.println("Opzioni");
-        
+
         //La finestra OptionWindow assumerà la stessa posizione di MainWindow 
-        opWnd.showFrame( getLocation());
-        
+        opWnd.showFrame(getLocation());
+
         this.setVisible(false);
     }
-    
+
     //Rende visibile l'interfaccia
-    public void showFrame (String textGenerate, Point point){
-        
+    public void showFrame(String textGenerate, Point point) {
+
         //La finestra MainWindow assumerà la stessa posizione di OptionWindow
         setLocation(point);
-        
+
         setVisible(true);
-        if(!textGenerate.equals("")){
+        if (!textGenerate.equals("")) {
             tempTaInput = textGenerate;
             //Deselezioni i file selezionati + scrivo il testo salvato
             btnDeselectInputFileActionPerformed(null);
@@ -414,9 +415,15 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
                 return false;
             }
 
-            //Salvo il contenuto del testo letto
-            tempTaInput = huffmanEncoding.getPlainText();
-            
+            //Controllo la dimensione del testo, se supera VIEW_TEXT_LENGTH_MAX caratteri obbligo l'utente
+            //a visionare in autonomia il file, poiché rovina l'esperienza d'uso del software
+            if (huffmanEncoding.getPlainText().length() > VIEW_TEXT_LENGTH_MAX) {
+                tempTaInput = "Testo troppo lungo, visionare il file";
+            } else {
+                //Salvo il contenuto del testo letto
+                tempTaInput = huffmanEncoding.getPlainText();
+            }
+
             //Scrivo a video il contentuo del testo
             taInput.setText(tempTaInput);
 
@@ -457,18 +464,24 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
             sizeOutput = huffmanEncoding.getCipherTextBitLength();
         }
 
-        ouputStr = huffmanEncoding.getCipherText();
-        //Stampo il testo cifrato nella textArea taOutput
+        //Controllo la dimensione del testo, se supera VIEW_TEXT_LENGTH_MAX caratteri obbligo l'utente
+        //a visionare in autonomia il file, poiché rovina l'esperienza d'uso del software
+        if (huffmanEncoding.getCipherText().length() > VIEW_TEXT_LENGTH_MAX) {
+            ouputStr = "Testo troppo lungo, visionare il file";
+        } else {
+            //Stampo il testo cifrato nella textArea taOutput
+            ouputStr = huffmanEncoding.getCipherText();
+        }
+        
         taOutput.setText(ouputStr);
-        
-        
+
         //Restituisco il risparmio (o un maggiore uso di risorse)
         double savingsPercentage = (double) (sizeInput - sizeOutput) / sizeInput * 100;
         lblOutput.setText("Peso iniziale " + typeInput + ": " + sizeInput + " Bit, peso finale " + typeOutput + ": " + sizeOutput + " Bit, "
                 + "\nRisparmio del: " + (int) (savingsPercentage) + "%");
-        
+
         endTime = System.currentTimeMillis();
-        System.out.println("Tempo di esecuzione: " + (double)(endTime-startTime)/1000 + "secondi");
+        System.out.println("Tempo di esecuzione: " + (double) (endTime - startTime) / 1000 + "secondi");
 
         //Ritorno true se non riscontro problemi
         return true;
@@ -518,13 +531,12 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
         //outputStr va stampata in taOutput
         ouputStr = huffmanDecoding.getPlainText();
         taOutput.setText(ouputStr);
-        
+
         lblOutput.setText("Successo");
-        
-        
+
         endTime = System.currentTimeMillis();
-        System.out.println("Tempo di esecuzione: " + (double)(endTime-startTime)/1000 + "secondi");
-        
+        System.out.println("Tempo di esecuzione: " + (double) (endTime - startTime) / 1000 + "secondi");
+
         //Restituisco true se non ho errori
         return true;
     }
@@ -532,9 +544,9 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
     //Pulsante start cliccato
     private void btnStartActionPerformed(ActionEvent evt) {
         int sliderValue = sliderEncodeDecode.getValue();
-        
+
         startTime = System.currentTimeMillis();
-        
+
         if (sliderValue == sliderEncodeDecode.getMinimum()) {
             //Avvia codifica
             if (!encodeSelected()) {
@@ -578,7 +590,7 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
             //Confronto il valore attuale dello slider
             if (sliderValue <= sliderEncodeDecode.getMaximum() / 2) {
                 //Codifica selezionata
-                
+
                 //Verifico se la taInput deve essere riabilitata
                 if (inputFileChooser.getSelectedFile() == null) {
                     taInput.setText(tempTaInput);
@@ -629,7 +641,7 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
         if (evt.getSource() == btnDeselectOutputFile) {
             btnDeselectOutputFileActionPerformed(evt);
         }
-        
+
         //btnOption cliccato
         if (evt.getSource() == btnOption) {
             btnOptionActionPerformed(evt);
