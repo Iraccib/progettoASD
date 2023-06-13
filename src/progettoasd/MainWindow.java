@@ -40,6 +40,7 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
     private final static FileNameExtensionFilter TXT_FILTER = new FileNameExtensionFilter("TXT File", "txt");
     private final static FileNameExtensionFilter BIN_FILTER = new FileNameExtensionFilter("BIN File", "bin");
     private final static int VIEW_TEXT_LENGTH_MAX = 10000;
+    private final static int FILE_TEXT_LENGTH_MAX = 2100000;
     private OptionWindow opWnd;
 
     /**
@@ -323,7 +324,7 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
     }
 
     //Pulsante file input cliccato
-    private void btnInputFileActionPerformed(ActionEvent evt) {
+    private boolean btnInputFileActionPerformed(ActionEvent evt) {
 
         int returnVal = inputFileChooser.showOpenDialog(null);
 
@@ -333,9 +334,12 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
             inputFile = inputFileChooser.getSelectedFile();
             pathInputFile = inputFile.getPath();
             btnInputFile.setText(inputFile.getName());
-            
-            if (inputFile.length() > 2100000){
-                //Stampa errore
+
+            //Controllo se il file pesa più di FILE_TEXT_LENGTH_MAX (Megabyte)
+            if (inputFile.length() > FILE_TEXT_LENGTH_MAX) {
+                new PopUp().showPopUpErrorMessage("Errore nell'apertura del file \n"
+                        + "Prova a cambiare file, forse è corrotto", "Errore File");
+                return false;
             }
 
             //Disabilito la textArea->taInput
@@ -344,7 +348,7 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
             taInput.setEnabled(false);
             btnDeselectInputFile.setVisible(true);
         }
-
+        return true;
     }
 
     //Pulsante file output cliccato
@@ -472,7 +476,7 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
             //Stampo il testo cifrato nella textArea taOutput
             ouputStr = huffmanEncoding.getCipherText();
         }
-        
+
         taOutput.setText(ouputStr);
 
         //Restituisco il risparmio (o un maggiore uso di risorse)
