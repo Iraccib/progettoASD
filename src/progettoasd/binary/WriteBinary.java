@@ -56,15 +56,16 @@ public class WriteBinary {
     //Scrive la mappa dei caratteri di Huffman
     private static void writeHuffmanMap(DataOutputStream outputStream, Map<Character, String> huffmanMap) throws IOException {
 
-        //Scrive la dimensione della mappa di Huffman nel file (da verificare)
+        //Scrive la dimensione della mappa di Huffman nel file (fino a 127 caratteri diversi)
         outputStream.writeByte(huffmanMap.size());
+        System.out.println(huffmanMap.size());
 
         //Scrivere le coppie chiave-valore dalla mappa di Huffman nel file
         for (Map.Entry<Character, String> entry : huffmanMap.entrySet()) {
 
-            //Scrive il carattere nella mappa di Huffman
+            //Scrive il carattere nella mappa di Huffman (2 byte per caratter)
             outputStream.writeChar(entry.getKey());
-            //Scrive la lunghezza del codice Huffman per il carattere
+            //Scrive la lunghezza del codice Huffman per il carattere (fino a 127 bit per la codifica) 
             outputStream.writeByte(entry.getValue().length());
             //Scrive il codice Huffman per il carattere come array di byte
             outputStream.write(entry.getValue().getBytes());
