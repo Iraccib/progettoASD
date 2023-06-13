@@ -66,6 +66,9 @@ public class HuffmanEncoding {
     //Si occupa di cifrare il testo ricevuto come input
     private String encodeToChiperText(String inputText, Map<Character, String> mapHuffmanCodes) {
         cipherText = "";
+        
+        StringBuilder cipherTextBuilder = new StringBuilder();
+        
         if (!OptionWindow.getStatusUppercase()) {
             inputText = inputText.toLowerCase();
         }
@@ -73,9 +76,12 @@ public class HuffmanEncoding {
         for (int i = 0; i < inputText.length(); i++) {
             char character = inputText.charAt(i);
             String codeCharacter = mapHuffmanCodes.getOrDefault(character, "");
-            cipherText = cipherText + codeCharacter;
+            
+            cipherTextBuilder.append(codeCharacter);
 
         }
+        
+        cipherText = cipherTextBuilder.toString();
         return cipherText;
     }
 
