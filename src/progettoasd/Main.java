@@ -57,8 +57,7 @@ public class Main {
 
     //Converto il contenuto del file in input come stringa
     private static String fileToString(File inputFile) throws IOException {
-
-        String textFile = "";
+        StringBuilder textFile = new StringBuilder();
 
         try (BufferedReader br = new BufferedReader(new FileReader(inputFile))) {
             String line;
@@ -70,17 +69,17 @@ public class Main {
                 }
                 for (int i = 0; i < line.length(); i++) {
                     char character = line.charAt(i);
-                    textFile = textFile + character;
+                    textFile.append(character);
                 }
             }
         } catch (FileNotFoundException ex) {
             new PopUp().showPopUpErrorMessage("Il file non è stato trovato \n "
                     + "Prova con un altro file", "File non trovato");
         }
-        return textFile;
+        return textFile.toString();
     }
-    
-    public static long getFileBitSize(File file){
+
+    public static long getFileBitSize(File file) {
         return file.length() * 8;
     }
 
