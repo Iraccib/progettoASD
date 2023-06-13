@@ -107,7 +107,7 @@ public class OptionWindow extends JFrame implements ActionListener {
         gridBagConstraints.insets = new java.awt.Insets(10, 3, 3, 3);
         getContentPane().add(lblGenerateText, gridBagConstraints);
 
-        uppercaseCheckBox.setText("Comprimi i caratteri maiuscoli in minuscoli");
+        uppercaseCheckBox.setText("Includere caratteri maiuscoli ");
         uppercaseCheckBox.setMaximumSize(new java.awt.Dimension(67, 24));
         uppercaseCheckBox.setMinimumSize(new java.awt.Dimension(67, 24));
         uppercaseCheckBox.setPreferredSize(new java.awt.Dimension(67, 24));

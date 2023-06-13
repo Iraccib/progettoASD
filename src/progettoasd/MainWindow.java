@@ -452,7 +452,7 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
         ouputStr = huffmanEncoding.getCipherText();
         //Stampo il testo cifrato nella textArea taOutput
         taOutput.setText(ouputStr);
-
+        
         //Restituisco il risparmio (o un maggiore uso di risorse)
         double savingsPercentage = (double) (sizeInput - sizeOutput) / sizeInput * 100;
         lblOutput.setText("Peso iniziale " + typeInput + ": " + sizeInput + "Bit, peso finale " + typeOutput + ": " + sizeOutput + " Bit, "
@@ -506,9 +506,9 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
         //outputStr va stampata in taOutput
         ouputStr = huffmanDecoding.getPlainText();
         taOutput.setText(ouputStr);
-
+        
         lblOutput.setText("Successo");
-
+        
         //Restituisco true se non ho errori
         return true;
     }
@@ -516,7 +516,7 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
     //Pulsante start cliccato
     private void btnStartActionPerformed(ActionEvent evt) {
         int sliderValue = sliderEncodeDecode.getValue();
-
+        
         if (sliderValue == sliderEncodeDecode.getMinimum()) {
             //Avvia codifica
             if (!encodeSelected()) {
@@ -525,7 +525,7 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
 
         } else if (sliderValue == sliderEncodeDecode.getMaximum()) {
             //Avvia decodifica
-            if (decodeSelected()) {
+            if (!decodeSelected()) {
                 lblOutput.setText("Errore");
             }
         }

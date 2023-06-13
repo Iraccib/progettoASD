@@ -110,7 +110,7 @@
     </Component>
     <Component class="javax.swing.JCheckBox" name="uppercaseCheckBox">
       <Properties>
-        <Property name="text" type="java.lang.String" value="Comprimi i caratteri maiuscoli in minuscoli"/>
+        <Property name="text" type="java.lang.String" value="Includere caratteri maiuscoli "/>
         <Property name="maximumSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
           <Dimension value="[67, 24]"/>
         </Property>
