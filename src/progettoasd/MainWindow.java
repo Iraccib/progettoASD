@@ -335,10 +335,10 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
             pathInputFile = inputFile.getPath();
             btnInputFile.setText(inputFile.getName());
 
-            //Controllo se il file pesa più di FILE_TEXT_LENGTH_MAX (Megabyte)
+            //Controllo se il file pesa (in Megabyte) più di FILE_TEXT_LENGTH_MAX (Megabyte)
             if (inputFile.length() > FILE_TEXT_LENGTH_MAX) {
-                new PopUp().showPopUpErrorMessage("Errore nell'apertura del file \n"
-                        + "Prova a cambiare file, forse è corrotto", "Errore File");
+                new PopUp().showPopUpErrorMessage("File troppo lungo \n"
+                        + "Usa un file più corto", "Errore File");
                 return false;
             }
 
