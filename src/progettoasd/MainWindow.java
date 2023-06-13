@@ -24,6 +24,8 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
     private File outputFile;
     private String pathInputFile;
     private String pathOutputFile;
+    private long startTime;
+    private long endTime; 
 
     private String tempTaInput = "";
 
@@ -455,10 +457,14 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
         //Stampo il testo cifrato nella textArea taOutput
         taOutput.setText(ouputStr);
         
+        
         //Restituisco il risparmio (o un maggiore uso di risorse)
         double savingsPercentage = (double) (sizeInput - sizeOutput) / sizeInput * 100;
         lblOutput.setText("Peso iniziale " + typeInput + ": " + sizeInput + "Bit, peso finale " + typeOutput + ": " + sizeOutput + " Bit, "
                 + "\nRisparmio del: " + (int) (savingsPercentage) + "%");
+        
+        endTime = System.currentTimeMillis();
+        System.out.println("Tempo di esecuzione: " + (double)(endTime-startTime)/1000 + "secondi");
 
         //Ritorno true se non riscontro problemi
         return true;
@@ -511,6 +517,10 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
         
         lblOutput.setText("Successo");
         
+        
+        endTime = System.currentTimeMillis();
+        System.out.println("Tempo di esecuzione: " + (double)(endTime-startTime)/1000 + "secondi");
+        
         //Restituisco true se non ho errori
         return true;
     }
@@ -518,6 +528,8 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
     //Pulsante start cliccato
     private void btnStartActionPerformed(ActionEvent evt) {
         int sliderValue = sliderEncodeDecode.getValue();
+        
+        startTime = System.currentTimeMillis();
         
         if (sliderValue == sliderEncodeDecode.getMinimum()) {
             //Avvia codifica
