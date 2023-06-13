@@ -110,6 +110,8 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
         setTitle("Huffman Coding");
         setBounds(new java.awt.Rectangle(0, 0, 0, 0));
         setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        setMaximumSize(new java.awt.Dimension(505, 530));
+        setMinimumSize(new java.awt.Dimension(505, 530));
         setPreferredSize(new java.awt.Dimension(505, 530));
         setResizable(false);
         getContentPane().setLayout(new java.awt.GridBagLayout());
