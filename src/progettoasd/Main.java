@@ -20,7 +20,8 @@ public class Main {
     public static void main(String[] args) throws IOException {
 
         MainWindow wnd = new MainWindow();
-        wnd.setVisible(true);
+        encodeExampleTest();
+        //wnd.setVisible(true);
 
     }
 
@@ -81,6 +82,27 @@ public class Main {
 
     public static long getFileBitSize(File file) {
         return file.length() * 8;
+    }
+
+    public static void encodeExampleTest() throws IOException {
+        File folder = new File("./src/progettoasd/exampleText");
+        File[] listOfFiles = folder.listFiles();
+
+        for (int i = 0; i < listOfFiles.length; i++) {
+            File file = listOfFiles[i];
+            if (file.isFile()) {
+                System.out.println("File " + file.getName());
+                
+                //tempo t1
+                HuffmanEncoding hfmEn = encode(file);
+                //tempo t = now - t1
+                
+                writeBin(hfmEn.getHuffmanCodeMap(), hfmEn.getCipherText(), folder.getPath() + "Encoded/" + file.getName()+".bin");
+                
+                //Salvare nomefile.txt,bitIniziali,bitFinali,tempoImpiegato,fattoreCompressione\n in /exampleTextResult/res.csv
+                
+            }
+        }
     }
 
 }//end class
