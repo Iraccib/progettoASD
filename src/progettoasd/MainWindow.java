@@ -332,6 +332,10 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
             inputFile = inputFileChooser.getSelectedFile();
             pathInputFile = inputFile.getPath();
             btnInputFile.setText(inputFile.getName());
+            
+            if (inputFile.length() > 2100000){
+                //Stampa errore
+            }
 
             //Disabilito la textArea->taInput
             tempTaInput = taInput.getText();

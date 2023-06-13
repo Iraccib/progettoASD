@@ -62,14 +62,14 @@ public class ReadBinary {
         Map<String, Character> huffmanMap = new HashMap<>();
 
         //Legge la dimensione della mappa di Huffman dal file
-        int mapSize = inputStream.readInt();
+        int mapSize = inputStream.readByte();
 
         //Leggere le coppie chiave-valore dalla mappa di Huffman dal file
         for (int i = 0; i < mapSize; i++) {
             //Legge il carattere dalla mappa di Huffman
             char character = inputStream.readChar();
             //Legge la lunghezza del codice Huffman per il carattere
-            int codeLength = inputStream.readInt();
+            int codeLength = inputStream.readByte();
             //Legge il codice Huffman per il carattere come array di byte
             byte[] codeBytes = new byte[codeLength];
             //Legge in modo completo un array di byte con quantità codeBytes, dallo stream di input corrente
