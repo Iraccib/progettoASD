@@ -6,12 +6,12 @@ import java.io.IOException;
 
 public class WriteTxt {
 
-    public static void writeTxt(String pathOutputFile, String plainText) throws IOException {
+    public static void writeTxt(String pathOutputFile, String text) throws IOException {
         //Oggetto BufferedWriter per scrivere il file
         BufferedWriter writer = new BufferedWriter(new FileWriter(pathOutputFile));
 
         //Scrive il contenuto nel file
-        writer.write(plainText);
+        writer.write(text);
 
         //Chiude il BufferedWriter per salvare effettivamente il file
         writer.close();

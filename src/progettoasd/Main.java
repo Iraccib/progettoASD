@@ -19,7 +19,7 @@ public class Main {
 
     public static void main(String[] args) throws IOException {
 
-        MainWindow wnd = new MainWindow();
+        //MainWindow wnd = new MainWindow();
         encodeExampleTest();
         //wnd.setVisible(true);
 
@@ -85,23 +85,37 @@ public class Main {
     }
 
     public static void encodeExampleTest() throws IOException {
-        File folder = new File("./src/progettoasd/exampleText");
+        File folder = new File("./src/progettoasd/exampleText/loremIpsum");
         File[] listOfFiles = folder.listFiles();
 
+        StringBuilder output = new StringBuilder("");
+        char separator = ';';
+        
         for (int i = 0; i < listOfFiles.length; i++) {
-            File file = listOfFiles[i];
-            if (file.isFile()) {
-                System.out.println("File " + file.getName());
+            File inputFile = listOfFiles[i];
+            if (inputFile.isFile()) {
+                System.out.println("File " + inputFile.getName());
                 
-                //tempo t1
-                HuffmanEncoding hfmEn = encode(file);
-                //tempo t = now - t1
+                long startTime = System.currentTimeMillis();
+                HuffmanEncoding hfmEn = encode(inputFile);
                 
-                writeBin(hfmEn.getHuffmanCodeMap(), hfmEn.getCipherText(), folder.getPath() + "Encoded/" + file.getName()+".bin");
+                //Tempo impiegato per la codifica
+                long time = System.currentTimeMillis() - startTime;
+                
+                File outputFile = new File("./src/progettoasd/exampleTextEncoded/" + inputFile.getName()+".bin");
+                
+                writeBin(hfmEn.getHuffmanCodeMap(), hfmEn.getCipherText(), outputFile.getPath());
+                
+                long inputBit = getFileBitSize(inputFile);
+                long outputBit = getFileBitSize(outputFile);
+                
+                double compressionFactor = (double) outputBit/inputBit;
                 
                 //Salvare nomefile.txt,bitIniziali,bitFinali,tempoImpiegato,fattoreCompressione\n in /exampleTextResult/res.csv
+                output.append(inputFile.getName() + separator + inputBit + separator + outputBit + separator + compressionFactor + "\n");
                 
             }
+            WriteTxt.writeTxt("./src/progettoasd/exampleTextResult/res.csv", output.toString());
         }
     }
 
