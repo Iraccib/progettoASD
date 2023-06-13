@@ -41,7 +41,7 @@ public class WriteBinary {
                 //Shift a sinistra di 7 bit
                 chunk += "0000000";
 
-                //Prendo i primi 8 bit (verificare)
+                //Prendo i primi 8 bit
                 chunk = chunk.substring(0, 8);
             }
 

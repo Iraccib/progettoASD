@@ -30,15 +30,15 @@ public class HuffmanEncoding {
         return huffmanCodeMap;
     }
 
-    //Ritorna la dimensione (in bit) della string plainText
+    //Ritorna la dimensione (in bit) della String plainText
     //Ogni carattere è composto da 8 bit
-    public int getPlainTextBitLength() {
+    public long getPlainTextBitLength() {
         return plainText.getBytes().length * 8;
     }
 
     //Ritorna la dimensione (in bit) della string plainText
     //Ogni carattere rappresenta 1 bit
-    public int getCipherTextBitLength() {
+    public long getCipherTextBitLength() {
         return cipherText.getBytes().length;
     }
 

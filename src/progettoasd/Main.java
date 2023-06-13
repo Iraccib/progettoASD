@@ -79,5 +79,9 @@ public class Main {
         }
         return textFile;
     }
+    
+    public static long getFileBitSize(File file){
+        return file.length() * 8;
+    }
 
 }//end class

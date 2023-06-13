@@ -417,7 +417,7 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
             taInput.setText(tempTaInput);
 
             typeInput = "file";
-            sizeInput = inputFile.length();
+            sizeInput = Main.getFileBitSize(inputFile);
 
         } else {
             //taInput va codificato
@@ -447,7 +447,7 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
             }
 
             typeOutput = "file";
-            sizeOutput = outputFile.length();
+            sizeOutput = Main.getFileBitSize(outputFile);
         } else {
             typeOutput = "testo";
             sizeOutput = huffmanEncoding.getCipherTextBitLength();
@@ -460,7 +460,7 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
         
         //Restituisco il risparmio (o un maggiore uso di risorse)
         double savingsPercentage = (double) (sizeInput - sizeOutput) / sizeInput * 100;
-        lblOutput.setText("Peso iniziale " + typeInput + ": " + sizeInput + "Bit, peso finale " + typeOutput + ": " + sizeOutput + " Bit, "
+        lblOutput.setText("Peso iniziale " + typeInput + ": " + sizeInput + " Bit, peso finale " + typeOutput + ": " + sizeOutput + " Bit, "
                 + "\nRisparmio del: " + (int) (savingsPercentage) + "%");
         
         endTime = System.currentTimeMillis();
