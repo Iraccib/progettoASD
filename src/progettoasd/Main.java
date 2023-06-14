@@ -16,31 +16,57 @@ public class Main {
 
     private static ReadBinary readBinary = new ReadBinary();
     private static WriteBinary writeBinary = new WriteBinary();
+    
+    private static MainWindow mainWindow;
+    
+    //True per stampare le informazioni riguardo codifica e decodifica
+    private static final boolean printStatistics = false;
 
     public static void main(String[] args) throws IOException {
-
-        //MainWindow wnd = new MainWindow();
-        encodeExampleTest();
-        //wnd.setVisible(true);
+        
+        //True per utilizzare l'interfaccia grafica
+        if (false){
+            mainWindow = new MainWindow();
+            mainWindow.setVisible(true);
+        } else {
+            encodeExampleTest();
+        }
 
     }
 
     //Avvia la codifica del file come input, convertendolo prima in stringa
-    public static HuffmanEncoding encode(File inputFile) throws IOException {
-        return encode(fileToString(inputFile));
+    public static HuffmanEncoding encode(File inputFile, boolean upperCase) throws IOException {
+        return encode(fileToString(inputFile), upperCase);
     }
 
     //Si occupa di codificare con Huffman la stringa in input
-    public static HuffmanEncoding encode(String inputStr) {
+    public static HuffmanEncoding encode(String inputStr, boolean upperCase) {
 
         //Rimuovo eventuali spazi ad inizio e fine stringa
         inputStr = inputStr.strip();
+        
+        //Verifica se bisogna comprimere i caratteri maiuscoli in minuscoli
+        if (!upperCase) {
+            inputStr = inputStr.toLowerCase();
+        }
 
         huffmanEncoding.encode(inputStr);
 
-        //Stampo il testo codificato solo a fini di test
-        System.out.println(huffmanEncoding.getCipherText());
+        //True per stampare le informazioni riguardo la codifica
+        if (printStatistics){
+            //Stampo la tabella delle frequenze
+            huffmanEncoding.printFrequencyTable();
 
+            //Stampo la mappa della codifica di Huffman
+            huffmanEncoding.printHuffmanCodeMap();
+
+            //Stampo il testo codificato solo a fini di test
+            System.out.println(huffmanEncoding.getCipherText());
+            
+            //Stampo il tempo di decodifica
+            System.out.println("Tempo di decodifica: " + huffmanDecoding.getTime() + " millisecondi");
+        }
+        
         return huffmanEncoding;
     }
 
@@ -52,6 +78,18 @@ public class Main {
     public static HuffmanDecoding decode(String pathInputFile) {
 
         huffmanDecoding.decode(pathInputFile);
+        
+        //True per stampare le informazioni riguardo la decodifica
+        if (printStatistics){
+            //Stampo la mappa della codifica di Huffman
+            huffmanDecoding.printReversedHuffmanCodeMap();
+
+            //Stampo il testo codificato
+            System.out.println("Sequenza binaria: " + huffmanDecoding.getChipherText());
+            
+            //Stampo il tempo di codifica
+            System.out.println("Tempo di codifica: " + huffmanEncoding.getTime() + " millisecondi");
+        }
 
         return huffmanDecoding;
     }
@@ -64,10 +102,6 @@ public class Main {
             String line;
             //Leggo tutte le righe del file
             while ((line = br.readLine()) != null) {
-                if (!OptionWindow.getStatusUppercase()) {
-                    //Converto tutti i caratteri in minuscolo per ignorarne le differenze tra Maiuscolo/minuscolo
-                    line = line.toLowerCase();
-                }
                 for (int i = 0; i < line.length(); i++) {
                     char character = line.charAt(i);
                     textFile.append(character);
@@ -91,19 +125,12 @@ public class Main {
         StringBuilder output = new StringBuilder("");
         char separator = ';';
         
-        System.out.println(System.nanoTime());
+        System.nanoTime();
         
-        for (int i = 0; i < listOfFiles.length; i++) {
-            File inputFile = listOfFiles[i];
+        for (File inputFile : listOfFiles) {
             if (inputFile.isFile()) {
-                System.out.println("File " + inputFile.getName());
                 
-                long startTime = System.nanoTime();
-                HuffmanEncoding hfmEn = encode(inputFile);
-                
-                //Tempo impiegato per la codifica in nanosecondi
-                long endTime = System.nanoTime();
-                long time = endTime - startTime;
+                HuffmanEncoding hfmEn = encode(inputFile, false);
                 
                 File outputFile = new File("./src/progettoasd/exampleTextEncoded/" + inputFile.getName()+".bin");
                 
@@ -114,8 +141,8 @@ public class Main {
                 
                 double compressionFactor = (double) outputByte/inputByte;
                 
-                //Salvare nomefile.txt,byteIniziali,byteFinali,tempoImpiegato (in nanosecondi),fattoreCompressione
-                output.append(inputFile.getName() + separator + inputByte + separator + outputByte + separator + time + separator + compressionFactor + "\n");
+                //Salvare nomefile.txt,byteIniziali,byteFinali,tempoImpiegato (in millisecondi),fattoreCompressione
+                output.append(inputFile.getName() + separator + inputByte + separator + outputByte + separator + huffmanEncoding.getTime() + separator + compressionFactor + "\n");
                 
             }
             WriteTxt.writeTxt("./src/progettoasd/exampleTextResult/res.csv", output.toString());

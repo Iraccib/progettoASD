@@ -15,8 +15,5 @@ public class WriteTxt {
 
         //Chiude il BufferedWriter per salvare effettivamente il file
         writer.close();
-
-        //Feedback da cancellare
-        System.out.println("File : " + pathOutputFile + " scritto con successo.");
     }
 }

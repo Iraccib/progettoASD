@@ -24,8 +24,6 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
     private File outputFile;
     private String pathInputFile;
     private String pathOutputFile;
-    private long startTime;
-    private long endTime;
 
     private String tempTaInput = "";
 
@@ -368,8 +366,6 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
 
     //Pulsante btnOption cliccato
     private void btnOptionActionPerformed(ActionEvent evt) {
-        //Da fare
-        System.out.println("Opzioni");
 
         //La finestra OptionWindow assumerà la stessa posizione di MainWindow 
         opWnd.showFrame(getLocation());
@@ -412,7 +408,7 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
 
             try {
                 //inputFile va codificato
-                huffmanEncoding = Main.encode(inputFile);
+                huffmanEncoding = Main.encode(inputFile, opWnd.getStatusUppercase());
             } catch (IOException ex) {
                 new PopUp().showPopUpErrorMessage("Errore nell'apertura del file \n"
                         + "Prova a cambiare file, forse è corrotto", "Errore File");
@@ -437,7 +433,7 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
         } else {
             //taInput va codificato
             String inputStr = taInput.getText();
-            huffmanEncoding = Main.encode(inputStr);
+            huffmanEncoding = Main.encode(inputStr, opWnd.getStatusUppercase());
             typeInput = "testo";
             sizeInput = huffmanEncoding.getPlainTextBitLength();
         }
@@ -483,9 +479,6 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
         double savingsPercentage = (double) (sizeInput - sizeOutput) / sizeInput * 100;
         lblOutput.setText("Peso iniziale " + typeInput + ": " + sizeInput + " Bit, peso finale " + typeOutput + ": " + sizeOutput + " Bit, "
                 + "\nRisparmio del: " + (int) (savingsPercentage) + "%");
-
-        endTime = System.currentTimeMillis();
-        System.out.println("Tempo di esecuzione: " + (double) (endTime - startTime) / 1000 + "secondi");
 
         //Ritorno true se non riscontro problemi
         return true;
@@ -538,9 +531,6 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
 
         lblOutput.setText("Successo");
 
-        endTime = System.currentTimeMillis();
-        System.out.println("Tempo di esecuzione: " + (double) (endTime - startTime) / 1000 + "secondi");
-
         //Restituisco true se non ho errori
         return true;
     }
@@ -548,8 +538,6 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
     //Pulsante start cliccato
     private void btnStartActionPerformed(ActionEvent evt) {
         int sliderValue = sliderEncodeDecode.getValue();
-
-        startTime = System.currentTimeMillis();
 
         if (sliderValue == sliderEncodeDecode.getMinimum()) {
             //Avvia codifica

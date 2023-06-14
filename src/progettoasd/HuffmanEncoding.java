@@ -17,6 +17,8 @@ public class HuffmanEncoding {
 
     private Map<Character, Integer> mapCharacterFrequency;
     private Map<Character, String> huffmanCodeMap;
+    
+    private long time;
 
     public String getPlainText() {
         return plainText;
@@ -41,26 +43,35 @@ public class HuffmanEncoding {
     public long getCipherTextBitLength() {
         return cipherText.getBytes().length;
     }
+    
+    //Ritorna il tempo impiegato per la codifica (in millisecondi)
+    public double getTime() {
+        return (double) time / 1000000;
+    }
 
     //Avvia la funzione di codifica del testo ricevuto come input
     public void encode(String inputStr) {
 
         plainText = inputStr;
+        
+        long startTime = System.nanoTime();
 
         //Credo la tabella che associa carattere-frequenza
         mapCharacterFrequency = countCharacterFrequency(plainText);
 
-        //Stampo la tabella delle frequenze
-        printFrequencyTable(mapCharacterFrequency);
-
         //Creo l'albero di Huffman
         HuffmanTreeNode root = HuffmanTree.createHuffmanTree(mapCharacterFrequency);
 
-        //Ottengo la mappa della codifica di Huffman e la stampo
-        huffmanCodeMap = HuffmanTree.getMapHuffmanCodes(root);
+        //Ottengo la mappa della codifica di Huffman
+        huffmanCodeMap = HuffmanTree.getHuffmanCodeMap(root);
 
         //Codifico il testo
         cipherText = encodeToChiperText(plainText, huffmanCodeMap);
+        
+        long endTime = System.nanoTime();
+        
+        //Tempo impiegato per la codifica in (nanosecondi) 
+       time = endTime - startTime;
     }
 
     //Si occupa di cifrare il testo ricevuto come input
@@ -69,9 +80,6 @@ public class HuffmanEncoding {
         
         StringBuilder cipherTextBuilder = new StringBuilder();
         
-        if (!OptionWindow.getStatusUppercase()) {
-            inputText = inputText.toLowerCase();
-        }
         //Leggo tutti i caratteri della stringa
         for (int i = 0; i < inputText.length(); i++) {
             char character = inputText.charAt(i);
@@ -89,10 +97,6 @@ public class HuffmanEncoding {
     private Map<Character, Integer> countCharacterFrequency(String text) {
         Map<Character, Integer> characterFrequency = new HashMap<>();
 
-        if (!OptionWindow.getStatusUppercase()) {
-            //Converto tutti i caratteri in minuscolo per ignorarne le differenze tra Maiuscolo/minuscolo
-            text = text.toLowerCase();
-        }
         //Leggo uno ad uno i caratteri della riga letta
         for (int i = 0; i < text.length(); i++) {
             char character = text.charAt(i);
@@ -105,10 +109,10 @@ public class HuffmanEncoding {
     }
 
     //Stampa la tabella delle lettere con la corrispettiva frequenza
-    private void printFrequencyTable(Map<Character, Integer> characterFrequency) {
+    public void printFrequencyTable() {
 
         //Ordino la tabella delle frequenze in modo decrescente
-        Map<Character, Integer> sortedMap = sortByFrequency(characterFrequency);
+        Map<Character, Integer> sortedMap = sortByFrequency(mapCharacterFrequency);
 
         System.out.println("| Character | Frequency |");
         System.out.println("|-----------|-----------|");
@@ -116,6 +120,15 @@ public class HuffmanEncoding {
         //Scorro tutti gli elementi (Entry) dell'oggetto Map
         for (Map.Entry<Character, Integer> entry : sortedMap.entrySet()) {
             System.out.println("|   " + entry.getKey() + "    |     " + entry.getValue() + "     |");
+        }
+    }
+    
+    //Stampa la tabella delle lettere con la corrispettiva codifica
+    public void printHuffmanCodeMap() {
+
+        //Scorro tutti gli elementi (Entry) dell'oggetto Map
+        for (Map.Entry<Character, String> entry : huffmanCodeMap.entrySet()) {
+            System.out.println(entry.getKey()+ ": " + entry.getValue());
         }
     }
 

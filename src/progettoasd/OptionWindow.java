@@ -8,8 +8,8 @@ import javax.swing.JFrame;
 public class OptionWindow extends JFrame implements ActionListener {
 
     private MainWindow mainWindow;
-    private static boolean uppercase;
-    private static boolean tempUppercase;
+    private boolean uppercase;
+    private boolean tempUppercase;
     private String textGenerated = "";
     private int targetStringLength;
     private int numberDifferentLetter;
@@ -232,12 +232,12 @@ public class OptionWindow extends JFrame implements ActionListener {
         setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
 
-    public static boolean getStatusUppercase() {
+    public boolean getStatusUppercase() {
         return uppercase;
     }
 
     private void uppercaseCheckBoxActionPerformed(java.awt.event.ActionEvent evt) {
-        // TODO add your handling code here:
+        //Applica cliccato
         tempUppercase = !tempUppercase;
     }
 
