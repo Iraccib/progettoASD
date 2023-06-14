@@ -59,14 +59,13 @@ public class HuffmanTree {
             
             //Bisogna salvarci la codifica delle lettere            
             mapHuffmanCodes.put(node.getCharacter(), code);
-            System.out.println(node.getCharacter() + ": " + code);
         }
 
         generateVariableLengthCodes(node.getLeftChild(), code + "0");
         generateVariableLengthCodes(node.getRightChild(), code + "1");
     }
     
-    public static Map<Character, String> getMapHuffmanCodes(HuffmanTreeNode root){
+    public static Map<Character, String> getHuffmanCodeMap(HuffmanTreeNode root){
         //Resetto l'huffman code salvato in precedenza
         mapHuffmanCodes = new HashMap<>();
         

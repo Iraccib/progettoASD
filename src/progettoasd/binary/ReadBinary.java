@@ -24,16 +24,8 @@ public class ReadBinary {
         //Taglio il testo letto per la lunghezza del testo cifrato 
         cipherText = cipherText.substring(0, cipherTextBinLength);
 
-        System.out.println("Sequenza binaria: " + cipherText);
-
         //Legge la mappa di Huffman dal file
         reversedHuffmanMap = ReadBinary.readHuffmanMap(inputStream);
-
-        // Stampa la mappa di Huffman
-        System.out.println("Mappa di Huffman:");
-        for (Map.Entry<String, Character> entry : reversedHuffmanMap.entrySet()) {
-            System.out.println(entry.getValue() + " -> " + entry.getKey());
-        }
 
     }
 
