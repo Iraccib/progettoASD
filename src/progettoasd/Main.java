@@ -91,28 +91,31 @@ public class Main {
         StringBuilder output = new StringBuilder("");
         char separator = ';';
         
+        System.out.println(System.nanoTime());
+        
         for (int i = 0; i < listOfFiles.length; i++) {
             File inputFile = listOfFiles[i];
             if (inputFile.isFile()) {
                 System.out.println("File " + inputFile.getName());
                 
-                long startTime = System.currentTimeMillis();
+                long startTime = System.nanoTime();
                 HuffmanEncoding hfmEn = encode(inputFile);
                 
-                //Tempo impiegato per la codifica
-                long time = System.currentTimeMillis() - startTime;
+                //Tempo impiegato per la codifica in nanosecondi
+                long endTime = System.nanoTime();
+                long time = endTime - startTime;
                 
                 File outputFile = new File("./src/progettoasd/exampleTextEncoded/" + inputFile.getName()+".bin");
                 
                 writeBin(hfmEn.getHuffmanCodeMap(), hfmEn.getCipherText(), outputFile.getPath());
                 
-                long inputBit = getFileBitSize(inputFile);
-                long outputBit = getFileBitSize(outputFile);
+                long inputByte = inputFile.length();
+                long outputByte = outputFile.length();
                 
-                double compressionFactor = (double) outputBit/inputBit;
+                double compressionFactor = (double) outputByte/inputByte;
                 
-                //Salvare nomefile.txt,bitIniziali,bitFinali,tempoImpiegato,fattoreCompressione\n in /exampleTextResult/res.csv
-                output.append(inputFile.getName() + separator + inputBit + separator + outputBit + separator + compressionFactor + "\n");
+                //Salvare nomefile.txt,byteIniziali,byteFinali,tempoImpiegato (in nanosecondi),fattoreCompressione
+                output.append(inputFile.getName() + separator + inputByte + separator + outputByte + separator + time + separator + compressionFactor + "\n");
                 
             }
             WriteTxt.writeTxt("./src/progettoasd/exampleTextResult/res.csv", output.toString());

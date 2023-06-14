@@ -61,7 +61,7 @@ public class ReadBinary {
     private static Map<String, Character> readHuffmanMap(DataInputStream inputStream) throws IOException {
         Map<String, Character> huffmanMap = new HashMap<>();
 
-        //Legge la dimensione della mappa di Huffman dal file
+        //Legge la dimensione della mappa di Huffman dal file (unsigned byte)
         int mapSize = inputStream.readByte() & 0xFF;
 
         //Leggere le coppie chiave-valore dalla mappa di Huffman dal file
