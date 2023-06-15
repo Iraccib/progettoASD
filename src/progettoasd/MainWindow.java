@@ -13,6 +13,12 @@ import javax.swing.JFileChooser;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 import javax.swing.filechooser.FileNameExtensionFilter;
+import progettoasd.HuffmanDecoding;
+import progettoasd.HuffmanEncoding;
+import progettoasd.Main;
+import progettoasd.OptionWindow;
+import progettoasd.PopUp;
+import progettoasd.WriteTxt;
 
 public class MainWindow extends JFrame implements ActionListener, ChangeListener {
 
@@ -34,7 +40,7 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
     private final static String EXTENSION_FILE_BIN = ".bin";
 
     private final static String EXTENSION_FILE_TXT = ".txt";
-
+    
     private final static FileNameExtensionFilter TXT_FILTER = new FileNameExtensionFilter("TXT File", "txt");
     private final static FileNameExtensionFilter BIN_FILTER = new FileNameExtensionFilter("BIN File", "bin");
     private final static int VIEW_TEXT_LENGTH_MAX = 10000;

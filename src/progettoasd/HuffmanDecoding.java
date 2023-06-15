@@ -46,7 +46,7 @@ public class HuffmanDecoding {
 
             //Ottengo dalla mappa il valore associato al codice appena letto, se non esiste il
             //codice mi restituisce un carattere speciale § (è poco usato come carattere è difficile che coincide con i testi classici)
-            char plainCharacter = reversedHuffmanCodeMap.getOrDefault(cipherCharacter, '§');
+            char plainCharacter = reversedHuffmanCodeMap.getOrDefault(cipherCharacter, Main.SPECIAL_CHARACTER);
 
             //Il carattere § indica che il testo appena letto non è associato ad alcun carattere della
             //codifica di huffman

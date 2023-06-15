@@ -4,6 +4,7 @@ import java.util.Comparator;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.PriorityQueue;
+import progettoasd.Main;
 
 public class HuffmanTree {
     
@@ -27,7 +28,7 @@ public class HuffmanTree {
 
             //Credo il nodo padre di left e right child, come da teoria
             //'-' indicano i nodi interni
-            HuffmanTreeNode parent = new HuffmanTreeNode('-', leftChild.getFrequency() + rightChild.getFrequency());
+            HuffmanTreeNode parent = new HuffmanTreeNode(Main.SPECIAL_CHARACTER, leftChild.getFrequency() + rightChild.getFrequency());
 
             //Associo i figli al padre
             parent.setLeftChild(leftChild);
@@ -50,7 +51,7 @@ public class HuffmanTree {
         }
 
         //Controllo se non è un nodo interno, entro solo se è una foglia (solo le foglie contengono le lettere)
-        if (node.getCharacter() != '-') {
+        if (node.getCharacter() != Main.SPECIAL_CHARACTER) {
             
             //Equivale a controlare se un albero è fatto da SOLO UN NODO
             if(code == ""){
