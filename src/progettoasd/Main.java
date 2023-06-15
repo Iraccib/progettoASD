@@ -21,11 +21,16 @@ public class Main {
     
     //True per stampare le informazioni riguardo codifica e decodifica
     private static final boolean printStatistics = false;
+    
+    private static final boolean startWindows = true;
+    
+    //Se true i carratteri maiuscoli verranno convertiti in minuscoli
+    private static boolean uppercase = false;
 
     public static void main(String[] args) throws IOException {
         
         //True per utilizzare l'interfaccia grafica
-        if (false){
+        if (startWindows){
             mainWindow = new MainWindow();
             mainWindow.setVisible(true);
         } else {
@@ -35,18 +40,18 @@ public class Main {
     }
 
     //Avvia la codifica del file come input, convertendolo prima in stringa
-    public static HuffmanEncoding encode(File inputFile, boolean upperCase) throws IOException {
-        return encode(fileToString(inputFile), upperCase);
+    public static HuffmanEncoding encode(File inputFile) throws IOException {
+        return encode(fileToString(inputFile));
     }
 
     //Si occupa di codificare con Huffman la stringa in input
-    public static HuffmanEncoding encode(String inputStr, boolean upperCase) {
+    public static HuffmanEncoding encode(String inputStr) {
 
         //Rimuovo eventuali spazi ad inizio e fine stringa
         inputStr = inputStr.strip();
         
         //Verifica se bisogna comprimere i caratteri maiuscoli in minuscoli
-        if (!upperCase) {
+        if (uppercase) {
             inputStr = inputStr.toLowerCase();
         }
 
@@ -64,7 +69,7 @@ public class Main {
             System.out.println(huffmanEncoding.getCipherText());
             
             //Stampo il tempo di decodifica
-            System.out.println("Tempo di decodifica: " + huffmanDecoding.getTime() + " millisecondi");
+            System.out.println("Tempo di codifica: " + huffmanEncoding.getTime() + " millisecondi");
         }
         
         return huffmanEncoding;
@@ -88,7 +93,7 @@ public class Main {
             System.out.println("Sequenza binaria: " + huffmanDecoding.getChipherText());
             
             //Stampo il tempo di codifica
-            System.out.println("Tempo di codifica: " + huffmanEncoding.getTime() + " millisecondi");
+            System.out.println("Tempo di decodifica: " + huffmanDecoding.getTime() + " millisecondi");
         }
 
         return huffmanDecoding;
@@ -117,6 +122,15 @@ public class Main {
     public static long getFileBitSize(File file) {
         return file.length() * 8;
     }
+    
+    //Se impostato a true i caratteri maiuscoli verrano trasformati in minuscoli
+    public static void setUppercase (boolean uppercase){
+        Main.uppercase = uppercase;
+    }
+    
+    public static boolean getUppercase (){
+        return uppercase;
+    }
 
     public static void encodeExampleTest() throws IOException {
         File folder = new File("./src/progettoasd/exampleText/loremIpsum");
@@ -130,7 +144,7 @@ public class Main {
         for (File inputFile : listOfFiles) {
             if (inputFile.isFile()) {
                 
-                HuffmanEncoding hfmEn = encode(inputFile, false);
+                HuffmanEncoding hfmEn = encode(inputFile);
                 
                 File outputFile = new File("./src/progettoasd/exampleTextEncoded/" + inputFile.getName()+".bin");
                 

@@ -8,7 +8,6 @@ import javax.swing.JFrame;
 public class OptionWindow extends JFrame implements ActionListener {
 
     private MainWindow mainWindow;
-    private boolean uppercase;
     private boolean tempUppercase;
     private String textGenerated = "";
     private int targetStringLength;
@@ -20,9 +19,9 @@ public class OptionWindow extends JFrame implements ActionListener {
     public OptionWindow(MainWindow mnw) {
         initComponents();
         mainWindow = mnw;
-        uppercase = false;
         tempUppercase = false;
         taGenerateText.setEnabled(false);
+        uppercaseCheckBox.setSelected(tempUppercase);
         initSpinners();
     }
 
@@ -107,7 +106,7 @@ public class OptionWindow extends JFrame implements ActionListener {
         gridBagConstraints.insets = new java.awt.Insets(10, 3, 3, 3);
         getContentPane().add(lblGenerateText, gridBagConstraints);
 
-        uppercaseCheckBox.setText("Includere caratteri maiuscoli ");
+        uppercaseCheckBox.setText("Trasforma maiuscoli in minuscoli");
         uppercaseCheckBox.setMaximumSize(new java.awt.Dimension(67, 24));
         uppercaseCheckBox.setMinimumSize(new java.awt.Dimension(67, 24));
         uppercaseCheckBox.setPreferredSize(new java.awt.Dimension(67, 24));
@@ -232,9 +231,6 @@ public class OptionWindow extends JFrame implements ActionListener {
         setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
 
-    public boolean getStatusUppercase() {
-        return uppercase;
-    }
 
     private void uppercaseCheckBoxActionPerformed(java.awt.event.ActionEvent evt) {
         //Applica cliccato
@@ -250,7 +246,7 @@ public class OptionWindow extends JFrame implements ActionListener {
     //Premo il tasto "applica"
     private void btnApplyActionPerformed(java.awt.event.ActionEvent evt) {
         //Salvo il valore della check box
-        uppercase = tempUppercase;
+        Main.setUppercase(tempUppercase);
         
         //Nascondo il JFrame
         hideFrame(taGenerateText.getText());

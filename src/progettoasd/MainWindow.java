@@ -408,7 +408,7 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
 
             try {
                 //inputFile va codificato
-                huffmanEncoding = Main.encode(inputFile, opWnd.getStatusUppercase());
+                huffmanEncoding = Main.encode(inputFile);
             } catch (IOException ex) {
                 new PopUp().showPopUpErrorMessage("Errore nell'apertura del file \n"
                         + "Prova a cambiare file, forse è corrotto", "Errore File");
@@ -433,7 +433,7 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
         } else {
             //taInput va codificato
             String inputStr = taInput.getText();
-            huffmanEncoding = Main.encode(inputStr, opWnd.getStatusUppercase());
+            huffmanEncoding = Main.encode(inputStr);
             typeInput = "testo";
             sizeInput = huffmanEncoding.getPlainTextBitLength();
         }
