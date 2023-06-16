@@ -1,9 +1,10 @@
-package progettoasd;
+package progettoasd.graphics;
 
 import java.awt.Point;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import javax.swing.JFrame;
+import progettoasd.*;
 
 public class OptionWindow extends JFrame implements ActionListener {
 
@@ -20,7 +21,6 @@ public class OptionWindow extends JFrame implements ActionListener {
         initComponents();
         mainWindow = mnw;
         tempUppercase = false;
-        taGenerateText.setEnabled(false);
         uppercaseCheckBox.setSelected(tempUppercase);
         initSpinners();
     }
@@ -53,9 +53,7 @@ public class OptionWindow extends JFrame implements ActionListener {
         setTitle("Huffman Coding");
         setBounds(new java.awt.Rectangle(0, 0, 0, 0));
         setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
-        setMaximumSize(new java.awt.Dimension(505, 530));
         setMinimumSize(new java.awt.Dimension(505, 530));
-        setPreferredSize(new java.awt.Dimension(505, 530));
         setResizable(false);
         getContentPane().setLayout(new java.awt.GridBagLayout());
 
