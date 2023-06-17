@@ -50,7 +50,7 @@ public class HuffmanDecoding {
 
             //Il carattere § indica che il testo appena letto non è associato ad alcun carattere della
             //codifica di huffman
-            if (plainCharacter != '§') {//Entro se la codifica è presente nella mappa
+            if (plainCharacter != Main.SPECIAL_CHARACTER) {//Entro se la codifica è presente nella mappa
                 plainText += plainCharacter;
                 cipherCharacter = "";
             }
