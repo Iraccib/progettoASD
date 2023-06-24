@@ -21,9 +21,9 @@ public class Main {
     private static MainWindow mainWindow;
 
     //True per stampare le informazioni riguardo codifica e decodifica
-    private static final boolean printStatistics = false;
+    private static final boolean printStatistics = true;
 
-    private static final boolean startWindows = true;
+    private static final boolean startWindows = false;
 
     //Se true i carratteri maiuscoli verranno convertiti in minuscoli
     private static boolean uppercase = false;
@@ -38,7 +38,7 @@ public class Main {
             mainWindow.setVisible(true);
         } else {
             encodeExampleTest();
-            //encode(new File("./src/progettoasd/exampleText/loremIpsum/loremIpsum_2100001.txt"));
+            //encode(new File("./exampleText/loremIpsum/loremIpsum_2100001.txt"));
         }
 
     }
@@ -152,7 +152,7 @@ public class Main {
     }
 
     public static void encodeExampleTest() throws IOException {
-        File folder = new File("./src/progettoasd/exampleText/loremIpsum");
+        File folder = new File("./exampleText/loremIpsum");
         File[] listOfFiles = folder.listFiles();
 
         StringBuilder output = new StringBuilder("");
@@ -166,7 +166,7 @@ public class Main {
 
                     HuffmanEncoding hfmEn = encode(inputFile);
 
-                    File outputFile = new File("./src/progettoasd/exampleTextEncoded/" + inputFile.getName() + ".bin");
+                    File outputFile = new File("./exampleTextEncoded/" + inputFile.getName() + ".bin");
 
                     writeBin(hfmEn.getHuffmanCodeMap(), hfmEn.getCipherText(), outputFile.getPath());
 
@@ -182,7 +182,7 @@ public class Main {
                     }
                     
                 }
-                WriteTxt.writeTxt("./src/progettoasd/exampleTextResult/res.csv", output.toString());
+                WriteTxt.writeTxt("./exampleTextResult/res.csv", output.toString());
             }
         }
 
