@@ -27,7 +27,7 @@ public class WriteBinary {
         int length = chipherText.length();
 
         //Scrivo la lunghezza del testo cifrato, utile se il testo non è lungo a multipli di 8 bit
-        //Mi permetterà di leggere (più che altro tagliare) il testo necessario
+        //Mi permetterà di leggere il testo cifrato
         outputStream.writeInt(length);
 
         //Scrive la sequenza di bit nel file a chunk di 8 bit
