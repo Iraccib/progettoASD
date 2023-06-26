@@ -157,7 +157,7 @@ public class Main {
     public static void encodeExampleTest() throws IOException {
 
         //Cartella dove risiedono i file da codificare
-        File folder = new File("./exampleText");
+        File folder = new File("../exampleText");
 
         //Lista dei file trovati nella cartella
         File[] listOfFiles = folder.listFiles();
@@ -191,7 +191,7 @@ public class Main {
 
                 HuffmanEncoding hfmEn = encode(inputFile);
 
-                File outputFile = new File("./exampleTextEncoded/" + inputFile.getName() + ".bin");
+                File outputFile = new File("../exampleTextEncoded/" + inputFile.getName() + ".bin");
 
                 writeBin(hfmEn.getHuffmanCodeMap(), hfmEn.getCipherText(), outputFile.getPath());
 
@@ -257,7 +257,7 @@ public class Main {
 
         }
 
-        WriteTxt.writeTxt("./exampleTextResult/res.csv", output.toString());
+        WriteTxt.writeTxt("../exampleTextResult/res.csv", output.toString());
 
     }
 
@@ -267,7 +267,7 @@ public class Main {
         for (int j = 1; j <= 100000000; j *= 10) {
             for (int i = 1; i < 10; i++) {
                 String outputStr = GenerateText.generateText(i * j, 94);
-                WriteTxt.writeTxt("./exampleText/random2/" + i * j + "_4.txt", outputStr);
+                WriteTxt.writeTxt("../exampleText/random2/" + i * j + "_4.txt", outputStr);
             }
         }
     }
