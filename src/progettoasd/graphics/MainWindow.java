@@ -12,6 +12,7 @@ import javax.swing.JFileChooser;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 import javax.swing.filechooser.FileNameExtensionFilter;
+import progettoasd.binary.WriteBinary;
 
 public class MainWindow extends JFrame implements ActionListener, ChangeListener {
 
@@ -447,7 +448,7 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
 
             try {
                 //Scrivo il file Bin
-                Main.writeBin(huffmanEncoding.getHuffmanCodeMap(), huffmanEncoding.getCipherText(), pathOutputFile);
+                new WriteBinary().writeBin(huffmanEncoding.getHuffmanCodeMap(), huffmanEncoding.getCipherText(), pathOutputFile);
             } catch (IOException ex) {
                 new PopUp().showPopUpErrorMessage("Errore nella scrittura del file \n"
                         + "Prova a cambiare file, forse è corrotto", "Errore File");

@@ -96,10 +96,6 @@ public class Main {
         return huffmanEncoding;
     }
 
-    public static void writeBin(Map<Character, String> mapHuffmanCodes, String cipherText, String pathOutputFile) throws IOException {
-        writeBinary.writeBin(mapHuffmanCodes, cipherText, pathOutputFile);
-    }
-
     //Avvia la decodifica del file come input, convertendolo prima in stringa
     public static HuffmanDecoding decode(String pathInputFile) {
 
@@ -193,7 +189,7 @@ public class Main {
 
                 File outputFile = new File("../exampleTextEncoded/" + inputFile.getName() + ".bin");
 
-                writeBin(hfmEn.getHuffmanCodeMap(), hfmEn.getCipherText(), outputFile.getPath());
+                writeBinary.writeBin(hfmEn.getHuffmanCodeMap(), hfmEn.getCipherText(), outputFile.getPath());
 
                 long inputByte = inputFile.length();
                 long outputByte = outputFile.length();
