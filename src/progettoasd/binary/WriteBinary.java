@@ -1,23 +1,28 @@
 package progettoasd.binary;
 
+import java.io.BufferedOutputStream;
 import java.io.DataOutputStream;
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.util.Map;
+import progettoasd.Main;
 
 public class WriteBinary {
 
     private static Map<String, Character> mapHuffmanCodes;
 
     public void writeBin(Map<Character, String> mapHuffmanCodes, String cipherText, String pathOutputFile) throws FileNotFoundException, IOException {
-        DataOutputStream outputStream = new DataOutputStream(new FileOutputStream(pathOutputFile));
+        DataOutputStream outputStream = new DataOutputStream(new BufferedOutputStream(new FileOutputStream(pathOutputFile), Main.BUFFER_SIZE));
 
         //Scrive la sequenza di 0 ed 1 nel file
         WriteBinary.writeBinarySequence(outputStream, cipherText);
 
         // Scrivi la mappa di Huffman nel file
         WriteBinary.writeHuffmanMap(outputStream, mapHuffmanCodes);
+        
+        //Chiudo outputStream
+        outputStream.close();
     }
 
     //Scrive la sequenza di 0 ed 1 nel file del testo codificato
@@ -27,7 +32,7 @@ public class WriteBinary {
         int length = chipherText.length();
 
         //Scrivo la lunghezza del testo cifrato, utile se il testo non è lungo a multipli di 8 bit
-        //Mi permetterà di leggere (più che altro tagliare) il testo necessario
+        //Mi permetterà di leggere il testo cifrato
         outputStream.writeInt(length);
 
         //Scrive la sequenza di bit nel file a chunk di 8 bit

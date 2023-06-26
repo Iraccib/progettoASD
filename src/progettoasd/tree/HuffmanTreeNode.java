@@ -4,8 +4,8 @@ public class HuffmanTreeNode {
 
     private char character;
     private int frequency;
-    private HuffmanTreeNode leftChild;
-    private HuffmanTreeNode rightChild;
+    private HuffmanTreeNode leftChild = null;
+    private HuffmanTreeNode rightChild = null;
 
     public HuffmanTreeNode(char character, int frequency) {
         this.character = character;
@@ -34,6 +34,10 @@ public class HuffmanTreeNode {
     
     public char getCharacter(){
         return character;
+    }
+    
+    public boolean isALeaf(){
+        return (rightChild == null) && (leftChild == null);
     }
     
 }

@@ -1,11 +1,13 @@
 package progettoasd.binary;
 
+import java.io.BufferedInputStream;
 import java.io.DataInputStream;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
+import progettoasd.Main;
 
 public class ReadBinary {
 
@@ -13,7 +15,7 @@ public class ReadBinary {
     private Map<String, Character> reversedHuffmanMap;
 
     public void readBin(String pathFile) throws FileNotFoundException, IOException {
-        DataInputStream inputStream = new DataInputStream(new FileInputStream(pathFile));
+        DataInputStream inputStream = new DataInputStream(new BufferedInputStream(new FileInputStream(pathFile), Main.BUFFER_SIZE));
 
         //Capisco quanto è lunga la sequenza
         int cipherTextBinLength = inputStream.readInt();

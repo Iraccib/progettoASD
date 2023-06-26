@@ -51,7 +51,7 @@ public class HuffmanTree {
         }
 
         //Controllo se non è un nodo interno, entro solo se è una foglia (solo le foglie contengono le lettere)
-        if (node.getCharacter() != Main.SPECIAL_CHARACTER) {
+        if (node.isALeaf()) {
             
             //Equivale a controlare se un albero è fatto da SOLO UN NODO
             if(code == ""){

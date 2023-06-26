@@ -7,7 +7,7 @@ public class GenerateText {
     //Genera il testo casuale, in input riceve la lunghezza del testo desiderato e quante lettere differenti si devono usare
     public static String generateText(int targetStringLength, int numberDifferentLetter) {
 
-        int leftLimit = 33; // character ' ' (space)
+        int leftLimit = 33; // character '!'
         int rightLimit = leftLimit + numberDifferentLetter -1; // -1 perché parto già da ' '
         
         boolean error = false;
@@ -19,17 +19,17 @@ public class GenerateText {
             error = true;
         }
         
-        if(targetStringLength > 2200000){
+        if(targetStringLength > 100000000){
             //Testo troppo lungo
             new PopUp().showPopUpErrorMessage("Riduci la lunghezza del testo \n "
-                    + "Stai richiedendo un testo con più di 2200000 caratteri", "Lunghezza del testo errata");
+                    + "Stai richiedendo un testo con più di 100.000.000 caratteri", "Lunghezza del testo errata");
             error = true;
         }
 
         if (rightLimit > 126) {
             //Devo restituire errore, perchè ascii termina a 127
             new PopUp().showPopUpErrorMessage("Hai superato il numero di lettere differenti \n "
-                    + "Il numero di lettere differenti massimo è 95", "Troppe lettere differenti");
+                    + "Il numero di lettere differenti massimo è 94", "Troppe lettere differenti");
             error = true;
         }else if(numberDifferentLetter < 1){
             new PopUp().showPopUpErrorMessage("Troppe poche lettere differenti \n "
