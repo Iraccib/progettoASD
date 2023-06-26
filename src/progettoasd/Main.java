@@ -21,13 +21,13 @@ public class Main {
     private static MainWindow mainWindow;
 
     //True per stampare le informazioni riguardo codifica e decodifica
-    private static final boolean printStatistics = false;
+    private static final boolean printStatistics = true;
 
     private static final boolean startWindows = false;
 
     //Se true i carratteri maiuscoli verranno convertiti in minuscoli
     private static boolean uppercase = false;
-
+    
     public final static char SPECIAL_CHARACTER = '§';
 
     public static void main(String[] args) throws IOException {
@@ -38,7 +38,7 @@ public class Main {
             mainWindow.setVisible(true);
         } else {
             encodeExampleTest();
-            //encode(new File("./exampleText/promessiSposi_100000000.txt"));
+            //encode(new File("./exampleText/loremIpsum/loremIpsum_2100001.txt"));
         }
 
     }
@@ -46,8 +46,8 @@ public class Main {
     //Avvia la codifica del file come input, convertendolo prima in stringa
     public static HuffmanEncoding encode(File inputFile) throws IOException {
 
-        //Imposto un limite superiore di 100000000 Byte
-        if (inputFile.length() > 110000000) {
+        //Imposto un limite superiore di 2200000 Byte
+        if (inputFile.length() > 2200000) {
             return null;
         }
 
@@ -57,8 +57,8 @@ public class Main {
     //Si occupa di codificare con Huffman la stringa in input
     public static HuffmanEncoding encode(String inputStr) {
 
-        //Imposto un limite superiore di 100000000 caratteri
-        if (inputStr.length() > 100000000) {
+        //Imposto un limite superiore di 2200000 caratteri
+        if (inputStr.getBytes().length > 2200000) {
             return null;
         }
 
@@ -152,26 +152,16 @@ public class Main {
     }
 
     public static void encodeExampleTest() throws IOException {
-        File folder = new File("./exampleText");
+        File folder = new File("./exampleText/loremIpsum");
         File[] listOfFiles = folder.listFiles();
+
+        StringBuilder output = new StringBuilder("");
+        char separator = ';';
 
         System.nanoTime();
 
-        double[][] resultValue = new double[listOfFiles.length / 4][9];
-
-        for (int i = 0; i < resultValue.length; i++) {
-            for (int j = 0; j < resultValue[0].length; j++) {
-                resultValue[i][j] = 0;
-            }
-        }
-
-        int numTest = 10;
-        
-        for (int i = 0; i < numTest; i++) {
-            for (int j = 0; j < listOfFiles.length; j++) {
-
-                File inputFile = listOfFiles[j];
-
+        for (int i = 0; i < 3; i++) {
+            for (File inputFile : listOfFiles) {
                 if (inputFile.isFile()) {
 
                     HuffmanEncoding hfmEn = encode(inputFile);
@@ -184,63 +174,18 @@ public class Main {
                     long outputByte = outputFile.length();
 
                     double compressionFactor = (double) outputByte / inputByte;
+                    
+                    if (i == 2){
+                        //Salvare nomefile.txt,byteIniziali,byteFinali,tempoImpiegato (in millisecondi),fattoreCompressione
+                        output.append(inputFile.getName() + separator + inputByte + separator + outputByte + separator + huffmanEncoding.getTime() + separator + compressionFactor + "\n");
 
-                    resultValue[j/4][0] = inputByte;
-
-                    int fileType = Integer.parseInt(inputFile.getName().split("_")[1].substring(0, 1));
-
-                    switch (fileType) {
-                        case 1:
-                            resultValue[j/4][1] += huffmanEncoding.getTime();
-                            resultValue[j/4][2] += compressionFactor;
-                            break;
-                        case 2:
-                            resultValue[j/4][3] += huffmanEncoding.getTime();
-                            resultValue[j/4][4] += compressionFactor;
-                            break;
-                        case 3:
-                            resultValue[j/4][5] += huffmanEncoding.getTime();
-                            resultValue[j/4][6] += compressionFactor;
-                            break;
-                        case 4:
-                            resultValue[j/4][7] += huffmanEncoding.getTime();
-                            resultValue[j/4][8] += compressionFactor;
-                            break;
                     }
-
+                    
                 }
-
+                WriteTxt.writeTxt("./exampleTextResult/res.csv", output.toString());
             }
         }
 
-        StringBuilder output = new StringBuilder("");
-        String separator = ";";
-
-        output.append("numChar;random1TempoCodifica;random1Compressione;loremIpsumTempoCodifica;loremIpsumCompressione;promessiSposiTempoCodifica;promessiSposiCompressione;random94TempoCodifica;random94Compressione\n");
-
-        for (int j = 0; j < resultValue.length; j++) {
-
-            output.append(resultValue[j][0] + separator);
-            
-            for (int i = 1; i < resultValue[0].length; i ++) {
-                output.append(resultValue[j][i]/numTest + separator);
-            }
-            output.append("\n");
-
-        }
-
-        WriteTxt.writeTxt("./exampleTextResult/res.csv", output.toString());
-
-    }
-
-    public static void generateRandomFile() throws IOException {
-
-        for (int j = 1; j <= 100000000; j *= 10) {
-            for (int i = 1; i < 10; i++) {
-                String outputStr = GenerateText.generateText(i * j, 94);
-                WriteTxt.writeTxt("./exampleText/random2/" + i * j + "_4.txt", outputStr);
-            }
-        }
     }
 
 }//end class
