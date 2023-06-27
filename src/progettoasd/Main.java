@@ -7,7 +7,6 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.FileReader;
 import java.io.IOException;
-import java.util.Map;
 import progettoasd.graphics.*;
 
 public class Main {
@@ -25,7 +24,7 @@ public class Main {
     //True per stampare le informazioni riguardo codifica e decodifica
     private static final boolean printStatistics = false;
 
-    private static final boolean startWindows = false;
+    private static final boolean startWindows = true;
 
     //Se true i carratteri maiuscoli verranno convertiti in minuscoli
     private static boolean uppercase = false;
@@ -64,9 +63,6 @@ public class Main {
             return null;
         }
 
-        //Rimuovo eventuali spazi ad inizio e fine stringa
-        inputStr = inputStr.strip();
-
         //Verifica se bisogna comprimere i caratteri maiuscoli in minuscoli
         if (uppercase) {
             inputStr = inputStr.toLowerCase();
@@ -89,7 +85,7 @@ public class Main {
             System.out.println("Tempo di codifica: " + huffmanEncoding.getTime() + " millisecondi");
 
             //Stampo il fattore di compressione
-            double compressionFactor = (double) huffmanEncoding.getCipherTextBitLength() / huffmanEncoding.getPlainTextBitLength();
+            double compressionFactor = (double) huffmanEncoding.getCipherText().length() / huffmanEncoding.getPlainTextBitLength();
             System.out.println("Fattore di compressione: " + compressionFactor);
         }
 
@@ -118,21 +114,21 @@ public class Main {
 
     //Converto il contenuto del file in input come stringa
     private static String fileToString(File inputFile) throws IOException {
-        StringBuilder textFile = new StringBuilder();
+        StringBuilder textFile = new StringBuilder((int) inputFile.length());
 
         try (BufferedReader br = new BufferedReader(new FileReader(inputFile), BUFFER_SIZE)) {
             String line;
             //Leggo tutte le righe del file
             while ((line = br.readLine()) != null) {
-                for (int i = 0; i < line.length(); i++) {
-                    char character = line.charAt(i);
-                    textFile.append(character);
-                }
+                textFile.append(line);
             }
         } catch (FileNotFoundException ex) {
             new PopUp().showPopUpErrorMessage("Il file non è stato trovato \n "
                     + "Prova con un altro file", "File non trovato");
         }
+        
+        System.out.println(textFile.toString());
+        
         return textFile.toString();
     }
 
@@ -198,7 +194,7 @@ public class Main {
                 double compressionFactor = (double) inputByte / outputByte;
 
                 //
-                double cipherFactor = (double) (inputByte * 8) / hfmEn.getCipherTextBitLength();
+                double cipherFactor = (double) (inputByte * 8) / hfmEn.getCipherText().length();
 
                 resultValue[j / 4][0] = inputByte;
 
@@ -233,6 +229,7 @@ public class Main {
                 
                 //Formula per la stima del tempo rimanente
                 estimatedTime = (double) ((System.nanoTime() - startTime) / fileComplete) * (listOfFiles.length * numTest - fileComplete);
+                
             }
         }
 

@@ -22,8 +22,6 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
 
     private File inputFile;
     private File outputFile;
-    private String pathInputFile;
-    private String pathOutputFile;
 
     private String tempTaInput = "";
 
@@ -301,7 +299,7 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
         //Filtro per i file .bin in input
         inputFileChooser.addChoosableFileFilter(BIN_FILTER);
 
-        //Impongo all'outputFileChooser di selezionare solo file bin
+        //Impongo all'outputFileChooser di selezionare solo file bin e txt
         outputFileChooser.setFileSelectionMode(JFileChooser.FILES_ONLY);
         outputFileChooser.setAcceptAllFileFilterUsed(false);
         outputFileChooser.addChoosableFileFilter(BIN_FILTER);
@@ -328,7 +326,6 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
 
             //File input selezionato
             inputFile = inputFileChooser.getSelectedFile();
-            pathInputFile = inputFile.getPath();
             btnInputFile.setText(inputFile.getName());
 
             //Controllo se il file pesa (in Megabyte) più di FILE_TEXT_LENGTH_MAX (Megabyte)
@@ -356,7 +353,6 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
         if (returnVal == JFileChooser.APPROVE_OPTION) {
             outputFile = outputFileChooser.getSelectedFile();
             btnOutputFile.setText(outputFile.getName());
-            pathOutputFile = outputFile.getPath();
             btnDeselectOutputFile.setVisible(true);
         }
 
@@ -398,9 +394,9 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
         if (inputFileChooser.getSelectedFile() != null) {
 
             //Controllo se l'estensione del file è giusta
-            if (!checkExtension(pathInputFile, EXTENSION_FILE_TXT)) {
-                new PopUp().showPopUpErrorMessage("Estensione del file errata \n"
-                        + "L'estensione correta è " + EXTENSION_FILE_TXT, "Estensione errata");
+            if (!checkExtension(inputFile.getPath(), EXTENSION_FILE_TXT)) {
+                new PopUp().showPopUpErrorMessage("Estensione del file input errata \n"
+                        + "L'estensione corretta è " + EXTENSION_FILE_TXT, "Estensione errata");
                 return false;
             }
 
@@ -440,15 +436,15 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
         if (outputFileChooser.getSelectedFile() != null) {//Salvo la codifica di Huffman
 
             //Controllo se l'estensione del file è giusta
-            if (!checkExtension(pathOutputFile, EXTENSION_FILE_BIN)) {
-                new PopUp().showPopUpErrorMessage("Estensione del file errata \n"
-                        + "L'estensione correta è " + EXTENSION_FILE_BIN, "Estensione errata");
+            if (!checkExtension(outputFile.getPath(), EXTENSION_FILE_BIN)) {
+                new PopUp().showPopUpErrorMessage("Estensione del file output errata \n"
+                        + "L'estensione corretta è " + EXTENSION_FILE_BIN, "Estensione errata");
                 return false;
             }
 
             try {
                 //Scrivo il file Bin
-                new WriteBinary().writeBin(huffmanEncoding.getHuffmanCodeMap(), huffmanEncoding.getCipherText(), pathOutputFile);
+                new WriteBinary().writeBin(huffmanEncoding.getHuffmanCodeMap(), huffmanEncoding.getCipherText(), outputFile.getPath());
             } catch (IOException ex) {
                 new PopUp().showPopUpErrorMessage("Errore nella scrittura del file \n"
                         + "Prova a cambiare file, forse è corrotto", "Errore File");
@@ -459,7 +455,7 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
             sizeOutput = Main.getFileBitSize(outputFile);
         } else {
             typeOutput = "testo";
-            sizeOutput = huffmanEncoding.getCipherTextBitLength();
+            sizeOutput = huffmanEncoding.getCipherText().length();
         }
 
         //Controllo la dimensione del testo, se supera VIEW_TEXT_LENGTH_MAX caratteri obbligo l'utente
@@ -468,7 +464,7 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
             ouputStr = "Testo troppo lungo, visionare il file";
         } else {
             //Stampo il testo cifrato nella textArea taOutput
-            ouputStr = huffmanEncoding.getCipherText();
+            ouputStr = huffmanEncoding.getCipherText().toString();
         }
 
         taOutput.setText(ouputStr);
@@ -489,14 +485,14 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
 
         if (inputFileChooser.getSelectedFile() != null) {
             //Controllo se l'estensione del file è giusta
-            if (!checkExtension(pathInputFile, EXTENSION_FILE_BIN)) {
-                new PopUp().showPopUpErrorMessage("Estensione del file errata \n"
-                        + "L'estensione correta è " + EXTENSION_FILE_BIN, "Estensione errata");
+            if (!checkExtension(inputFile.getPath(), EXTENSION_FILE_BIN)) {
+                new PopUp().showPopUpErrorMessage("Estensione del file input errata \n"
+                        + "L'estensione corretta è " + EXTENSION_FILE_BIN, "Estensione errata");
                 return false;
             }
 
             //inputFile va decodificato
-            huffmanDecoding = Main.decode(pathInputFile);
+            huffmanDecoding = Main.decode(inputFile.getPath());
         } else {//Caso in cui viene scelto il file da decodificare
             new PopUp().showPopUpErrorMessage("File mancante \n"
                     + "Seleziona un file .BIN da decodificare", "File Mancante");
@@ -507,15 +503,15 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
         if (outputFileChooser.getSelectedFile() != null) {
 
             //Controllo se l'estensione del file è giusta
-            if (checkExtension(pathOutputFile, EXTENSION_FILE_TXT)) {
-                new PopUp().showPopUpErrorMessage("Estensione del file errata \n"
-                        + "L'estensione correta è " + EXTENSION_FILE_TXT, "Estensione errata");
+            if (!checkExtension(outputFile.getPath(), EXTENSION_FILE_TXT)) {
+                new PopUp().showPopUpErrorMessage("Estensione del file output errata \n"
+                        + "L'estensione corretta è " + EXTENSION_FILE_TXT, "Estensione errata");
                 return false;
             }
 
             try {
                 //Scrivo il testo decoficato sul file scelto dall'utente
-                WriteTxt.writeTxt(pathOutputFile, huffmanDecoding.getPlainText());
+                WriteTxt.writeTxt(outputFile.getPath(), huffmanDecoding.getPlainText());
             } catch (IOException ex) {
                 new PopUp().showPopUpErrorMessage("Errore nella scrittura del file \n"
                         + "Prova a cambiare file, forse è corrotto", "Errore File");
@@ -660,8 +656,8 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
     //Controlla se il file selezionato ha la giusta estensione o no
     private boolean checkExtension(String pathFile, String correctExtension) {
         //Ricavo l'estensione del file
-        String extensionOutputFile = pathFile.substring(pathFile.length() - 4, pathFile.length());
-        if (!extensionOutputFile.equals(correctExtension)) {
+        String extension = pathFile.substring(pathFile.length() - 4, pathFile.length());
+        if (!extension.equals(correctExtension)) {
             return false;
         }
         //Se è giusta non faccio nulla

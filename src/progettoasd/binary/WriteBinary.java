@@ -6,13 +6,14 @@ import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.util.Map;
+import progettoasd.BitArray;
 import progettoasd.Main;
 
 public class WriteBinary {
 
     private static Map<String, Character> mapHuffmanCodes;
 
-    public void writeBin(Map<Character, String> mapHuffmanCodes, String cipherText, String pathOutputFile) throws FileNotFoundException, IOException {
+    public void writeBin(Map<Character, String> mapHuffmanCodes, BitArray cipherText, String pathOutputFile) throws FileNotFoundException, IOException {
         DataOutputStream outputStream = new DataOutputStream(new BufferedOutputStream(new FileOutputStream(pathOutputFile), Main.BUFFER_SIZE));
 
         //Scrive la sequenza di 0 ed 1 nel file
@@ -26,7 +27,7 @@ public class WriteBinary {
     }
 
     //Scrive la sequenza di 0 ed 1 nel file del testo codificato
-    private static void writeBinarySequence(DataOutputStream outputStream, String chipherText) throws IOException {
+    private static void writeBinarySequence(DataOutputStream outputStream, BitArray chipherText) throws IOException {
 
         //Lunghezza testo cifrato (numero bit)
         int length = chipherText.length();
@@ -39,19 +40,26 @@ public class WriteBinary {
         for (int i = 0; i < length; i += 8) {
 
             //Estrae il chunk di 8 bit dalla sequenza
-            String chunk = chipherText.substring(i, Math.min(i + 8, length));
+            BitArray chunk = chipherText.getSubArray(i, Math.min(i + 8, length));
 
+            byte value;
+            
             if (chunk.length() != 8) {
 
+                String chunkStr = chunk.toString();
+                
                 //Shift a sinistra di 7 bit
-                chunk += "0000000";
+                chunkStr += "0000000";
 
                 //Prendo i primi 8 bit
-                chunk = chunk.substring(0, 8);
+                chunkStr = chunkStr.substring(0, 8);
+                
+                //Converte il chunk in un valore byte utilizzando la base binaria (2)
+                value = (byte) Integer.parseInt(chunkStr, 2);
+                
+            } else {
+                value = chunk.getByte(0);
             }
-
-            //Converte il chunk in un valore byte utilizzando la base binaria (2)
-            byte value = (byte) Integer.parseInt(chunk, 2);
 
             //Scrive il valore byte nel file
             outputStream.writeByte(value);

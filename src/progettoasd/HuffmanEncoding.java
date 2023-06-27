@@ -13,7 +13,7 @@ import progettoasd.tree.HuffmanTreeNode;
 public class HuffmanEncoding {
 
     private String plainText;
-    private String cipherText;
+    private BitArray cipherText;
 
     private Map<Character, Integer> mapCharacterFrequency;
     private Map<Character, String> huffmanCodeMap;
@@ -23,8 +23,8 @@ public class HuffmanEncoding {
     public String getPlainText() {
         return plainText;
     }
-
-    public String getCipherText() {
+    
+    public BitArray getCipherText() {
         return cipherText;
     }
 
@@ -34,14 +34,8 @@ public class HuffmanEncoding {
 
     //Ritorna la dimensione (in bit) della String plainText
     //Ogni carattere è composto da 8 bit
-    public long getPlainTextBitLength() {
+    public int getPlainTextBitLength() {
         return plainText.getBytes().length * 8;
-    }
-
-    //Ritorna la dimensione (in bit) della string plainText
-    //Ogni carattere rappresenta 1 bit
-    public long getCipherTextBitLength() {
-        return cipherText.getBytes().length;
     }
     
     //Ritorna il tempo impiegato per la codifica (in millisecondi)
@@ -75,21 +69,17 @@ public class HuffmanEncoding {
     }
 
     //Si occupa di cifrare il testo ricevuto come input
-    private String encodeToChiperText(String inputText, Map<Character, String> mapHuffmanCodes) {
-        cipherText = "";
-        
-        StringBuilder cipherTextBuilder = new StringBuilder();
+    private BitArray encodeToChiperText(String inputText, Map<Character, String> mapHuffmanCodes) {
+        cipherText = new BitArray(getEstimatedCipherTextLength());
         
         //Leggo tutti i caratteri della stringa
         for (int i = 0; i < inputText.length(); i++) {
             char character = inputText.charAt(i);
             String codeCharacter = mapHuffmanCodes.getOrDefault(character, "");
             
-            cipherTextBuilder.append(codeCharacter);
-
+            cipherText.append(codeCharacter);
         }
         
-        cipherText = cipherTextBuilder.toString();
         return cipherText;
     }
 
@@ -130,6 +120,17 @@ public class HuffmanEncoding {
         for (Map.Entry<Character, String> entry : huffmanCodeMap.entrySet()) {
             System.out.println(entry.getKey()+ ": " + entry.getValue());
         }
+    }
+    
+    private int getEstimatedCipherTextLength(){
+        
+        int cipherTextLength = 0;
+        
+        for (Map.Entry<Character, String> entry : huffmanCodeMap.entrySet()) {
+            cipherTextLength += entry.getValue().length() * mapCharacterFrequency.getOrDefault(entry.getKey(), 0);
+            
+        }
+        return cipherTextLength;
     }
 
     //Ordina i valori della mappa delle frequenze delle lettere in ordine decrescente.
