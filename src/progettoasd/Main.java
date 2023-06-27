@@ -24,7 +24,7 @@ public class Main {
     //True per stampare le informazioni riguardo codifica e decodifica
     private static final boolean printStatistics = false;
 
-    private static final boolean startWindows = true;
+    private static final boolean startWindows = false;
 
     //Se true i carratteri maiuscoli verranno convertiti in minuscoli
     private static boolean uppercase = false;
@@ -126,8 +126,6 @@ public class Main {
             new PopUp().showPopUpErrorMessage("Il file non è stato trovato \n "
                     + "Prova con un altro file", "File non trovato");
         }
-        
-        System.out.println(textFile.toString());
         
         return textFile.toString();
     }
