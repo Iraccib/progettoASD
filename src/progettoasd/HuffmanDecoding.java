@@ -7,7 +7,7 @@ import java.util.Map;
 public class HuffmanDecoding {
 
     private String plainText = "";
-    private String cipherText;
+    private BitArray cipherText;
 
     private static Map<String, Character> reversedHuffmanCodeMap;
 
@@ -42,7 +42,7 @@ public class HuffmanDecoding {
         for (int i = 0; i < cipherText.length(); i++) {
 
             //Stringa dei caratteri da associare alla mappa
-            cipherCharacter += cipherText.charAt(i);
+            cipherCharacter += cipherText.getBitAsChar(i);
 
             //Ottengo dalla mappa il valore associato al codice appena letto, se non esiste il
             //codice mi restituisce un carattere speciale § (è poco usato come carattere è difficile che coincide con i testi classici)
@@ -71,7 +71,7 @@ public class HuffmanDecoding {
     }
 
     //Ottengo il testo cifrato
-    public String getChipherText() {
+    public BitArray getChipherText() {
         return cipherText;
     }
 

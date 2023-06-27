@@ -85,7 +85,7 @@ public class HuffmanEncoding {
 
     //Conta le lettere da una stringa come input
     private Map<Character, Integer> countCharacterFrequency(String text) {
-        Map<Character, Integer> characterFrequency = new HashMap<>();
+        Map<Character, Integer> characterFrequency = new HashMap<Character, Integer>();
 
         //Leggo uno ad uno i caratteri della riga letta
         for (int i = 0; i < text.length(); i++) {
@@ -109,7 +109,11 @@ public class HuffmanEncoding {
 
         //Scorro tutti gli elementi (Entry) dell'oggetto Map
         for (Map.Entry<Character, Integer> entry : sortedMap.entrySet()) {
-            System.out.println("|   " + entry.getKey() + "    |     " + entry.getValue() + "     |");
+            
+            String character = String.valueOf(entry.getKey());
+            character = character.replace("\n", "\\n");
+            
+            System.out.println("|   " + character + "    |     " + entry.getValue() + "     |");
         }
     }
     
@@ -118,7 +122,10 @@ public class HuffmanEncoding {
 
         //Scorro tutti gli elementi (Entry) dell'oggetto Map
         for (Map.Entry<Character, String> entry : huffmanCodeMap.entrySet()) {
-            System.out.println(entry.getKey()+ ": " + entry.getValue());
+            String character = String.valueOf(entry.getKey());
+            character = character.replace("\n", "\\n");
+            
+            System.out.println(character + ": " + entry.getValue());
         }
     }
     

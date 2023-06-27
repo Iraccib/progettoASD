@@ -22,9 +22,9 @@ public class Main {
     private static MainWindow mainWindow;
 
     //True per stampare le informazioni riguardo codifica e decodifica
-    private static final boolean printStatistics = false;
+    private static final boolean printStatistics = true;
 
-    private static final boolean startWindows = false;
+    private static final boolean startWindows = true;
 
     //Se true i carratteri maiuscoli verranno convertiti in minuscoli
     private static boolean uppercase = false;
@@ -59,9 +59,11 @@ public class Main {
     public static HuffmanEncoding encode(String inputStr) {
 
         //Imposto un limite superiore di 100000000 caratteri
-        if (inputStr.length() > 100000000) {
+        if (inputStr.length() > 110000000) {
             return null;
         }
+        
+        inputStr.strip();
 
         //Verifica se bisogna comprimere i caratteri maiuscoli in minuscoli
         if (uppercase) {
@@ -121,13 +123,16 @@ public class Main {
             //Leggo tutte le righe del file
             while ((line = br.readLine()) != null) {
                 textFile.append(line);
+                textFile.append("\n");
             }
         } catch (FileNotFoundException ex) {
             new PopUp().showPopUpErrorMessage("Il file non è stato trovato \n "
                     + "Prova con un altro file", "File non trovato");
         }
         
-        return textFile.toString();
+        
+        
+        return textFile.toString().trim();
     }
 
     public static long getFileBitSize(File file) {

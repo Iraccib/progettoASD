@@ -80,5 +80,18 @@ public class BitArray {
         }
         return (byte) value;
     }
+    
+    public char getBitAsChar(int index) {
+        
+        if (getBit(index)){
+            return '1';
+        } else {
+            return '0';
+        }
+    }
+    
+    public void cut(int endIndex) {
+        length = endIndex + 1;
+    }
 
 }

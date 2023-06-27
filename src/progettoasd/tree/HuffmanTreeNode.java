@@ -11,6 +11,10 @@ public class HuffmanTreeNode {
         this.character = character;
         this.frequency = frequency;
     }
+    
+    public HuffmanTreeNode(int frequency) {
+        this.frequency = frequency;
+    }
 
     public void setLeftChild(HuffmanTreeNode node) {
         leftChild = node;
