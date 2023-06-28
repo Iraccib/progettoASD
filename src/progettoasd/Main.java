@@ -1,12 +1,16 @@
 package progettoasd;
 
+import java.io.BufferedInputStream;
 import progettoasd.binary.WriteBinary;
 import progettoasd.binary.ReadBinary;
 import java.io.BufferedReader;
 import java.io.File;
+import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.FileReader;
 import java.io.IOException;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import progettoasd.graphics.*;
 
 public class Main {
@@ -22,14 +26,16 @@ public class Main {
     private static MainWindow mainWindow;
 
     //True per stampare le informazioni riguardo codifica e decodifica
-    private static final boolean printStatistics = true;
+    private static final boolean printStatistics = false;
 
-    private static final boolean startWindows = true;
+    private static final boolean startWindows = false;
 
     //Se true i carratteri maiuscoli verranno convertiti in minuscoli
     private static boolean uppercase = false;
 
     public final static char SPECIAL_CHARACTER = '§';
+
+    public final static int FILE_TEXT_LENGTH_MAX = 150000000;
 
     public static void main(String[] args) throws IOException {
 
@@ -39,7 +45,8 @@ public class Main {
             mainWindow.setVisible(true);
         } else {
             encodeExampleTest();
-            //encode(new File("./exampleText/promessiSposi_100000000.txt"));
+            decodeExampleTest();
+            compareFiles();
         }
 
     }
@@ -48,7 +55,7 @@ public class Main {
     public static HuffmanEncoding encode(File inputFile) throws IOException {
 
         //Imposto un limite superiore di 100000000 Byte
-        if (inputFile.length() > 110000000) {
+        if (inputFile.length() > FILE_TEXT_LENGTH_MAX) {
             return null;
         }
 
@@ -59,11 +66,9 @@ public class Main {
     public static HuffmanEncoding encode(String inputStr) {
 
         //Imposto un limite superiore di 100000000 caratteri
-        if (inputStr.length() > 110000000) {
+        if (inputStr.length() > FILE_TEXT_LENGTH_MAX) {
             return null;
         }
-        
-        inputStr.strip();
 
         //Verifica se bisogna comprimere i caratteri maiuscoli in minuscoli
         if (uppercase) {
@@ -119,20 +124,19 @@ public class Main {
         StringBuilder textFile = new StringBuilder((int) inputFile.length());
 
         try (BufferedReader br = new BufferedReader(new FileReader(inputFile), BUFFER_SIZE)) {
-            String line;
+            String line = "";
             //Leggo tutte le righe del file
             while ((line = br.readLine()) != null) {
                 textFile.append(line);
                 textFile.append("\n");
             }
+           
         } catch (FileNotFoundException ex) {
             new PopUp().showPopUpErrorMessage("Il file non è stato trovato \n "
                     + "Prova con un altro file", "File non trovato");
         }
-        
-        
-        
-        return textFile.toString().trim();
+
+        return textFile.toString().substring(0, textFile.length() - 1);
     }
 
     public static long getFileBitSize(File file) {
@@ -172,7 +176,7 @@ public class Main {
 
         long startTime = System.nanoTime();
 
-        int fileComplete = 0;
+        int fileEncoded = 0;
 
         //Inizializzazione tempo stimato
         double estimatedTime = Double.MAX_VALUE;
@@ -180,13 +184,13 @@ public class Main {
         for (int i = 0; i < numTest; i++) {
             for (int j = 0; j < listOfFiles.length; j++) {
 
-                System.out.println("File completati: " + fileComplete + " di " + listOfFiles.length * numTest + ", Tempo stimato: " + estimatedTime / 1000000000 + " secondi");
+                System.out.println("File codificati: " + fileEncoded + " di " + listOfFiles.length * numTest + ", Tempo stimato: " + estimatedTime / 1000000000 + " secondi");
 
                 File inputFile = listOfFiles[j];
 
                 HuffmanEncoding hfmEn = encode(inputFile);
 
-                File outputFile = new File("../exampleTextEncoded/" + inputFile.getName() + ".bin");
+                File outputFile = new File("../exampleTextEncoded/" + removeFileNameExtension(inputFile) + ".bin");
 
                 writeBinary.writeBin(hfmEn.getHuffmanCodeMap(), hfmEn.getCipherText(), outputFile.getPath());
 
@@ -227,12 +231,12 @@ public class Main {
                         break;
 
                 }
-                
-                fileComplete++;
-                
+
+                fileEncoded++;
+
                 //Formula per la stima del tempo rimanente
-                estimatedTime = (double) ((System.nanoTime() - startTime) / fileComplete) * (listOfFiles.length * numTest - fileComplete);
-                
+                estimatedTime = (double) ((System.nanoTime() - startTime) / fileEncoded) * (listOfFiles.length * numTest - fileEncoded);
+
             }
         }
 
@@ -253,7 +257,105 @@ public class Main {
 
         }
 
-        WriteTxt.writeTxt("../exampleTextResult/res.csv", output.toString());
+        WriteTxt.writeTxt("../exampleTextResult/resEncode.csv", output.toString());
+
+    }
+
+    //Metodo usato per effettuare test di decodifica su un grande numero di file
+    public static void decodeExampleTest() throws IOException {
+
+        //Cartella dove risiedono i file da codificare
+        File folder = new File("../exampleTextEncoded");
+
+        //Lista dei file trovati nella cartella
+        File[] listOfFiles = folder.listFiles();
+
+        //Matrice dei risultati [numChar][random1TempoDecodifica][loremIpsumTempoDecodifica][promessiSposiTempoDecodifica][random94TempoDecodifica]
+        double[][] resultValue = new double[listOfFiles.length / 4][5];
+
+        //Inizializzazione della matrice dei risultati
+        for (int i = 0; i < resultValue.length; i++) {
+            for (int j = 0; j < resultValue[0].length; j++) {
+                resultValue[i][j] = 0;
+            }
+        }
+
+        //Numero di codifiche da effettuare su ogni file, utile per fare la media del tempo di codifica
+        int numTest = 1;
+
+        long startTime = System.nanoTime();
+
+        int FileDecoded = 0;
+
+        //Inizializzazione tempo stimato
+        double estimatedTime = Double.MAX_VALUE;
+
+        for (int i = 0; i < numTest; i++) {
+            for (int j = 0; j < listOfFiles.length; j++) {
+
+                System.out.println("File decodificati: " + FileDecoded + " di " + listOfFiles.length * numTest + ", Tempo stimato: " + estimatedTime / 1000000000 + " secondi");
+
+                File inputFile = listOfFiles[j];
+
+                HuffmanDecoding hfmDe = decode(inputFile.getPath());
+
+                File outputFile = new File("../exampleTextDecoded/" + removeFileNameExtension(inputFile) + ".txt");
+
+                WriteTxt.writeTxt(outputFile.getPath(), hfmDe.getPlainText());
+
+                int outputByte = (int) outputFile.length();
+
+                resultValue[j / 4][0] = outputByte;
+
+                int fileType = Integer.parseInt(inputFile.getName().split("_")[1].substring(0, 1));
+
+                //Salvo i risultati nella colonna corrispondente al file codificato
+                switch (fileType) {
+                    case 1:
+                        //Colonna Random 1
+                        resultValue[j / 4][1] += hfmDe.getTime();
+                        break;
+                    case 2:
+                        //Colonna Lorem Ipsum
+                        resultValue[j / 4][2] += hfmDe.getTime();
+                        break;
+                    case 3:
+                        //Colonna Promessi Sposi
+                        resultValue[j / 4][3] += hfmDe.getTime();
+                        break;
+                    case 4:
+                        //Colonna Random94
+                        resultValue[j / 4][4] += hfmDe.getTime();
+                        break;
+
+                }
+
+                FileDecoded++;
+
+                //Formula per la stima del tempo rimanente
+                estimatedTime = (double) ((System.nanoTime() - startTime) / FileDecoded) * (listOfFiles.length * numTest - FileDecoded);
+
+            }
+        }
+
+        //Costruzione del file .csv con i risultati
+        StringBuilder output = new StringBuilder("");
+        String separator = ";";
+
+        output.append("numChar;random1TempoDecodifica;loremIpsumTempoDecodifica;promessiSposiTempoDecodifica;random94TempoDecodifica\n");
+
+        for (int j = 0; j < resultValue.length; j++) {
+
+            output.append(resultValue[j][0] + separator);
+
+            for (int i = 1; i < resultValue[0].length; i++) {
+                output.append(resultValue[j][i] / numTest + separator);
+            }
+            output.append("\n");
+
+        }
+
+        WriteTxt.writeTxt("../exampleTextResult/resDecode.csv", output.toString());
 
     }
 
@@ -266,6 +368,59 @@ public class Main {
                 WriteTxt.writeTxt("../exampleText/random2/" + i * j + "_4.txt", outputStr);
             }
         }
+    }
+
+    public static void compareFiles() {
+        //Cartella dove risiedono i file
+        File folder = new File("../exampleTextDecoded");
+
+        //Lista dei file trovati nella cartella
+        File[] listOfFiles = folder.listFiles();
+
+        for (int j = 0; j < listOfFiles.length; j++) {
+
+            File temp = new File(listOfFiles[j].getPath().replace("exampleTextDecoded", "exampleText"));
+
+            System.out.println("Sto confrontando " + listOfFiles[j].getPath() + " e " + temp.getPath());
+
+            try {
+                if (!fileEquals(listOfFiles[j], temp)) {
+                    System.out.println(listOfFiles[j].getPath() + ", " + temp.getPath() + " non coincidono");
+                    return;
+                }
+            } catch (IOException ex) {
+            }
+
+        }
+        System.out.println("Tutti i file coincidono");
+    }
+
+    public static boolean fileEquals(File inputFile1, File inputFile2) throws IOException {
+
+        try (
+                BufferedReader br1 = new BufferedReader(new FileReader(inputFile1), BUFFER_SIZE); BufferedReader br2 = new BufferedReader(new FileReader(inputFile2), BUFFER_SIZE)) {
+
+            long lineNumber = 1;
+            String line1 = "", line2 = "";
+            while ((line1 = br1.readLine()) != null) {
+                line2 = br2.readLine();
+                if (line2 == null || !line1.equals(line2)) {
+                    return false;
+                }
+                lineNumber++;
+            }
+            if (br2.readLine() == null) {
+                return true;
+            } else {
+                return false;
+            }
+
+        }
+    }
+
+    public static String removeFileNameExtension(File file) {
+        String name = file.getName();
+        return name.substring(0, name.length() - 4);
     }
 
 }//end class
