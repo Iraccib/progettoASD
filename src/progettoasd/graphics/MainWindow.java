@@ -296,14 +296,10 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
         //Filtro per i file .txt in input
         inputFileChooser.addChoosableFileFilter(TXT_FILTER);
 
-        //Filtro per i file .bin in input
-        inputFileChooser.addChoosableFileFilter(BIN_FILTER);
-
         //Impongo all'outputFileChooser di selezionare solo file bin e txt
         outputFileChooser.setFileSelectionMode(JFileChooser.FILES_ONLY);
         outputFileChooser.setAcceptAllFileFilterUsed(false);
         outputFileChooser.addChoosableFileFilter(BIN_FILTER);
-        outputFileChooser.addChoosableFileFilter(TXT_FILTER);
 
         //Impostazioni btnDeselectInputFile
         btnInputFile.setLayout(new FlowLayout(FlowLayout.RIGHT));
@@ -576,6 +572,13 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
             //Confronto il valore attuale dello slider
             if (sliderValue <= sliderEncodeDecode.getMaximum() / 2) {
                 //Codifica selezionata
+                
+                
+                inputFileChooser.resetChoosableFileFilters();
+                inputFileChooser.addChoosableFileFilter(TXT_FILTER);
+                
+                outputFileChooser.resetChoosableFileFilters();
+                outputFileChooser.addChoosableFileFilter(BIN_FILTER);
 
                 //Verifico se la taInput deve essere riabilitata
                 if (inputFileChooser.getSelectedFile() == null) {
@@ -589,6 +592,12 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
 
             } else if (sliderValue > sliderEncodeDecode.getMaximum() / 2) {
                 //Decodifica selezionata
+                
+                inputFileChooser.resetChoosableFileFilters();
+                inputFileChooser.addChoosableFileFilter(BIN_FILTER);
+                
+                outputFileChooser.resetChoosableFileFilters();
+                outputFileChooser.addChoosableFileFilter(TXT_FILTER);
 
                 //Disabilito la taInput
                 tempTaInput = taInput.getText();
