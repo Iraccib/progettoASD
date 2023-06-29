@@ -7,20 +7,19 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.util.Map;
 import progettoasd.BitArray;
+import progettoasd.HuffmanEncoding;
 import progettoasd.Main;
 
 public class WriteBinary {
 
-    private static Map<String, Character> mapHuffmanCodes;
-
-    public void writeBin(Map<Character, String> mapHuffmanCodes, BitArray cipherText, String pathOutputFile) throws FileNotFoundException, IOException {
+    public void writeBin(HuffmanEncoding huffmanEncoding, String pathOutputFile) throws FileNotFoundException, IOException {
         DataOutputStream outputStream = new DataOutputStream(new BufferedOutputStream(new FileOutputStream(pathOutputFile), Main.BUFFER_SIZE));
 
         //Scrive la sequenza di 0 ed 1 nel file
-        WriteBinary.writeBinarySequence(outputStream, cipherText);
+        WriteBinary.writeBinarySequence(outputStream, huffmanEncoding.getCipherText());
 
         // Scrivi la mappa di Huffman nel file
-        WriteBinary.writeHuffmanMap(outputStream, mapHuffmanCodes);
+        WriteBinary.writeHuffmanMap(outputStream, huffmanEncoding.getHuffmanCodeMap());
         
         //Chiudo outputStream
         outputStream.close();

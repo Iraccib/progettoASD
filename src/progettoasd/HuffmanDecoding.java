@@ -17,7 +17,6 @@ public class HuffmanDecoding {
 
     //Decodifica il file ricevuto
     public boolean decode(String pathInputFile) {
-        plainText = "";
 
         try {
             readBinary.readBin(pathInputFile);
@@ -36,27 +35,32 @@ public class HuffmanDecoding {
         //La mappa è inverita rispetto al solito: <codice,carattere> uso il codice come chiave
         reversedHuffmanCodeMap = readBinary.getReversedHuffmanMap();
 
-        String cipherCharacter = "";
-
+        StringBuilder cipherCharacter = new StringBuilder(8);
+        
+        //Assumo che il plainText sia lungo quanto il 21 22testo cifrato
+        StringBuilder plainTextBuilder = new StringBuilder(cipherText.length());
+        
         //Scorro tutti i caratteri del testo cifrato
         for (int i = 0; i < cipherText.length(); i++) {
 
             //Stringa dei caratteri da associare alla mappa
-            cipherCharacter += cipherText.getBitAsChar(i);
+            cipherCharacter.append(cipherText.getBitAsChar(i));
 
             //Ottengo dalla mappa il valore associato al codice appena letto, se non esiste il
             //codice mi restituisce un carattere speciale § (è poco usato come carattere è difficile che coincide con i testi classici)
-            char plainCharacter = reversedHuffmanCodeMap.getOrDefault(cipherCharacter, Main.SPECIAL_CHARACTER);
+            char plainCharacter = reversedHuffmanCodeMap.getOrDefault(cipherCharacter.toString(), Main.SPECIAL_CHARACTER);
 
             //Il carattere § indica che il testo appena letto non è associato ad alcun carattere della
             //codifica di huffman
             if (plainCharacter != Main.SPECIAL_CHARACTER) {//Entro se la codifica è presente nella mappa
-                plainText += plainCharacter;
-                cipherCharacter = "";
+                plainTextBuilder.append(plainCharacter);
+                cipherCharacter.setLength(0);
             }
         }
 
         long endTime = System.nanoTime();
+        
+        plainText = plainTextBuilder.toString();
 
         //Tempo impiegato per la decodifica in (nanosecondi) 
         time = endTime - startTime;
@@ -87,7 +91,11 @@ public class HuffmanDecoding {
         
         //Scorro tutti gli elementi (Entry) dell'oggetto Map
         for (Map.Entry<String, Character> entry : reversedHuffmanCodeMap.entrySet()) {
-            System.out.println(entry.getKey()+ ": " + entry.getValue());
+            
+            String character = String.valueOf(entry.getValue());
+            character = character.replace("\n", "\\n");
+            
+            System.out.println(entry.getKey() + ": " + character);
         }
     }
 

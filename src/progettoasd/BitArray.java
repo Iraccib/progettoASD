@@ -38,6 +38,15 @@ public class BitArray {
         }
     }
     
+    public void append(byte value){
+        
+        for(int i = length; i < length + 8; i++){
+            bitArray[i] = (value & (byte)(128 / Math.pow(2, i - length))) != 0;
+        }
+            
+        length += 8;
+    }
+    
     public boolean getBit(int index){
         return bitArray[index];
     }
@@ -90,8 +99,8 @@ public class BitArray {
         }
     }
     
-    public void cut(int endIndex) {
-        length = endIndex + 1;
+    public void setLength(int newLength) {
+        length = newLength;
     }
 
 }

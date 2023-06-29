@@ -26,7 +26,7 @@ public class ReadBinary {
         readBinarySequence(inputStream);
 
         //Taglio il testo letto per la lunghezza del testo cifrato
-        cipherText.cut(cipherTextLength - 1);
+        cipherText.setLength(cipherTextLength);
 
         //Legge la mappa di Huffman dal file
         readHuffmanMap(inputStream);
@@ -45,23 +45,17 @@ public class ReadBinary {
         //Legge la sequenza di bit dal file a chunk di 8 bit
         for (int i = 0; i < cipherTextLength; i += 8) {
             //Legge il valore byte dal file
-            byte value = inputStream.readByte();
-
-            //Converte il valore byte in una stringa binaria utilizzando il metodo Integer.toBinaryString()
-            String chunk = String.format("%8s", Integer.toBinaryString(value & 0xFF)).replace(' ', '0');//replace(' ', '0'): sostituisce eventuali spazi vuoti nella stringa binaria con zeri (0)
-
-            // Aggiungi il chunk alla sequenza di 0 ed 1
-            cipherText.append(chunk);
+            cipherText.append(inputStream.readByte());
         }
     }
 
     //Legge la mappa dei caratteri di Huffman
     private void readHuffmanMap(DataInputStream inputStream) throws IOException {
-
-        reversedHuffmanMap = new HashMap<String, Character>();
         
         //Legge la dimensione della mappa di Huffman dal file (unsigned byte)
         int mapSize = inputStream.readByte() & 0xFF;
+        
+        reversedHuffmanMap = new HashMap<>(mapSize);
 
         //Leggere le coppie chiave-valore dalla mappa di Huffman dal file
         for (int i = 0; i < mapSize; i++) {
@@ -82,7 +76,6 @@ public class ReadBinary {
             //Aggiunge la coppia valore-chiave alla mappa di Huffman
             reversedHuffmanMap.put(huffmanCode, character);
         }
-
     }
 
     public Map<String, Character> getReversedHuffmanMap() {

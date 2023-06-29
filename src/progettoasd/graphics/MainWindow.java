@@ -36,7 +36,6 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
     private final static FileNameExtensionFilter TXT_FILTER = new FileNameExtensionFilter("TXT File", "txt");
     private final static FileNameExtensionFilter BIN_FILTER = new FileNameExtensionFilter("BIN File", "bin");
     private final static int VIEW_TEXT_LENGTH_MAX = 10000;
-    private final static int FILE_TEXT_LENGTH_MAX = 2100000;
     private OptionWindow opWnd;
 
     /**
@@ -325,7 +324,7 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
             btnInputFile.setText(inputFile.getName());
 
             //Controllo se il file pesa (in Megabyte) più di FILE_TEXT_LENGTH_MAX (Megabyte)
-            if (inputFile.length() > FILE_TEXT_LENGTH_MAX) {
+            if (inputFile.length() > Main.FILE_TEXT_LENGTH_MAX) {
                 new PopUp().showPopUpErrorMessage("File troppo lungo \n"
                         + "Usa un file più corto", "Errore File");
                 return false;
@@ -440,7 +439,7 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
 
             try {
                 //Scrivo il file Bin
-                new WriteBinary().writeBin(huffmanEncoding.getHuffmanCodeMap(), huffmanEncoding.getCipherText(), outputFile.getPath());
+                new WriteBinary().writeBin(huffmanEncoding, outputFile.getPath());
             } catch (IOException ex) {
                 new PopUp().showPopUpErrorMessage("Errore nella scrittura del file \n"
                         + "Prova a cambiare file, forse è corrotto", "Errore File");
