@@ -11,9 +11,10 @@ public class Test {
     private static WriteBinary writeBinary = new WriteBinary();
     
     //Numero di codifiche e decodifiche da effettuare su ogni file, utile per fare la media del tempo di codifica
-    private static final int NUM_TEST = 1;
+    private static final int NUM_TEST = 10;
     
     public static void startTest(){
+        
         try {
             encodeExampleTest();
             decodeExampleTest();
@@ -31,8 +32,8 @@ public class Test {
         //Lista dei file trovati nella cartella
         File[] listOfFiles = folder.listFiles();
 
-        //Matrice dei risultati [numChar][random1TempoCodifica][random1Compressione][loremIpsumTempoCodifica][loremIpsumCompressione][promessiSposiTempoCodifica][promessiSposiCompressione][random94TempoCodifica][random94Compressione]
-        double[][] resultValue = new double[listOfFiles.length / 4][9];
+        //Matrice dei risultati [numChar][tempoCodifica][fattoreCompressione][rapportoPlainCipher] * 4
+        double[][] resultValue = new double[listOfFiles.length / 4][13];
 
         //Inizializzazione della matrice dei risultati
         for (int i = 0; i < resultValue.length; i++) {
@@ -59,16 +60,16 @@ public class Test {
 
                 File outputFile = new File("../exampleTextEncoded/" + removeFileNameExtension(inputFile) + ".bin");
 
-                writeBinary.writeBin(hfmEn.getHuffmanCodeMap(), hfmEn.getCipherText(), outputFile.getPath());
-
+                writeBinary.writeBin(hfmEn, outputFile.getPath());
+                
                 long inputByte = inputFile.length();
                 long outputByte = outputFile.length();
 
                 //Fattore di compressione
                 double compressionFactor = (double) inputByte / outputByte;
 
-                //
-                double cipherFactor = (double) (inputByte * 8) / hfmEn.getCipherText().length();
+                //Rapporto tra testo in chiaro e testo cifrato
+                double plainCipherRatio = (double) (inputByte * 8) / hfmEn.getCipherText().length();
 
                 resultValue[j / 4][0] = inputByte;
 
@@ -80,21 +81,25 @@ public class Test {
                         //Colonna Random 1
                         resultValue[j / 4][1] += hfmEn.getTime();
                         resultValue[j / 4][2] += compressionFactor;
+                        resultValue[j / 4][3] += plainCipherRatio;
                         break;
                     case 2:
                         //Colonna Lorem Ipsum
-                        resultValue[j / 4][3] += hfmEn.getTime();
-                        resultValue[j / 4][4] += compressionFactor;
+                        resultValue[j / 4][4] += hfmEn.getTime();
+                        resultValue[j / 4][5] += compressionFactor;
+                        resultValue[j / 4][6] += plainCipherRatio;
                         break;
                     case 3:
                         //Colonna Promessi Sposi
-                        resultValue[j / 4][5] += hfmEn.getTime();
-                        resultValue[j / 4][6] += compressionFactor;
+                        resultValue[j / 4][7] += hfmEn.getTime();
+                        resultValue[j / 4][8] += compressionFactor;
+                        resultValue[j / 4][9] += plainCipherRatio;
                         break;
                     case 4:
                         //Colonna Random94
-                        resultValue[j / 4][7] += hfmEn.getTime();
-                        resultValue[j / 4][8] += compressionFactor;
+                        resultValue[j / 4][10] += hfmEn.getTime();
+                        resultValue[j / 4][11] += compressionFactor;
+                        resultValue[j / 4][12] += plainCipherRatio;
                         break;
 
                 }
@@ -111,7 +116,7 @@ public class Test {
         StringBuilder output = new StringBuilder("");
         String separator = ";";
 
-        output.append("numChar;random1TempoCodifica;random1Compressione;loremIpsumTempoCodifica;loremIpsumCompressione;promessiSposiTempoCodifica;promessiSposiCompressione;random94TempoCodifica;random94Compressione\n");
+        output.append("numChar;r1t;r1c;r1pcr;lit;lic;lipcr;pst;psc;pspcr;r94t;r94c;r94pcr;\n");
 
         for (int j = 0; j < resultValue.length; j++) {
 
@@ -160,6 +165,8 @@ public class Test {
                 System.out.println("File decodificati: " + FileDecoded + " di " + listOfFiles.length * NUM_TEST + ", Tempo stimato: " + estimatedTime / 1000000000 + " secondi");
 
                 File inputFile = listOfFiles[j];
+                
+                long t1 = System.nanoTime();
 
                 HuffmanDecoding hfmDe = Main.decode(inputFile.getPath());
 
@@ -206,7 +213,7 @@ public class Test {
         StringBuilder output = new StringBuilder("");
         String separator = ";";
 
-        output.append("numChar;random1TempoDecodifica;loremIpsumTempoDecodifica;promessiSposiTempoDecodifica;random94TempoDecodifica\n");
+        output.append("numChar;random1TempoDecodifica;loremIpsumTempoDecodifica;promessiSposiTempoDecodifica;random94TempoDecodifica;\n");
 
         for (int j = 0; j < resultValue.length; j++) {
 
@@ -223,7 +230,7 @@ public class Test {
 
     }
 
-    //Funzione per generare file con testo random
+    //Metodo per generare file con testo random
     public static void generateRandomFile() throws IOException {
 
         for (int j = 1; j <= 100000000; j *= 10) {
@@ -234,6 +241,7 @@ public class Test {
         }
     }
 
+    //Metodo per verificare che i file decodificati corrispondano ai file originali. Questo metodo si blocca non appena rileva 2 file diversi.
     public static void compareFiles() {
         //Cartella dove risiedono i file
         File folder = new File("../exampleTextDecoded");
@@ -249,6 +257,8 @@ public class Test {
 
             try {
                 if (!fileEquals(listOfFiles[j], temp)) {
+                    
+                    //Rilevati 2 file diversi
                     System.out.println(listOfFiles[j].getPath() + ", " + temp.getPath() + " non coincidono");
                     return;
                 }
@@ -259,6 +269,7 @@ public class Test {
         System.out.println("Tutti i file coincidono");
     }
 
+    //Metodo per confrontare 2 file di testo
     public static boolean fileEquals(File inputFile1, File inputFile2) throws IOException {
 
         try (
@@ -282,6 +293,7 @@ public class Test {
         }
     }
 
+    //Rimuove l'estensione dal nome di un file
     public static String removeFileNameExtension(File file) {
         String name = file.getName();
         return name.substring(0, name.length() - 4);

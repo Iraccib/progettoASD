@@ -35,9 +35,9 @@ public class HuffmanDecoding {
         //La mappa è inverita rispetto al solito: <codice,carattere> uso il codice come chiave
         reversedHuffmanCodeMap = readBinary.getReversedHuffmanMap();
 
-        StringBuilder cipherCharacter = new StringBuilder(16);
+        StringBuilder cipherCharacter = new StringBuilder(8);
         
-        //Assumo che il plainText sia lungo la metà del testo cifrato
+        //Assumo che il plainText sia lungo quanto il 21 22testo cifrato
         StringBuilder plainTextBuilder = new StringBuilder(cipherText.length());
         
         //Scorro tutti i caratteri del testo cifrato

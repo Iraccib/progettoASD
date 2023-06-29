@@ -443,7 +443,7 @@ public class MainWindow extends JFrame implements ActionListener, ChangeListener
 
             try {
                 //Scrivo il file Bin
-                new WriteBinary().writeBin(huffmanEncoding.getHuffmanCodeMap(), huffmanEncoding.getCipherText(), outputFile.getPath());
+                new WriteBinary().writeBin(huffmanEncoding, outputFile.getPath());
             } catch (IOException ex) {
                 new PopUp().showPopUpErrorMessage("Errore nella scrittura del file \n"
                         + "Prova a cambiare file, forse è corrotto", "Errore File");
