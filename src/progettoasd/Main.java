@@ -26,11 +26,11 @@ public class Main {
     private static MainWindow mainWindow;
 
     //True per stampare le informazioni riguardo codifica e decodifica
-    private static final boolean printStatistics = false;
+    private static final boolean printStatistics = true;
 
     //False per eseguire i test
     //True per utilizzare l'interfaccia grafica
-    private static final boolean startTestOrWindow = false;
+    private static final boolean startTestOrWindow = true;
 
     //Se true i carratteri maiuscoli verranno convertiti in minuscoli
     private static boolean uppercase = false;
