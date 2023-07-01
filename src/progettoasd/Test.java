@@ -10,6 +10,16 @@ public class Test {
     
     private static WriteBinary writeBinary = new WriteBinary();
     
+    //Cartella dove risiedono i file da codificare
+    private static final String exampleTextFolderPath = "./src/progettoasd/exampleText";
+    
+    //Cartella dove risiedono i file da decodificare
+    private static final String exampleTextEncodedFolderPath = "./src/progettoasd/exampleTextEncoded";
+    
+    private static final String exampleTextResultFolderPath = "./src/progettoasd/exampleTextResult";
+    
+    private static final String exampleTextDecodedFolderPath = "./src/progettoasd/exampleTextDecoded";
+    
     //Numero di codifiche e decodifiche da effettuare su ogni file, utile per fare la media del tempo di codifica
     private static final int NUM_TEST = 10;
     
@@ -25,12 +35,11 @@ public class Test {
     
         //Metodo usato per effettuare test di codifica su un grande numero di file
     public static void encodeExampleTest() throws IOException {
-
-        //Cartella dove risiedono i file da codificare
-        File folder = new File("../exampleText");
+        
+        File exampleTestFolder = new File(exampleTextFolderPath);
 
         //Lista dei file trovati nella cartella
-        File[] listOfFiles = folder.listFiles();
+        File[] listOfFiles = exampleTestFolder.listFiles();
 
         //Matrice dei risultati [numChar][tempoCodifica][fattoreCompressione][rapportoPlainCipher] * 4
         double[][] resultValue = new double[listOfFiles.length / 4][13];
@@ -58,7 +67,7 @@ public class Test {
 
                 HuffmanEncoding hfmEn = Main.encode(inputFile);
 
-                File outputFile = new File("../exampleTextEncoded/" + removeFileNameExtension(inputFile) + ".bin");
+                File outputFile = new File(exampleTextEncodedFolderPath + "/" + removeFileNameExtension(inputFile) + ".bin");
 
                 writeBinary.writeBin(hfmEn, outputFile.getPath());
                 
@@ -129,18 +138,17 @@ public class Test {
 
         }
 
-        WriteTxt.writeTxt("../exampleTextResult/resEncode.csv", output.toString());
+        WriteTxt.writeTxt(exampleTextResultFolderPath + "/resEncode.csv", output.toString());
 
     }
 
     //Metodo usato per effettuare test di decodifica su un grande numero di file
     public static void decodeExampleTest() throws IOException {
-
-        //Cartella dove risiedono i file da codificare
-        File folder = new File("../exampleTextEncoded");
+        
+        File exampleTestEncodedFolder = new File(exampleTextEncodedFolderPath);
 
         //Lista dei file trovati nella cartella
-        File[] listOfFiles = folder.listFiles();
+        File[] listOfFiles = exampleTestEncodedFolder.listFiles();
 
         //Matrice dei risultati [numChar][random1TempoDecodifica][loremIpsumTempoDecodifica][promessiSposiTempoDecodifica][random94TempoDecodifica]
         double[][] resultValue = new double[listOfFiles.length / 4][5];
@@ -170,7 +178,7 @@ public class Test {
 
                 HuffmanDecoding hfmDe = Main.decode(inputFile.getPath());
 
-                File outputFile = new File("../exampleTextDecoded/" + removeFileNameExtension(inputFile) + ".txt");
+                File outputFile = new File(exampleTextDecodedFolderPath + "/" + removeFileNameExtension(inputFile) + ".txt");
 
                 WriteTxt.writeTxt(outputFile.getPath(), hfmDe.getPlainText());
 
@@ -226,7 +234,7 @@ public class Test {
 
         }
 
-        WriteTxt.writeTxt("../exampleTextResult/resDecode.csv", output.toString());
+        WriteTxt.writeTxt(exampleTextResultFolderPath + "/resDecode.csv", output.toString());
 
     }
 
@@ -236,7 +244,7 @@ public class Test {
         for (int j = 1; j <= 100000000; j *= 10) {
             for (int i = 1; i < 10; i++) {
                 String outputStr = GenerateText.generateText(i * j, 94);
-                WriteTxt.writeTxt("../exampleText/random2/" + i * j + "_4.txt", outputStr);
+                WriteTxt.writeTxt(exampleTextFolderPath + "/random2/" + i * j + "_4.txt", outputStr);
             }
         }
     }
@@ -244,7 +252,7 @@ public class Test {
     //Metodo per verificare che i file decodificati corrispondano ai file originali. Questo metodo si blocca non appena rileva 2 file diversi.
     public static void compareFiles() {
         //Cartella dove risiedono i file
-        File folder = new File("../exampleTextDecoded");
+        File folder = new File(exampleTextDecodedFolderPath);
 
         //Lista dei file trovati nella cartella
         File[] listOfFiles = folder.listFiles();
