@@ -1,16 +1,12 @@
 package progettoasd;
 
-import java.io.BufferedInputStream;
 import progettoasd.binary.WriteBinary;
 import progettoasd.binary.ReadBinary;
 import java.io.BufferedReader;
 import java.io.File;
-import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.FileReader;
 import java.io.IOException;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 import progettoasd.graphics.*;
 
 public class Main {

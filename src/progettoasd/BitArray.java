@@ -2,18 +2,22 @@ package progettoasd;
 
 public class BitArray {
 
+    //Indica il numero di bit validi nell'array
     private int length = 0;
+    
     private boolean[] bitArray;
 
     public BitArray(int size) {
         bitArray = new boolean[size];
     }
 
+    //Inserisce un bit in coda ai bit già inseriti
     public void append(boolean value) {
         bitArray[length] = value;
         length++;
     }
 
+    //Inserisce una stringa di bit
     public void append(String value) {
 
         if (value.length() > 1) {
@@ -38,6 +42,7 @@ public class BitArray {
         }
     }
     
+    //Inserisce un numero intero contenuto in un byte
     public void append(byte value){
         
         for(int i = length; i < length + 8; i++){
