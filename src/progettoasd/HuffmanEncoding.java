@@ -42,6 +42,11 @@ public class HuffmanEncoding {
     public double getTime() {
         return (double) time / 1000000;
     }
+    
+    //Rapporto tra PlainText e CipherText
+    public double getPlainTextCipherTextRatio(){
+        return (double) getCipherText().length() / getPlainTextBitLength();
+    }
 
     //Avvia la funzione di codifica del testo ricevuto come input
     public void encode(String inputStr) {
@@ -164,6 +169,40 @@ public class HuffmanEncoding {
         entries.forEach(entry -> sortedMap.put(entry.getKey(), entry.getValue()));
 
         return sortedMap;
+    }
+    
+    public String getStatisticsAsCsv(){
+        StringBuilder outputBuilder = new StringBuilder();
+        
+        outputBuilder.append("Carattere;Codifica;Frequenza\n");
+        
+        for (Map.Entry<Character, String> entry : huffmanCodeMap.entrySet()) {
+            String character = String.valueOf(entry.getKey());
+            character = character.replace("\n", "\\n");
+            character = character.replace(";", "sc");
+            
+            outputBuilder.append(character + ";" + entry.getValue() + ";" + mapCharacterFrequency.get(entry.getKey()) + "\n");
+        }
+        
+        String tempPlainText;
+        
+        tempPlainText = plainText.replace("\n", "\\n");
+        tempPlainText = tempPlainText.replace(";", "sc");
+        
+        outputBuilder.append("\nPlaintext:;");
+        outputBuilder.append(tempPlainText + "\n");
+        
+        outputBuilder.append("CipherText:;");
+        outputBuilder.append(cipherText + "\n");
+        
+        outputBuilder.append("TempoCodifica:;");
+        outputBuilder.append(getTime() + "\n");
+        
+        outputBuilder.append("PlainText/CipherText:;");
+        outputBuilder.append(getPlainTextCipherTextRatio() + "\n");
+        
+        
+        return outputBuilder.toString();
     }
 
 }

@@ -98,5 +98,44 @@ public class HuffmanDecoding {
             System.out.println(entry.getKey() + ": " + character);
         }
     }
+    
+    public String getStatisticsAsCsv(){
+        StringBuilder outputBuilder = new StringBuilder();
+        
+        outputBuilder.append("Carattere;Codifica\n");
+        
+        for (Map.Entry<String, Character> entry : reversedHuffmanCodeMap.entrySet()) {
+            String character = String.valueOf(entry.getValue());
+            character = character.replace("\n", "\\n");
+            character = character.replace(";", "sc");
+            
+            outputBuilder.append(character + ";" + entry.getKey()+ "\n");
+        }
+        
+        String tempPlainText;
+        
+        tempPlainText = plainText.replace("\n", "\\n");
+        tempPlainText = tempPlainText.replace(";", "sc");
+        
+        outputBuilder.append("\nPlaintext:;");
+        outputBuilder.append(tempPlainText + "\n");
+        
+        outputBuilder.append("CipherText:;");
+        outputBuilder.append(cipherText + "\n");
+        
+        outputBuilder.append("TempoDecodifica:;");
+        outputBuilder.append(getTime() + "\n");
+        
+        outputBuilder.append("PlainText/CipherText:;");
+        outputBuilder.append(getPlainTextCipherTextRatio() + "\n");
+        
+        
+        return outputBuilder.toString();
+    }
+    
+    //Rapporto tra PlainText e CipherText
+    public double getPlainTextCipherTextRatio(){
+        return (double) getChipherText().length() / (getPlainText().length() * 8);
+    }
 
 }//end class

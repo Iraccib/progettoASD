@@ -1,0 +1,1 @@
+Per utilizzare l'applicazione eseguire il file "progettoASD.jar"

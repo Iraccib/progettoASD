@@ -7,6 +7,8 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.FileReader;
 import java.io.IOException;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import progettoasd.graphics.*;
 
 public class Main {
@@ -87,9 +89,11 @@ public class Main {
             //Stampo il tempo di decodifica
             System.out.println("Tempo di codifica: " + huffmanEncoding.getTime() + " millisecondi");
 
-            //Stampo il fattore di compressione
-            double compressionFactor = (double) huffmanEncoding.getCipherText().length() / huffmanEncoding.getPlainTextBitLength();
-            System.out.println("Fattore di compressione: " + compressionFactor);
+            //Stampo il Rapporto tra PlainText e CipherText
+            System.out.println("Rapporto PlainText/CipherText: " + huffmanEncoding.getPlainTextCipherTextRatio());
+            
+            //Salvo le statistiche in un file .csv
+            saveStatisticsOnCsv(huffmanEncoding.getStatisticsAsCsv());
         }
 
         return huffmanEncoding;
@@ -110,6 +114,9 @@ public class Main {
 
             //Stampo il tempo di codifica
             System.out.println("Tempo di decodifica: " + huffmanDecoding.getTime() + " millisecondi");
+            
+            //Salvo le statistiche in un file .csv
+            saveStatisticsOnCsv(huffmanDecoding.getStatisticsAsCsv());
         }
 
         return huffmanDecoding;
@@ -146,6 +153,13 @@ public class Main {
 
     public static boolean getUppercase() {
         return uppercase;
+    }
+    
+    private static void saveStatisticsOnCsv(String statistics){
+        try {
+            WriteTxt.writeTxt("statistics.csv", statistics);
+        } catch (IOException ex) {
+        }
     }
     
 }//end class
